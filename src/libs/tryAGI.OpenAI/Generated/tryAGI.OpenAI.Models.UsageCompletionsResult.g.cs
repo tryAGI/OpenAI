@@ -9,6 +9,12 @@ namespace tryAGI.OpenAI
     public sealed partial class UsageCompletionsResult
     {
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("completion_window")]
+        public global::tryAGI.OpenAI.ReportedCompletionWindow? CompletionWindow { get; set; }
+
+        /// <summary>
         /// When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all records without published source attribution, including historical and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this field is null.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("api_source")]
@@ -17,9 +23,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        /// <default>"organization.usage.completions.result"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.UsageCompletionsResultObjectJsonConverter))]
-        public global::tryAGI.OpenAI.UsageCompletionsResultObject Object { get; set; }
+        public string Object { get; set; } = "organization.usage.completions.result";
 
         /// <summary>
         /// The aggregated number of input tokens used, including cached and cache-write tokens. This includes text, audio, and image tokens. For customers subscribed to Scale Tier, this includes Scale Tier tokens.
@@ -180,10 +186,10 @@ namespace tryAGI.OpenAI
         /// <param name="numModelRequests">
         /// The count of requests made to the model.
         /// </param>
+        /// <param name="completionWindow"></param>
         /// <param name="apiSource">
         /// When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all records without published source attribution, including historical and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this field is null.
         /// </param>
-        /// <param name="object"></param>
         /// <param name="inputCachedTokens">
         /// The aggregated number of cached input tokens used across text, audio, and image inputs. For customers subscribed to Scale Tier, this includes Scale Tier tokens.
         /// </param>
@@ -230,6 +236,7 @@ namespace tryAGI.OpenAI
         /// <param name="model"></param>
         /// <param name="batch"></param>
         /// <param name="serviceTier"></param>
+        /// <param name="object"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -237,8 +244,8 @@ namespace tryAGI.OpenAI
             int inputTokens,
             int outputTokens,
             int numModelRequests,
+            global::tryAGI.OpenAI.ReportedCompletionWindow? completionWindow,
             global::tryAGI.OpenAI.UsageCompletionsResultApiSource? apiSource,
-            global::tryAGI.OpenAI.UsageCompletionsResultObject @object,
             int? inputCachedTokens,
             int? inputCacheWriteTokens,
             int? inputCacheWrite30mTokens,
@@ -258,8 +265,10 @@ namespace tryAGI.OpenAI
             string? apiKeyId,
             string? model,
             bool? batch,
-            string? serviceTier)
+            string? serviceTier,
+            string @object = "organization.usage.completions.result")
         {
+            this.CompletionWindow = completionWindow;
             this.ApiSource = apiSource;
             this.Object = @object;
             this.InputTokens = inputTokens;

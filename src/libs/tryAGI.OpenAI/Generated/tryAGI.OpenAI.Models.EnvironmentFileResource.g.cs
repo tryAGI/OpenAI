@@ -4,7 +4,7 @@
 namespace tryAGI.OpenAI
 {
     /// <summary>
-    /// A live file in an execution environment.
+    /// A file accepted for or present in an execution environment.
     /// </summary>
     public sealed partial class EnvironmentFileResource
     {

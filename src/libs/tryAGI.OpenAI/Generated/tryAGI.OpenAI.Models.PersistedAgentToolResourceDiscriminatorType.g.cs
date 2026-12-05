@@ -23,7 +23,15 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        History,
+        /// <summary>
+        ///
+        /// </summary>
         Mcp,
+        /// <summary>
+        ///
+        /// </summary>
+        Memory,
         /// <summary>
         ///
         /// </summary>
@@ -53,7 +61,9 @@ namespace tryAGI.OpenAI
                 PersistedAgentToolResourceDiscriminatorType.Automations => "automations",
                 PersistedAgentToolResourceDiscriminatorType.ComputerUse => "computer_use",
                 PersistedAgentToolResourceDiscriminatorType.Function => "function",
+                PersistedAgentToolResourceDiscriminatorType.History => "history",
                 PersistedAgentToolResourceDiscriminatorType.Mcp => "mcp",
+                PersistedAgentToolResourceDiscriminatorType.Memory => "memory",
                 PersistedAgentToolResourceDiscriminatorType.ProgrammaticToolCalling => "programmatic_tool_calling",
                 PersistedAgentToolResourceDiscriminatorType.ToolSearch => "tool_search",
                 PersistedAgentToolResourceDiscriminatorType.WebSearch => "web_search",
@@ -70,7 +80,9 @@ namespace tryAGI.OpenAI
                 "automations" => PersistedAgentToolResourceDiscriminatorType.Automations,
                 "computer_use" => PersistedAgentToolResourceDiscriminatorType.ComputerUse,
                 "function" => PersistedAgentToolResourceDiscriminatorType.Function,
+                "history" => PersistedAgentToolResourceDiscriminatorType.History,
                 "mcp" => PersistedAgentToolResourceDiscriminatorType.Mcp,
+                "memory" => PersistedAgentToolResourceDiscriminatorType.Memory,
                 "programmatic_tool_calling" => PersistedAgentToolResourceDiscriminatorType.ProgrammaticToolCalling,
                 "tool_search" => PersistedAgentToolResourceDiscriminatorType.ToolSearch,
                 "web_search" => PersistedAgentToolResourceDiscriminatorType.WebSearch,

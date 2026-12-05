@@ -9,6 +9,12 @@ namespace tryAGI.OpenAI
     public sealed partial class SubagentResource
     {
         /// <summary>
+        /// Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("usage")]
+        public global::tryAGI.OpenAI.TokenUsageResource? Usage { get; set; }
+
+        /// <summary>
         /// The ID of the subagent.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -97,6 +103,9 @@ namespace tryAGI.OpenAI
         /// <param name="openedAt">
         /// The Unix timestamp, in seconds, when the subagent was first opened. Resuming does not change it.
         /// </param>
+        /// <param name="usage">
+        /// Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.
+        /// </param>
         /// <param name="name">
         /// The runner-assigned nickname, or null when unavailable.
         /// </param>
@@ -119,11 +128,13 @@ namespace tryAGI.OpenAI
             string parentAgentId,
             global::tryAGI.OpenAI.SubagentStatusResource status,
             global::System.DateTimeOffset openedAt,
+            global::tryAGI.OpenAI.TokenUsageResource? usage,
             string? name,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.AgentContentResource>? instructions,
             global::System.DateTimeOffset? closedAt,
             global::tryAGI.OpenAI.SubagentObjectResource @object = global::tryAGI.OpenAI.SubagentObjectResource.AgentSessionSubagent)
         {
+            this.Usage = usage;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;
             this.SessionId = sessionId ?? throw new global::System.ArgumentNullException(nameof(sessionId));

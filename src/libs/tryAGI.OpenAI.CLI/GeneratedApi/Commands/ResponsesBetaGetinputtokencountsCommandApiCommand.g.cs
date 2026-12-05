@@ -19,6 +19,12 @@ internal static partial class ResponsesBetaGetinputtokencountsCommandApiCommand
         Description = @"",
     };
 
+    private static Option<global::tryAGI.OpenAI.BetaTokenCountAccessProgramsParam?> AccessPrograms { get; } = new(
+        name: @"--access-programs")
+    {
+        Description = @"Access-program settings to use when counting input tokens.",
+    };
+
     private static Option<global::tryAGI.OpenAI.OneOf<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>>?> InputOption { get; } = new(
         name: @"--input")
     {
@@ -123,6 +129,7 @@ Returns input token counts of the request.
 Returns an object with `object` set to `response.input_tokens` and an `input_tokens` count.");
                         command.Options.Add(OpenaiBeta);
                         command.Options.Add(Model);
+                        command.Options.Add(AccessPrograms);
                         command.Options.Add(InputOption);
                         command.Options.Add(PreviousResponseId);
                         command.Options.Add(Tools);
@@ -160,6 +167,7 @@ Returns an object with `object` set to `response.input_tokens` and an `input_tok
                             cancellationToken).ConfigureAwait(false);
                         var openaiBeta = parseResult.GetValue(OpenaiBeta);
                         var model = CliRuntime.WasSpecified(parseResult, Model) ? parseResult.GetValue(Model) : (__requestBase is { } __ModelBaseValue ? __ModelBaseValue.Model : default);
+                        var accessPrograms = CliRuntime.WasSpecified(parseResult, AccessPrograms) ? parseResult.GetValue(AccessPrograms) : (__requestBase is { } __AccessProgramsBaseValue ? __AccessProgramsBaseValue.AccessPrograms : default);
                         var input = CliRuntime.WasSpecified(parseResult, InputOption) ? parseResult.GetValue(InputOption) : (__requestBase is { } __InputBaseValue ? __InputBaseValue.Input : default);
                         var previousResponseId = CliRuntime.WasSpecified(parseResult, PreviousResponseId) ? parseResult.GetValue(PreviousResponseId) : (__requestBase is { } __PreviousResponseIdBaseValue ? __PreviousResponseIdBaseValue.PreviousResponseId : default);
                         var tools = CliRuntime.WasSpecified(parseResult, Tools) ? parseResult.GetValue(Tools) : (__requestBase is { } __ToolsBaseValue ? __ToolsBaseValue.Tools : default);
@@ -176,6 +184,7 @@ Returns an object with `object` set to `response.input_tokens` and an `input_tok
                                 var response = await client.Responses.BetaGetinputtokencountsAsync(
                                     openaiBeta: openaiBeta,
                                     model: model,
+                                    accessPrograms: accessPrograms,
                                     input: input,
                                     previousResponseId: previousResponseId,
                                     tools: tools,

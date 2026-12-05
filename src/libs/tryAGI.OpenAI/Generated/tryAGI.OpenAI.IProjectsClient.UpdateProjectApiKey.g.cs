@@ -6,10 +6,11 @@ namespace tryAGI.OpenAI
     {
         /// <summary>
         /// Update project API key<br/>
-        /// Updates the scopes and/or expiration of an existing API key in the project, including a<br/>
-        /// service-account-owned key. Requires permission to write project API keys.<br/>
-        /// Provide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay<br/>
-        /// unchanged; neither field accepts `null`. Both changes are saved together.<br/>
+        /// Updates the scopes, expiration, or monthly hard spend limit of an existing<br/>
+        /// project API key, including keys owned by service accounts. Requires<br/>
+        /// permission to write project API keys.<br/>
+        /// Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`.<br/>
+        /// Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.<br/>
         /// `scopes` replaces the key's scope restrictions using the same scope identifiers<br/>
         /// as the dashboard. An empty array means All permissions, subject to the owner's<br/>
         /// effective access; it does not mean no access. Use `["api.all.read"]` for read-only<br/>
@@ -36,10 +37,11 @@ namespace tryAGI.OpenAI
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update project API key<br/>
-        /// Updates the scopes and/or expiration of an existing API key in the project, including a<br/>
-        /// service-account-owned key. Requires permission to write project API keys.<br/>
-        /// Provide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay<br/>
-        /// unchanged; neither field accepts `null`. Both changes are saved together.<br/>
+        /// Updates the scopes, expiration, or monthly hard spend limit of an existing<br/>
+        /// project API key, including keys owned by service accounts. Requires<br/>
+        /// permission to write project API keys.<br/>
+        /// Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`.<br/>
+        /// Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.<br/>
         /// `scopes` replaces the key's scope restrictions using the same scope identifiers<br/>
         /// as the dashboard. An empty array means All permissions, subject to the owner's<br/>
         /// effective access; it does not mean no access. Use `["api.all.read"]` for read-only<br/>
@@ -66,10 +68,11 @@ namespace tryAGI.OpenAI
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update project API key<br/>
-        /// Updates the scopes and/or expiration of an existing API key in the project, including a<br/>
-        /// service-account-owned key. Requires permission to write project API keys.<br/>
-        /// Provide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay<br/>
-        /// unchanged; neither field accepts `null`. Both changes are saved together.<br/>
+        /// Updates the scopes, expiration, or monthly hard spend limit of an existing<br/>
+        /// project API key, including keys owned by service accounts. Requires<br/>
+        /// permission to write project API keys.<br/>
+        /// Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`.<br/>
+        /// Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.<br/>
         /// `scopes` replaces the key's scope restrictions using the same scope identifiers<br/>
         /// as the dashboard. An empty array means All permissions, subject to the owner's<br/>
         /// effective access; it does not mean no access. Use `["api.all.read"]` for read-only<br/>
@@ -83,6 +86,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         /// <param name="projectId"></param>
         /// <param name="apiKeyId"></param>
+        /// <param name="spendLimit"></param>
         /// <param name="expiresInSeconds">
         /// Number of seconds from this request until the API key expires. Must comply with the organization and project expiry policies. Expired keys cannot be updated. Retrying resets the expiry relative to the new request. Omit to keep the current expiration.
         /// </param>
@@ -95,6 +99,7 @@ namespace tryAGI.OpenAI
         global::System.Threading.Tasks.Task<global::tryAGI.OpenAI.ProjectApiKey> UpdateProjectApiKeyAsync(
             string projectId,
             string apiKeyId,
+            global::tryAGI.OpenAI.UpdateProjectKeySpendLimitParams? spendLimit = default,
             int? expiresInSeconds = default,
             global::System.Collections.Generic.IList<string>? scopes = default,
             global::tryAGI.OpenAI.AutoSDKRequestOptions? requestOptions = default,

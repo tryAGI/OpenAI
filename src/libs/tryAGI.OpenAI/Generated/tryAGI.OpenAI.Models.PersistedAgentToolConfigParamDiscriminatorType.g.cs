@@ -23,7 +23,15 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        History,
+        /// <summary>
+        ///
+        /// </summary>
         Mcp,
+        /// <summary>
+        ///
+        /// </summary>
+        Memory,
         /// <summary>
         ///
         /// </summary>
@@ -53,7 +61,9 @@ namespace tryAGI.OpenAI
                 PersistedAgentToolConfigParamDiscriminatorType.Automations => "automations",
                 PersistedAgentToolConfigParamDiscriminatorType.ComputerUse => "computer_use",
                 PersistedAgentToolConfigParamDiscriminatorType.Function => "function",
+                PersistedAgentToolConfigParamDiscriminatorType.History => "history",
                 PersistedAgentToolConfigParamDiscriminatorType.Mcp => "mcp",
+                PersistedAgentToolConfigParamDiscriminatorType.Memory => "memory",
                 PersistedAgentToolConfigParamDiscriminatorType.ProgrammaticToolCalling => "programmatic_tool_calling",
                 PersistedAgentToolConfigParamDiscriminatorType.ToolSearch => "tool_search",
                 PersistedAgentToolConfigParamDiscriminatorType.WebSearch => "web_search",
@@ -70,7 +80,9 @@ namespace tryAGI.OpenAI
                 "automations" => PersistedAgentToolConfigParamDiscriminatorType.Automations,
                 "computer_use" => PersistedAgentToolConfigParamDiscriminatorType.ComputerUse,
                 "function" => PersistedAgentToolConfigParamDiscriminatorType.Function,
+                "history" => PersistedAgentToolConfigParamDiscriminatorType.History,
                 "mcp" => PersistedAgentToolConfigParamDiscriminatorType.Mcp,
+                "memory" => PersistedAgentToolConfigParamDiscriminatorType.Memory,
                 "programmatic_tool_calling" => PersistedAgentToolConfigParamDiscriminatorType.ProgrammaticToolCalling,
                 "tool_search" => PersistedAgentToolConfigParamDiscriminatorType.ToolSearch,
                 "web_search" => PersistedAgentToolConfigParamDiscriminatorType.WebSearch,

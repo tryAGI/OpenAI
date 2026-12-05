@@ -38,6 +38,9 @@ namespace tryAGI.OpenAI
         /// Returns an object with `object` set to `response.input_tokens` and an `input_tokens` count.
         /// </summary>
         /// <param name="model"></param>
+        /// <param name="accessPrograms">
+        /// Access-program settings to use when counting input tokens.
+        /// </param>
         /// <param name="input"></param>
         /// <param name="previousResponseId"></param>
         /// <param name="tools"></param>
@@ -55,6 +58,7 @@ namespace tryAGI.OpenAI
         /// <exception cref="global::System.InvalidOperationException"></exception>
         global::System.Threading.Tasks.Task<global::tryAGI.OpenAI.TokenCountsResource> GetinputtokencountsAsync(
             string? model = default,
+            global::tryAGI.OpenAI.TokenCountAccessProgramsParam? accessPrograms = default,
             global::tryAGI.OpenAI.OneOf<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputItem>>? input = default,
             string? previousResponseId = default,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.Tool>? tools = default,

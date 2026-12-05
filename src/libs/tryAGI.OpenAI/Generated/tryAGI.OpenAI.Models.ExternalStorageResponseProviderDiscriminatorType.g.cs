@@ -19,6 +19,10 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        CustomEndpoint,
+        /// <summary>
+        ///
+        /// </summary>
         Gcp,
         /// <summary>
         ///
@@ -40,6 +44,7 @@ namespace tryAGI.OpenAI
             {
                 ExternalStorageResponseProviderDiscriminatorType.Aws => "aws",
                 ExternalStorageResponseProviderDiscriminatorType.Azure => "azure",
+                ExternalStorageResponseProviderDiscriminatorType.CustomEndpoint => "custom_endpoint",
                 ExternalStorageResponseProviderDiscriminatorType.Gcp => "gcp",
                 ExternalStorageResponseProviderDiscriminatorType.Oci => "oci",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -54,6 +59,7 @@ namespace tryAGI.OpenAI
             {
                 "aws" => ExternalStorageResponseProviderDiscriminatorType.Aws,
                 "azure" => ExternalStorageResponseProviderDiscriminatorType.Azure,
+                "custom_endpoint" => ExternalStorageResponseProviderDiscriminatorType.CustomEndpoint,
                 "gcp" => ExternalStorageResponseProviderDiscriminatorType.Gcp,
                 "oci" => ExternalStorageResponseProviderDiscriminatorType.Oci,
                 _ => null,

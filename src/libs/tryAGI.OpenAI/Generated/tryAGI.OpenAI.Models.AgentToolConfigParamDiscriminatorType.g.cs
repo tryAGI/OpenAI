@@ -23,7 +23,15 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        History,
+        /// <summary>
+        ///
+        /// </summary>
         Mcp,
+        /// <summary>
+        ///
+        /// </summary>
+        Memory,
         /// <summary>
         ///
         /// </summary>
@@ -53,7 +61,9 @@ namespace tryAGI.OpenAI
                 AgentToolConfigParamDiscriminatorType.Automations => "automations",
                 AgentToolConfigParamDiscriminatorType.ComputerUse => "computer_use",
                 AgentToolConfigParamDiscriminatorType.Function => "function",
+                AgentToolConfigParamDiscriminatorType.History => "history",
                 AgentToolConfigParamDiscriminatorType.Mcp => "mcp",
+                AgentToolConfigParamDiscriminatorType.Memory => "memory",
                 AgentToolConfigParamDiscriminatorType.ProgrammaticToolCalling => "programmatic_tool_calling",
                 AgentToolConfigParamDiscriminatorType.ToolSearch => "tool_search",
                 AgentToolConfigParamDiscriminatorType.WebSearch => "web_search",
@@ -70,7 +80,9 @@ namespace tryAGI.OpenAI
                 "automations" => AgentToolConfigParamDiscriminatorType.Automations,
                 "computer_use" => AgentToolConfigParamDiscriminatorType.ComputerUse,
                 "function" => AgentToolConfigParamDiscriminatorType.Function,
+                "history" => AgentToolConfigParamDiscriminatorType.History,
                 "mcp" => AgentToolConfigParamDiscriminatorType.Mcp,
+                "memory" => AgentToolConfigParamDiscriminatorType.Memory,
                 "programmatic_tool_calling" => AgentToolConfigParamDiscriminatorType.ProgrammaticToolCalling,
                 "tool_search" => AgentToolConfigParamDiscriminatorType.ToolSearch,
                 "web_search" => AgentToolConfigParamDiscriminatorType.WebSearch,

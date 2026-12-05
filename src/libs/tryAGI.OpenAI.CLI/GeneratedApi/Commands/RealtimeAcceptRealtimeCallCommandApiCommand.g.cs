@@ -29,7 +29,7 @@ webhook.",
 ",
     };
 
-    private static Option<global::tryAGI.OpenAI.OneOf<global::tryAGI.OpenAI.RealtimeSessionCreateRequestGATracingEnum?, global::tryAGI.OpenAI.RealtimeSessionCreateRequestGATracingEnum2>?> Tracing { get; } = new(
+    private static Option<global::tryAGI.OpenAI.OneOf<string, global::tryAGI.OpenAI.RealtimeSessionCreateRequestGATracing>?> Tracing { get; } = new(
         name: @"--tracing")
     {
         Description = @"Realtime API can write session traces to the [Traces Dashboard](https://platform.openai.com/logs?api=traces). Set to null to disable tracing. Once
@@ -61,7 +61,7 @@ function/MCP tool.
 ",
     };
 
-    private static Option<global::tryAGI.OpenAI.OneOf<int?, global::tryAGI.OpenAI.RealtimeSessionCreateRequestGAMaxOutputTokens?>?> MaxOutputTokens { get; } = new(
+    private static Option<global::tryAGI.OpenAI.OneOf<int?, string>?> MaxOutputTokens { get; } = new(
         name: @"--max-output-tokens")
     {
         Description = @"Maximum number of output tokens for a single assistant response,
@@ -84,8 +84,6 @@ Truncation can be disabled entirely, which means the server will never truncate 
 ",
     };
     private static readonly RealtimeSessionCreateRequestGAOptionSet RealtimeSessionCreateRequestGAOptionSetOptions = RealtimeSessionCreateRequestGAOptionSet.Create();
-
-    private static readonly PromptVariant1OptionSet PromptOptions = PromptVariant1OptionSet.Create(@"prompt");
       private static Option<string?> Input { get; } = new(@"--input")
       {
           Description = "Load request JSON from a file path, '-' for stdin, or an inline JSON object/array string.",
@@ -122,8 +120,7 @@ handle it.");
                         command.Options.Add(RealtimeSessionCreateRequestGAOptionSetOptions.OutputModalities);
                         command.Options.Add(RealtimeSessionCreateRequestGAOptionSetOptions.Instructions);
                         command.Options.Add(RealtimeSessionCreateRequestGAOptionSetOptions.Include);
-                        command.Options.Add(RealtimeSessionCreateRequestGAOptionSetOptions.ParallelToolCalls);                        command.Options.Add(PromptOptions.Id);
-                        command.Options.Add(PromptOptions.Version);
+                        command.Options.Add(RealtimeSessionCreateRequestGAOptionSetOptions.ParallelToolCalls);
           command.Options.Add(Input);
           command.Options.Add(RequestJson);
           command.Options.Add(RequestFile);
@@ -157,24 +154,11 @@ handle it.");
                         var toolChoice = CliRuntime.WasSpecified(parseResult, ToolChoice) ? parseResult.GetValue(ToolChoice) : (__requestBase is { } __ToolChoiceBaseValue ? __ToolChoiceBaseValue.ToolChoice : default);
                         var reasoning = CliRuntime.WasSpecified(parseResult, Reasoning) ? parseResult.GetValue(Reasoning) : (__requestBase is { } __ReasoningBaseValue ? __ReasoningBaseValue.Reasoning : default);
                         var maxOutputTokens = CliRuntime.WasSpecified(parseResult, MaxOutputTokens) ? parseResult.GetValue(MaxOutputTokens) : (__requestBase is { } __MaxOutputTokensBaseValue ? __MaxOutputTokensBaseValue.MaxOutputTokens : default);
-                        var truncation = CliRuntime.WasSpecified(parseResult, Truncation) ? parseResult.GetValue(Truncation) : (__requestBase is { } __TruncationBaseValue ? __TruncationBaseValue.Truncation : default);                        var type = CliRuntime.WasSpecified(parseResult, RealtimeSessionCreateRequestGAOptionSetOptions.Type) ? parseResult.GetValue(RealtimeSessionCreateRequestGAOptionSetOptions.Type) : (__requestBase is { } __TypeBaseValue ? __TypeBaseValue.Type : default);
+                        var truncation = CliRuntime.WasSpecified(parseResult, Truncation) ? parseResult.GetValue(Truncation) : (__requestBase is { } __TruncationBaseValue ? __TruncationBaseValue.Truncation : default);                        var type = parseResult.GetRequiredValue(RealtimeSessionCreateRequestGAOptionSetOptions.Type);
                         var outputModalities = CliRuntime.WasSpecified(parseResult, RealtimeSessionCreateRequestGAOptionSetOptions.OutputModalities) ? parseResult.GetValue(RealtimeSessionCreateRequestGAOptionSetOptions.OutputModalities) : (__requestBase is { } __OutputModalitiesBaseValue ? __OutputModalitiesBaseValue.OutputModalities : default);
                         var instructions = CliRuntime.WasSpecified(parseResult, RealtimeSessionCreateRequestGAOptionSetOptions.Instructions) ? parseResult.GetValue(RealtimeSessionCreateRequestGAOptionSetOptions.Instructions) : (__requestBase is { } __InstructionsBaseValue ? __InstructionsBaseValue.Instructions : default);
                         var include = CliRuntime.WasSpecified(parseResult, RealtimeSessionCreateRequestGAOptionSetOptions.Include) ? parseResult.GetValue(RealtimeSessionCreateRequestGAOptionSetOptions.Include) : (__requestBase is { } __IncludeBaseValue ? __IncludeBaseValue.Include : default);
                         var parallelToolCalls = CliRuntime.WasSpecified(parseResult, RealtimeSessionCreateRequestGAOptionSetOptions.ParallelToolCalls) ? parseResult.GetValue(RealtimeSessionCreateRequestGAOptionSetOptions.ParallelToolCalls) : (__requestBase is { } __ParallelToolCallsBaseValue ? __ParallelToolCallsBaseValue.ParallelToolCalls : default);
-
-                        var __PromptBase = __requestBase is { } __PromptBaseValue ? __PromptBaseValue.Prompt : default;                        var promptId = parseResult.GetValue(PromptOptions.Id);
-                        var promptVersion = CliRuntime.WasSpecified(parseResult, PromptOptions.Version) ? parseResult.GetValue(PromptOptions.Version) : (__PromptBase is { } __PromptversionBaseValue ? __PromptversionBaseValue.Version : default);
-                        var __PromptSpecified = CliRuntime.WasSpecified(parseResult, PromptOptions.Id) || CliRuntime.WasSpecified(parseResult, PromptOptions.Version);
-                        var prompt =
-                            __PromptSpecified || __PromptBase is not null
-                                ? new global::tryAGI.OpenAI.PromptVariant1
-                                {
-	                                Id = promptId!,
-                                Version = promptVersion,
-
-                                }
-                                : __PromptBase;
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
 
 
@@ -193,7 +177,6 @@ handle it.");
                                     instructions: instructions,
                                     include: include,
                                     parallelToolCalls: parallelToolCalls,
-                                    prompt: prompt,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
 
                                 await CliRuntime.WriteSuccessAsync(parseResult, cancellationToken).ConfigureAwait(false);

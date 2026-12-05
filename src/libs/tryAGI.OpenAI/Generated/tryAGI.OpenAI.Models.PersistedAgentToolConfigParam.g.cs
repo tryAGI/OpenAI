@@ -272,6 +272,80 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.PersistedAgentToolConfigParamAutomations PickAutomations() => Automations is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Automations' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Enables notes in a project-owned memory store.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory? Memory { get; init; }
+#else
+        public global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory? Memory { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Memory))]
+#endif
+        public bool IsMemory => Memory != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickMemory(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory? value)
+        {
+            value = Memory;
+            return IsMemory;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory PickMemory() => Memory is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Memory' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Search, list, and read indexed session history.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory? History { get; init; }
+#else
+        public global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory? History { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(History))]
+#endif
+        public bool IsHistory => History != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickHistory(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory? value)
+        {
+            value = History;
+            return IsHistory;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory PickHistory() => History is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'History' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -436,6 +510,52 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator PersistedAgentToolConfigParam(global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory value) => new PersistedAgentToolConfigParam((global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory?(PersistedAgentToolConfigParam @this) => @this.Memory;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public PersistedAgentToolConfigParam(global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory? value)
+        {
+            Memory = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static PersistedAgentToolConfigParam FromMemory(global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory? value) => new PersistedAgentToolConfigParam(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator PersistedAgentToolConfigParam(global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory value) => new PersistedAgentToolConfigParam((global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory?(PersistedAgentToolConfigParam @this) => @this.History;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public PersistedAgentToolConfigParam(global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory? value)
+        {
+            History = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static PersistedAgentToolConfigParam FromHistory(global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory? value) => new PersistedAgentToolConfigParam(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public PersistedAgentToolConfigParam(
             global::tryAGI.OpenAI.PersistedAgentToolConfigParamDiscriminatorType? type,
             global::tryAGI.OpenAI.PersistedAgentToolConfigParamFunction? function,
@@ -444,7 +564,9 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.PersistedAgentToolConfigParamMcp? mcp,
             global::tryAGI.OpenAI.PersistedAgentToolConfigParamWebSearch? webSearch,
             global::tryAGI.OpenAI.PersistedAgentToolConfigParamComputerUse? computerUse,
-            global::tryAGI.OpenAI.PersistedAgentToolConfigParamAutomations? automations
+            global::tryAGI.OpenAI.PersistedAgentToolConfigParamAutomations? automations,
+            global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory? memory,
+            global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory? history
             )
         {
             Type = type;
@@ -456,12 +578,16 @@ namespace tryAGI.OpenAI
             WebSearch = webSearch;
             ComputerUse = computerUse;
             Automations = automations;
+            Memory = memory;
+            History = history;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            History as object ??
+            Memory as object ??
             Automations as object ??
             ComputerUse as object ??
             WebSearch as object ??
@@ -481,7 +607,9 @@ namespace tryAGI.OpenAI
             Mcp?.ToString() ??
             WebSearch?.ToString() ??
             ComputerUse?.ToString() ??
-            Automations?.ToString()
+            Automations?.ToString() ??
+            Memory?.ToString() ??
+            History?.ToString()
             ;
 
         /// <summary>
@@ -489,7 +617,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsFunction && !IsToolSearch && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations || !IsFunction && IsToolSearch && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations || !IsFunction && !IsToolSearch && IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations || !IsFunction && !IsToolSearch && !IsProgrammaticToolCalling && IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations || !IsFunction && !IsToolSearch && !IsProgrammaticToolCalling && !IsMcp && IsWebSearch && !IsComputerUse && !IsAutomations || !IsFunction && !IsToolSearch && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && IsComputerUse && !IsAutomations || !IsFunction && !IsToolSearch && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && IsAutomations;
+            return IsFunction && !IsToolSearch && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations && !IsMemory && !IsHistory || !IsFunction && IsToolSearch && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations && !IsMemory && !IsHistory || !IsFunction && !IsToolSearch && IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations && !IsMemory && !IsHistory || !IsFunction && !IsToolSearch && !IsProgrammaticToolCalling && IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations && !IsMemory && !IsHistory || !IsFunction && !IsToolSearch && !IsProgrammaticToolCalling && !IsMcp && IsWebSearch && !IsComputerUse && !IsAutomations && !IsMemory && !IsHistory || !IsFunction && !IsToolSearch && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && IsComputerUse && !IsAutomations && !IsMemory && !IsHistory || !IsFunction && !IsToolSearch && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && IsAutomations && !IsMemory && !IsHistory || !IsFunction && !IsToolSearch && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations && IsMemory && !IsHistory || !IsFunction && !IsToolSearch && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations && !IsMemory && IsHistory;
         }
 
         /// <summary>
@@ -503,6 +631,8 @@ namespace tryAGI.OpenAI
             global::System.Func<global::tryAGI.OpenAI.PersistedAgentToolConfigParamWebSearch, TResult>? webSearch = null,
             global::System.Func<global::tryAGI.OpenAI.PersistedAgentToolConfigParamComputerUse, TResult>? computerUse = null,
             global::System.Func<global::tryAGI.OpenAI.PersistedAgentToolConfigParamAutomations, TResult>? automations = null,
+            global::System.Func<global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory, TResult>? memory = null,
+            global::System.Func<global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory, TResult>? history = null,
             bool validate = true)
         {
             if (validate)
@@ -538,6 +668,14 @@ namespace tryAGI.OpenAI
             {
                 return automations(__value6);
             }
+            else if (Memory is { } __value7 && memory != null)
+            {
+                return memory(__value7);
+            }
+            else if (History is { } __value8 && history != null)
+            {
+                return history(__value8);
+            }
 
             return default(TResult);
         }
@@ -559,6 +697,10 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.PersistedAgentToolConfigParamComputerUse>? computerUse = null,
 
             global::System.Action<global::tryAGI.OpenAI.PersistedAgentToolConfigParamAutomations>? automations = null,
+
+            global::System.Action<global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory>? memory = null,
+
+            global::System.Action<global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory>? history = null,
             bool validate = true)
         {
             if (validate)
@@ -593,6 +735,14 @@ namespace tryAGI.OpenAI
             else if (Automations is { } __value6)
             {
                 automations?.Invoke(__value6);
+            }
+            else if (Memory is { } __value7)
+            {
+                memory?.Invoke(__value7);
+            }
+            else if (History is { } __value8)
+            {
+                history?.Invoke(__value8);
             }
         }
 
@@ -607,6 +757,8 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.PersistedAgentToolConfigParamWebSearch>? webSearch = null,
             global::System.Action<global::tryAGI.OpenAI.PersistedAgentToolConfigParamComputerUse>? computerUse = null,
             global::System.Action<global::tryAGI.OpenAI.PersistedAgentToolConfigParamAutomations>? automations = null,
+            global::System.Action<global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory>? memory = null,
+            global::System.Action<global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory>? history = null,
             bool validate = true)
         {
             if (validate)
@@ -641,6 +793,14 @@ namespace tryAGI.OpenAI
             else if (Automations is { } __value6)
             {
                 automations?.Invoke(__value6);
+            }
+            else if (Memory is { } __value7)
+            {
+                memory?.Invoke(__value7);
+            }
+            else if (History is { } __value8)
+            {
+                history?.Invoke(__value8);
             }
         }
 
@@ -665,6 +825,10 @@ namespace tryAGI.OpenAI
                 typeof(global::tryAGI.OpenAI.PersistedAgentToolConfigParamComputerUse),
                 Automations,
                 typeof(global::tryAGI.OpenAI.PersistedAgentToolConfigParamAutomations),
+                Memory,
+                typeof(global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory),
+                History,
+                typeof(global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -687,7 +851,9 @@ namespace tryAGI.OpenAI
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.PersistedAgentToolConfigParamMcp?>.Default.Equals(Mcp, other.Mcp) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.PersistedAgentToolConfigParamWebSearch?>.Default.Equals(WebSearch, other.WebSearch) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.PersistedAgentToolConfigParamComputerUse?>.Default.Equals(ComputerUse, other.ComputerUse) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.PersistedAgentToolConfigParamAutomations?>.Default.Equals(Automations, other.Automations)
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.PersistedAgentToolConfigParamAutomations?>.Default.Equals(Automations, other.Automations) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.PersistedAgentToolConfigParamMemory?>.Default.Equals(Memory, other.Memory) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.PersistedAgentToolConfigParamHistory?>.Default.Equals(History, other.History)
                 ;
         }
 

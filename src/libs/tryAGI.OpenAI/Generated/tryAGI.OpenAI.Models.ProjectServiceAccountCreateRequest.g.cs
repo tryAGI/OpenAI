@@ -9,6 +9,12 @@ namespace tryAGI.OpenAI
     public sealed partial class ProjectServiceAccountCreateRequest
     {
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("spend_limit")]
+        public global::tryAGI.OpenAI.CreateSpendLimitParams? SpendLimit { get; set; }
+
+        /// <summary>
         /// The name of the service account being created.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
@@ -39,6 +45,7 @@ namespace tryAGI.OpenAI
         /// <param name="name">
         /// The name of the service account being created.
         /// </param>
+        /// <param name="spendLimit"></param>
         /// <param name="createServiceAccountOnly"></param>
         /// <param name="expiresInSeconds">
         /// Number of seconds until the initial API key expires. If omitted or null, the key does not expire unless the effective organization or project policy requires an expiration. When a policy sets a maximum lifetime, this value must be provided and must not exceed that limit. A non-null value cannot be used when `create_service_account_only` is true.
@@ -48,9 +55,11 @@ namespace tryAGI.OpenAI
 #endif
         public ProjectServiceAccountCreateRequest(
             string name,
+            global::tryAGI.OpenAI.CreateSpendLimitParams? spendLimit,
             bool? createServiceAccountOnly,
             int? expiresInSeconds)
         {
+            this.SpendLimit = spendLimit;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.CreateServiceAccountOnly = createServiceAccountOnly;
             this.ExpiresInSeconds = expiresInSeconds;

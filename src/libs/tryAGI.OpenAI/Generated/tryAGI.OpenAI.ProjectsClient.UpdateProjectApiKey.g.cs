@@ -47,10 +47,11 @@ namespace tryAGI.OpenAI
 
         /// <summary>
         /// Update project API key<br/>
-        /// Updates the scopes and/or expiration of an existing API key in the project, including a<br/>
-        /// service-account-owned key. Requires permission to write project API keys.<br/>
-        /// Provide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay<br/>
-        /// unchanged; neither field accepts `null`. Both changes are saved together.<br/>
+        /// Updates the scopes, expiration, or monthly hard spend limit of an existing<br/>
+        /// project API key, including keys owned by service accounts. Requires<br/>
+        /// permission to write project API keys.<br/>
+        /// Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`.<br/>
+        /// Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.<br/>
         /// `scopes` replaces the key's scope restrictions using the same scope identifiers<br/>
         /// as the dashboard. An empty array means All permissions, subject to the owner's<br/>
         /// effective access; it does not mean no access. Use `["api.all.read"]` for read-only<br/>
@@ -89,10 +90,11 @@ namespace tryAGI.OpenAI
         }
         /// <summary>
         /// Update project API key<br/>
-        /// Updates the scopes and/or expiration of an existing API key in the project, including a<br/>
-        /// service-account-owned key. Requires permission to write project API keys.<br/>
-        /// Provide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay<br/>
-        /// unchanged; neither field accepts `null`. Both changes are saved together.<br/>
+        /// Updates the scopes, expiration, or monthly hard spend limit of an existing<br/>
+        /// project API key, including keys owned by service accounts. Requires<br/>
+        /// permission to write project API keys.<br/>
+        /// Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`.<br/>
+        /// Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.<br/>
         /// `scopes` replaces the key's scope restrictions using the same scope identifiers<br/>
         /// as the dashboard. An empty array means All permissions, subject to the owner's<br/>
         /// effective access; it does not mean no access. Use `["api.all.read"]` for read-only<br/>
@@ -396,13 +398,13 @@ namespace tryAGI.OpenAI
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_400 = global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_400, JsonSerializerContext);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_400, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_400 = global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_400, JsonSerializerContext);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_400, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -413,7 +415,7 @@ namespace tryAGI.OpenAI
 
                                 throw global::tryAGI.OpenAI.ApiException<global::tryAGI.OpenAI.ErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_400 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_400 is { Length: > 0 } ? __content_400 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_400,
                                     responseBody: __content_400,
                                     responseObject: __value_400,
@@ -433,13 +435,13 @@ namespace tryAGI.OpenAI
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_403 = global::tryAGI.OpenAI.PermissionErrorResponse.FromJson(__content_403, JsonSerializerContext);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.PermissionErrorResponse.FromJson(__content_403, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_403 = global::tryAGI.OpenAI.PermissionErrorResponse.FromJson(__content_403, JsonSerializerContext);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.PermissionErrorResponse.FromJson(__content_403, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -450,7 +452,7 @@ namespace tryAGI.OpenAI
 
                                 throw global::tryAGI.OpenAI.ApiException<global::tryAGI.OpenAI.PermissionErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_403 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_403,
                                     responseBody: __content_403,
                                     responseObject: __value_403,
@@ -470,13 +472,13 @@ namespace tryAGI.OpenAI
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_404 = global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_404, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_404 = global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_404, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -487,7 +489,7 @@ namespace tryAGI.OpenAI
 
                                 throw global::tryAGI.OpenAI.ApiException<global::tryAGI.OpenAI.ErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_404 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_404,
                                     responseBody: __content_404,
                                     responseObject: __value_404,
@@ -507,13 +509,13 @@ namespace tryAGI.OpenAI
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_429 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_429 = global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_429, JsonSerializerContext);
+                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_429, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_429 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_429 = global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_429, JsonSerializerContext);
+                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_429, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -524,7 +526,7 @@ namespace tryAGI.OpenAI
 
                                 throw global::tryAGI.OpenAI.ApiException<global::tryAGI.OpenAI.ErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_429 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_429 is { Length: > 0 } ? __content_429 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_429,
                                     responseBody: __content_429,
                                     responseObject: __value_429,
@@ -567,7 +569,7 @@ namespace tryAGI.OpenAI
                                 {
                                     throw global::tryAGI.OpenAI.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -612,7 +614,7 @@ namespace tryAGI.OpenAI
 
                                     throw global::tryAGI.OpenAI.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -631,10 +633,11 @@ namespace tryAGI.OpenAI
         }
         /// <summary>
         /// Update project API key<br/>
-        /// Updates the scopes and/or expiration of an existing API key in the project, including a<br/>
-        /// service-account-owned key. Requires permission to write project API keys.<br/>
-        /// Provide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay<br/>
-        /// unchanged; neither field accepts `null`. Both changes are saved together.<br/>
+        /// Updates the scopes, expiration, or monthly hard spend limit of an existing<br/>
+        /// project API key, including keys owned by service accounts. Requires<br/>
+        /// permission to write project API keys.<br/>
+        /// Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`.<br/>
+        /// Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.<br/>
         /// `scopes` replaces the key's scope restrictions using the same scope identifiers<br/>
         /// as the dashboard. An empty array means All permissions, subject to the owner's<br/>
         /// effective access; it does not mean no access. Use `["api.all.read"]` for read-only<br/>
@@ -648,6 +651,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         /// <param name="projectId"></param>
         /// <param name="apiKeyId"></param>
+        /// <param name="spendLimit"></param>
         /// <param name="expiresInSeconds">
         /// Number of seconds from this request until the API key expires. Must comply with the organization and project expiry policies. Expired keys cannot be updated. Retrying resets the expiry relative to the new request. Omit to keep the current expiration.
         /// </param>
@@ -660,6 +664,7 @@ namespace tryAGI.OpenAI
         public async global::System.Threading.Tasks.Task<global::tryAGI.OpenAI.ProjectApiKey> UpdateProjectApiKeyAsync(
             string projectId,
             string apiKeyId,
+            global::tryAGI.OpenAI.UpdateProjectKeySpendLimitParams? spendLimit = default,
             int? expiresInSeconds = default,
             global::System.Collections.Generic.IList<string>? scopes = default,
             global::tryAGI.OpenAI.AutoSDKRequestOptions? requestOptions = default,
@@ -667,6 +672,7 @@ namespace tryAGI.OpenAI
         {
             var __request = new global::tryAGI.OpenAI.UpdateProjectApiKeyBody
             {
+                SpendLimit = spendLimit,
                 ExpiresInSeconds = expiresInSeconds,
                 Scopes = scopes,
             };

@@ -36,6 +36,7 @@ internal static partial class CreateanAPIkeyforaserviceaccountCommandApiCommand
     {
         Description = @"",
     };
+    private static readonly CreateSpendLimitParamsOptionSet SpendLimitOptions = CreateSpendLimitParamsOptionSet.Create(@"spend-limit");
       private static Option<string?> Input { get; } = new(@"--input")
       {
           Description = "Load request JSON from a file path, '-' for stdin, or an inline JSON object/array string.",
@@ -83,7 +84,9 @@ Creates an API key for a service account in the project.");
                         command.Arguments.Add(ServiceAccountId);
                         command.Options.Add(NameOption);
                         command.Options.Add(Scopes);
-                        command.Options.Add(ExpiresInSeconds);
+                        command.Options.Add(ExpiresInSeconds);                        command.Options.Add(SpendLimitOptions.ThresholdAmount);
+                        command.Options.Add(SpendLimitOptions.Currency);
+                        command.Options.Add(SpendLimitOptions.Interval);
           command.Options.Add(Input);
           command.Options.Add(RequestJson);
           command.Options.Add(RequestFile);
@@ -114,6 +117,21 @@ Creates an API key for a service account in the project.");
                         var name = CliRuntime.WasSpecified(parseResult, NameOption) ? parseResult.GetValue(NameOption) : (__requestBase is { } __NameBaseValue ? __NameBaseValue.Name : default);
                         var scopes = CliRuntime.WasSpecified(parseResult, Scopes) ? parseResult.GetValue(Scopes) : (__requestBase is { } __ScopesBaseValue ? __ScopesBaseValue.Scopes : default);
                         var expiresInSeconds = CliRuntime.WasSpecified(parseResult, ExpiresInSeconds) ? parseResult.GetValue(ExpiresInSeconds) : (__requestBase is { } __ExpiresInSecondsBaseValue ? __ExpiresInSecondsBaseValue.ExpiresInSeconds : default);
+
+                        var __SpendLimitBase = __requestBase is { } __SpendLimitBaseValue ? __SpendLimitBaseValue.SpendLimit : default;                        var spendLimitThresholdAmount = parseResult.GetValue(SpendLimitOptions.ThresholdAmount);
+                        var spendLimitCurrency = parseResult.GetRequiredValue(SpendLimitOptions.Currency);
+                        var spendLimitInterval = parseResult.GetRequiredValue(SpendLimitOptions.Interval);
+                        var __SpendLimitSpecified = CliRuntime.WasSpecified(parseResult, SpendLimitOptions.ThresholdAmount) || CliRuntime.WasSpecified(parseResult, SpendLimitOptions.Currency) || CliRuntime.WasSpecified(parseResult, SpendLimitOptions.Interval);
+                        var spendLimit =
+                            __SpendLimitSpecified || __SpendLimitBase is not null
+                                ? new global::tryAGI.OpenAI.CreateSpendLimitParams
+                                {
+	                                ThresholdAmount = spendLimitThresholdAmount!,
+                                Currency = spendLimitCurrency,
+                                Interval = spendLimitInterval,
+
+                                }
+                                : __SpendLimitBase;
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
 
 
@@ -123,6 +141,7 @@ Creates an API key for a service account in the project.");
                                     name: name,
                                     scopes: scopes,
                                     expiresInSeconds: expiresInSeconds,
+                                    spendLimit: spendLimit,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
 
 

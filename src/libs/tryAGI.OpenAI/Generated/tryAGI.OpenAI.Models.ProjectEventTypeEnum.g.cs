@@ -87,6 +87,14 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        HealthAlertResolved,
+        /// <summary>
+        ///
+        /// </summary>
+        HealthAlertTriggered,
+        /// <summary>
+        ///
+        /// </summary>
         RealtimeCallIncoming,
         /// <summary>
         ///
@@ -149,6 +157,8 @@ namespace tryAGI.OpenAI
                 ProjectEventTypeEnum.FineTuningJobCancelled => "fine_tuning.job.cancelled",
                 ProjectEventTypeEnum.FineTuningJobFailed => "fine_tuning.job.failed",
                 ProjectEventTypeEnum.FineTuningJobSucceeded => "fine_tuning.job.succeeded",
+                ProjectEventTypeEnum.HealthAlertResolved => "health.alert.resolved",
+                ProjectEventTypeEnum.HealthAlertTriggered => "health.alert.triggered",
                 ProjectEventTypeEnum.RealtimeCallIncoming => "realtime.call.incoming",
                 ProjectEventTypeEnum.ResponseCancelled => "response.cancelled",
                 ProjectEventTypeEnum.ResponseCompleted => "response.completed",
@@ -186,6 +196,8 @@ namespace tryAGI.OpenAI
                 "fine_tuning.job.cancelled" => ProjectEventTypeEnum.FineTuningJobCancelled,
                 "fine_tuning.job.failed" => ProjectEventTypeEnum.FineTuningJobFailed,
                 "fine_tuning.job.succeeded" => ProjectEventTypeEnum.FineTuningJobSucceeded,
+                "health.alert.resolved" => ProjectEventTypeEnum.HealthAlertResolved,
+                "health.alert.triggered" => ProjectEventTypeEnum.HealthAlertTriggered,
                 "realtime.call.incoming" => ProjectEventTypeEnum.RealtimeCallIncoming,
                 "response.cancelled" => ProjectEventTypeEnum.ResponseCancelled,
                 "response.completed" => ProjectEventTypeEnum.ResponseCompleted,

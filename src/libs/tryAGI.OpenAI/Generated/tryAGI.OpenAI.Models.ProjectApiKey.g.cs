@@ -9,11 +9,17 @@ namespace tryAGI.OpenAI
     public sealed partial class ProjectApiKey
     {
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("spend_limit")]
+        public global::tryAGI.OpenAI.ApiKeySpendLimitBody? SpendLimit { get; set; }
+
+        /// <summary>
         /// The object type, which is always `organization.project.api_key`
         /// </summary>
+        /// <default>"organization.project.api_key"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ProjectApiKeyObjectJsonConverter))]
-        public global::tryAGI.OpenAI.ProjectApiKeyObject Object { get; set; }
+        public string Object { get; set; } = "organization.project.api_key";
 
         /// <summary>
         /// The redacted value of the API key
@@ -35,6 +41,20 @@ namespace tryAGI.OpenAI
         [global::System.Text.Json.Serialization.JsonPropertyName("created_at")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required int CreatedAt { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("status")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ProjectApiKeyStatusJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::tryAGI.OpenAI.ProjectApiKeyStatus Status { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("deleted_at")]
+        public int? DeletedAt { get; set; }
 
         /// <summary>
         /// The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
@@ -88,6 +108,7 @@ namespace tryAGI.OpenAI
         /// <param name="createdAt">
         /// The Unix timestamp (in seconds) of when the API key was created
         /// </param>
+        /// <param name="status"></param>
         /// <param name="id">
         /// The identifier, which can be referenced in API endpoints
         /// </param>
@@ -95,14 +116,16 @@ namespace tryAGI.OpenAI
         /// Whether the API key's owner currently has effective access to the project.
         /// </param>
         /// <param name="owner"></param>
-        /// <param name="object">
-        /// The object type, which is always `organization.project.api_key`
-        /// </param>
+        /// <param name="spendLimit"></param>
+        /// <param name="deletedAt"></param>
         /// <param name="expiresAt">
         /// The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
         /// </param>
         /// <param name="lastUsedAt">
         /// The Unix timestamp (in seconds) of when the API key was last used.
+        /// </param>
+        /// <param name="object">
+        /// The object type, which is always `organization.project.api_key`
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -111,17 +134,23 @@ namespace tryAGI.OpenAI
             string redactedValue,
             string name,
             int createdAt,
+            global::tryAGI.OpenAI.ProjectApiKeyStatus status,
             string id,
             global::tryAGI.OpenAI.ProjectApiKeyOwnerProjectAccess ownerProjectAccess,
             global::tryAGI.OpenAI.ProjectApiKeyOwner owner,
-            global::tryAGI.OpenAI.ProjectApiKeyObject @object,
+            global::tryAGI.OpenAI.ApiKeySpendLimitBody? spendLimit,
+            int? deletedAt,
             int? expiresAt,
-            int? lastUsedAt)
+            int? lastUsedAt,
+            string @object = "organization.project.api_key")
         {
+            this.SpendLimit = spendLimit;
             this.Object = @object;
             this.RedactedValue = redactedValue ?? throw new global::System.ArgumentNullException(nameof(redactedValue));
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.CreatedAt = createdAt;
+            this.Status = status;
+            this.DeletedAt = deletedAt;
             this.ExpiresAt = expiresAt;
             this.LastUsedAt = lastUsedAt;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

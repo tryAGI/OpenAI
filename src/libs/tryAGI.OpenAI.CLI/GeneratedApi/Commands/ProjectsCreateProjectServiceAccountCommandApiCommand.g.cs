@@ -29,6 +29,7 @@ internal static partial class ProjectsCreateProjectServiceAccountCommandApiComma
     {
         Description = @"Number of seconds until the initial API key expires. If omitted or null, the key does not expire unless the effective organization or project policy requires an expiration. When a policy sets a maximum lifetime, this value must be provided and must not exceed that limit. A non-null value cannot be used when `create_service_account_only` is true.",
     };
+    private static readonly CreateSpendLimitParamsOptionSet SpendLimitOptions = CreateSpendLimitParamsOptionSet.Create(@"spend-limit");
       private static Option<string?> Input { get; } = new(@"--input")
       {
           Description = "Load request JSON from a file path, '-' for stdin, or an inline JSON object/array string.",
@@ -75,7 +76,9 @@ Creates a new service account in the project. By default, this also returns an u
                         command.Arguments.Add(ProjectId);
                         command.Options.Add(NameOption);
                         command.Options.Add(CreateServiceAccountOnly);
-                        command.Options.Add(ExpiresInSeconds);
+                        command.Options.Add(ExpiresInSeconds);                        command.Options.Add(SpendLimitOptions.ThresholdAmount);
+                        command.Options.Add(SpendLimitOptions.Currency);
+                        command.Options.Add(SpendLimitOptions.Interval);
           command.Options.Add(Input);
           command.Options.Add(RequestJson);
           command.Options.Add(RequestFile);
@@ -105,6 +108,21 @@ Creates a new service account in the project. By default, this also returns an u
                         var name = parseResult.GetRequiredValue(NameOption);
                         var createServiceAccountOnly = CliRuntime.WasSpecified(parseResult, CreateServiceAccountOnly) ? parseResult.GetValue(CreateServiceAccountOnly) : (__requestBase is { } __CreateServiceAccountOnlyBaseValue ? __CreateServiceAccountOnlyBaseValue.CreateServiceAccountOnly : default);
                         var expiresInSeconds = CliRuntime.WasSpecified(parseResult, ExpiresInSeconds) ? parseResult.GetValue(ExpiresInSeconds) : (__requestBase is { } __ExpiresInSecondsBaseValue ? __ExpiresInSecondsBaseValue.ExpiresInSeconds : default);
+
+                        var __SpendLimitBase = __requestBase is { } __SpendLimitBaseValue ? __SpendLimitBaseValue.SpendLimit : default;                        var spendLimitThresholdAmount = parseResult.GetValue(SpendLimitOptions.ThresholdAmount);
+                        var spendLimitCurrency = parseResult.GetRequiredValue(SpendLimitOptions.Currency);
+                        var spendLimitInterval = parseResult.GetRequiredValue(SpendLimitOptions.Interval);
+                        var __SpendLimitSpecified = CliRuntime.WasSpecified(parseResult, SpendLimitOptions.ThresholdAmount) || CliRuntime.WasSpecified(parseResult, SpendLimitOptions.Currency) || CliRuntime.WasSpecified(parseResult, SpendLimitOptions.Interval);
+                        var spendLimit =
+                            __SpendLimitSpecified || __SpendLimitBase is not null
+                                ? new global::tryAGI.OpenAI.CreateSpendLimitParams
+                                {
+	                                ThresholdAmount = spendLimitThresholdAmount!,
+                                Currency = spendLimitCurrency,
+                                Interval = spendLimitInterval,
+
+                                }
+                                : __SpendLimitBase;
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
 
 
@@ -113,6 +131,7 @@ Creates a new service account in the project. By default, this also returns an u
                                     name: name,
                                     createServiceAccountOnly: createServiceAccountOnly,
                                     expiresInSeconds: expiresInSeconds,
+                                    spendLimit: spendLimit,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
 
 

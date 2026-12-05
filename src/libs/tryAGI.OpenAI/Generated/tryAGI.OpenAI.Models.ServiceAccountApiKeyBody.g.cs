@@ -9,6 +9,12 @@ namespace tryAGI.OpenAI
     public sealed partial class ServiceAccountApiKeyBody
     {
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("spend_limit")]
+        public global::tryAGI.OpenAI.ApiKeySpendLimitBody? SpendLimit { get; set; }
+
+        /// <summary>
         /// The object type, which is always `organization.project.service_account.api_key`<br/>
         /// Default Value: organization.project.service_account.api_key
         /// </summary>
@@ -72,6 +78,7 @@ namespace tryAGI.OpenAI
         /// <param name="id">
         /// The identifier of the API key.
         /// </param>
+        /// <param name="spendLimit"></param>
         /// <param name="expiresAt"></param>
         /// <param name="object">
         /// The object type, which is always `organization.project.service_account.api_key`<br/>
@@ -85,9 +92,11 @@ namespace tryAGI.OpenAI
             string name,
             int createdAt,
             string id,
+            global::tryAGI.OpenAI.ApiKeySpendLimitBody? spendLimit,
             int? expiresAt,
             global::tryAGI.OpenAI.ServiceAccountApiKeyBodyObject @object = global::tryAGI.OpenAI.ServiceAccountApiKeyBodyObject.OrganizationProjectServiceAccountApiKey)
         {
+            this.SpendLimit = spendLimit;
             this.Object = @object;
             this.Value = value ?? throw new global::System.ArgumentNullException(nameof(value));
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));

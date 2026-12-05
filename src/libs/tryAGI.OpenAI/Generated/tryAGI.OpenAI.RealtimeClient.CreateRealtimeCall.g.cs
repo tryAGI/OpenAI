@@ -147,17 +147,20 @@ namespace tryAGI.OpenAI
             }
 
                             var __httpRequestContent = new global::System.Net.Http.MultipartFormDataContent();
+                            var __contentSdp = new global::System.Net.Http.StringContent(request.Sdp ?? string.Empty);
+                            __contentSdp.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/sdp");
                             __httpRequestContent.Add(
-                                content: new global::System.Net.Http.StringContent(request.Sdp ?? string.Empty),
+                                content: __contentSdp,
                                 name: "\"sdp\"");
 
                             if (request.Session != default)
                             {
 
+                                var __contentSession = new global::System.Net.Http.StringContent((request.Session!).ToJson(JsonSerializerContext));
+                                __contentSession.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.Session.ToJson(JsonSerializerContext)),
+                                    content: __contentSession,
                                     name: "\"session\"");
-
                             }
 
                             __httpRequest.Content = __httpRequestContent;
@@ -386,7 +389,7 @@ namespace tryAGI.OpenAI
 
                                 throw global::tryAGI.OpenAI.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __ex,
                                     responseBody: __content,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -490,17 +493,20 @@ namespace tryAGI.OpenAI
             }
 
                             var __httpRequestContent = new global::System.Net.Http.MultipartFormDataContent();
+                            var __contentSdp = new global::System.Net.Http.StringContent(request.Sdp ?? string.Empty);
+                            __contentSdp.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/sdp");
                             __httpRequestContent.Add(
-                                content: new global::System.Net.Http.StringContent(request.Sdp ?? string.Empty),
+                                content: __contentSdp,
                                 name: "\"sdp\"");
 
                             if (request.Session != default)
                             {
 
+                                var __contentSession = new global::System.Net.Http.StringContent((request.Session!).ToJson(JsonSerializerContext));
+                                __contentSession.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.Session.ToJson(JsonSerializerContext)),
+                                    content: __contentSession,
                                     name: "\"session\"");
-
                             }
 
                             __httpRequest.Content = __httpRequestContent;
@@ -733,7 +739,7 @@ namespace tryAGI.OpenAI
 
                                 throw global::tryAGI.OpenAI.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __ex,
                                     responseBody: __content,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -836,17 +842,20 @@ namespace tryAGI.OpenAI
             }
 
                             var __httpRequestContent = new global::System.Net.Http.MultipartFormDataContent();
+                            var __contentSdp = new global::System.Net.Http.StringContent(request.Sdp ?? string.Empty);
+                            __contentSdp.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/sdp");
                             __httpRequestContent.Add(
-                                content: new global::System.Net.Http.StringContent(request.Sdp ?? string.Empty),
+                                content: __contentSdp,
                                 name: "\"sdp\"");
 
                             if (request.Session != default)
                             {
 
+                                var __contentSession = new global::System.Net.Http.StringContent((request.Session!).ToJson(JsonSerializerContext));
+                                __contentSession.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.Session.ToJson(JsonSerializerContext)),
+                                    content: __contentSession,
                                     name: "\"session\"");
-
                             }
 
                             __httpRequest.Content = __httpRequestContent;
@@ -1112,7 +1121,7 @@ namespace tryAGI.OpenAI
 
                                     throw global::tryAGI.OpenAI.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
