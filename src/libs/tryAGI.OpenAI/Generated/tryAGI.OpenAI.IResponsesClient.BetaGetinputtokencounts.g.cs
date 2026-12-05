@@ -43,6 +43,9 @@ namespace tryAGI.OpenAI
         /// </summary>
         /// <param name="openaiBeta"></param>
         /// <param name="model"></param>
+        /// <param name="accessPrograms">
+        /// Access-program settings to use when counting input tokens.
+        /// </param>
         /// <param name="input"></param>
         /// <param name="previousResponseId"></param>
         /// <param name="tools"></param>
@@ -61,6 +64,7 @@ namespace tryAGI.OpenAI
         global::System.Threading.Tasks.Task<global::tryAGI.OpenAI.BetaTokenCountsResource> BetaGetinputtokencountsAsync(
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaGetinputtokencountsOpenaiBetaItem>? openaiBeta = default,
             string? model = default,
+            global::tryAGI.OpenAI.BetaTokenCountAccessProgramsParam? accessPrograms = default,
             global::tryAGI.OpenAI.OneOf<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>>? input = default,
             string? previousResponseId = default,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaTool>? tools = default,

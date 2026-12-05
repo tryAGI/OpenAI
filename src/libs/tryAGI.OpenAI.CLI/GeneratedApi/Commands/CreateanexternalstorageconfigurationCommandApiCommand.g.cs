@@ -14,7 +14,7 @@ internal static partial class CreateanexternalstorageconfigurationCommandApiComm
         Required = true,
     };
 
-    private static Option<global::tryAGI.OpenAI.Provider3> Provider { get; } = new(
+    private static Option<global::tryAGI.OpenAI.Provider2> Provider { get; } = new(
         name: @"--provider")
     {
         Description = @"",
@@ -37,7 +37,7 @@ internal static partial class CreateanexternalstorageconfigurationCommandApiComm
           DefaultValueFactory = _ => "30m",
       };
 
-                    private static string FormatResponse(ParseResult parseResult, global::tryAGI.OpenAI.ExternalStorageResponse value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
+                    private static string FormatResponse(ParseResult parseResult, global::tryAGI.OpenAI.ExternalStorageCreateResource value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
                     {
                         string? text = null;
                         CustomizeResponseText(parseResult, value, ref text);
@@ -53,7 +53,7 @@ internal static partial class CreateanexternalstorageconfigurationCommandApiComm
                         return CliRuntime.FormatHumanReadable(value, context, truncateLongStrings, hints);
                     }
 
-                    static partial void CustomizeResponseText(ParseResult parseResult, global::tryAGI.OpenAI.ExternalStorageResponse value, ref string? text);
+                    static partial void CustomizeResponseText(ParseResult parseResult, global::tryAGI.OpenAI.ExternalStorageCreateResource value, ref string? text);
                     static partial void CustomizeResponseFormatHints(Dictionary<string, CliFormatHint> hints);
 
 

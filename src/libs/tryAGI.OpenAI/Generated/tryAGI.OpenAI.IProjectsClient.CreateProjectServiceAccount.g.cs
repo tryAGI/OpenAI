@@ -39,6 +39,7 @@ namespace tryAGI.OpenAI
         /// Creates a new service account in the project. By default, this also returns an unredacted API key for the service account.
         /// </summary>
         /// <param name="projectId"></param>
+        /// <param name="spendLimit"></param>
         /// <param name="name">
         /// The name of the service account being created.
         /// </param>
@@ -52,6 +53,7 @@ namespace tryAGI.OpenAI
         global::System.Threading.Tasks.Task<global::tryAGI.OpenAI.ProjectServiceAccountCreateResponse> CreateProjectServiceAccountAsync(
             string projectId,
             string name,
+            global::tryAGI.OpenAI.CreateSpendLimitParams? spendLimit = default,
             bool? createServiceAccountOnly = default,
             int? expiresInSeconds = default,
             global::tryAGI.OpenAI.AutoSDKRequestOptions? requestOptions = default,

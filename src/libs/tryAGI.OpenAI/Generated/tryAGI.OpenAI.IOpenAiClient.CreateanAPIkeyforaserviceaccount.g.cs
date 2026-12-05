@@ -63,6 +63,7 @@ namespace tryAGI.OpenAI
         /// API key scopes.
         /// </param>
         /// <param name="expiresInSeconds"></param>
+        /// <param name="spendLimit"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -72,6 +73,7 @@ namespace tryAGI.OpenAI
             string? name = default,
             global::System.Collections.Generic.IList<string>? scopes = default,
             int? expiresInSeconds = default,
+            global::tryAGI.OpenAI.CreateSpendLimitParams? spendLimit = default,
             global::tryAGI.OpenAI.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

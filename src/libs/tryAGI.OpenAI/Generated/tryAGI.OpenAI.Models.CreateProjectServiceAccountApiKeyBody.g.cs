@@ -27,6 +27,12 @@ namespace tryAGI.OpenAI
         public int? ExpiresInSeconds { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("spend_limit")]
+        public global::tryAGI.OpenAI.CreateSpendLimitParams? SpendLimit { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -42,17 +48,20 @@ namespace tryAGI.OpenAI
         /// API key scopes.
         /// </param>
         /// <param name="expiresInSeconds"></param>
+        /// <param name="spendLimit"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public CreateProjectServiceAccountApiKeyBody(
             string? name,
             global::System.Collections.Generic.IList<string>? scopes,
-            int? expiresInSeconds)
+            int? expiresInSeconds,
+            global::tryAGI.OpenAI.CreateSpendLimitParams? spendLimit)
         {
             this.Name = name;
             this.Scopes = scopes;
             this.ExpiresInSeconds = expiresInSeconds;
+            this.SpendLimit = spendLimit;
         }
 
         /// <summary>

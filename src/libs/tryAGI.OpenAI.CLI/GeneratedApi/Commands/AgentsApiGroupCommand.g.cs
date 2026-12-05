@@ -20,11 +20,16 @@ internal static partial class AgentsApiGroupCommand
                          command.Subcommands.Add(AgentsCreateAgentSessionCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsCreateAgentSessionAsStreamCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsCreateAgentSessionEventsCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsCreateHistoryStoreCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsCreateMemoryNoteCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsCreateMemoryStoreCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsDeleteAgentCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsDeleteAgentAutomationCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsDeleteAgentEnvironmentTemplateCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsDeleteAgentSessionCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsDeleteAgentSessionArtifactCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsDeleteHistoryStoreCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsDeleteMemoryNoteCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsGetAgentAutomationCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsGetAgentAutomationInvocationCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsListAgentAutomationInvocationsCommandApiCommand.Create());
@@ -44,6 +49,10 @@ internal static partial class AgentsApiGroupCommand
                          command.Subcommands.Add(AgentsListAgentSessionTurnsCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsListAgentSessionsCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsListAgentsCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsListHistoryStoreSessionsCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsListHistoryStoresCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsListMemoryNotesCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsListMemoryStoresCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsPauseAgentAutomationCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsResumeAgentAutomationCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsRetrieveAgentCommandApiCommand.Create());
@@ -55,10 +64,16 @@ internal static partial class AgentsApiGroupCommand
                          command.Subcommands.Add(AgentsRetrieveAgentSessionSubagentCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsRetrieveAgentSessionSubagentTurnCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsRetrieveAgentSessionTurnCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsRetrieveHistoryStoreCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsRetrieveMemoryNoteCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsRetrieveMemoryStoreCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsUpdateAgentCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsUpdateAgentAutomationCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsUpdateAgentEnvironmentTemplateCommandApiCommand.Create());
                          command.Subcommands.Add(AgentsUpdateAgentSessionCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsUpdateHistoryStoreCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsUpdateMemoryNoteCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsUpdateMemoryStoreCommandApiCommand.Create());
         CustomizeCommand(ref command);
         return command;
     }

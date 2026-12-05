@@ -12,8 +12,8 @@ namespace tryAGI.OpenAI
         /// The external storage provider configuration.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("provider")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ProviderJsonConverter))]
-        public global::tryAGI.OpenAI.Provider? Provider { get; set; }
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.Provider4JsonConverter))]
+        public global::tryAGI.OpenAI.Provider4? Provider { get; set; }
 
         /// <summary>
         /// The OpenAI geography derived from the storage region.
@@ -40,7 +40,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public AuditLogExternalStorageRegisteredData(
-            global::tryAGI.OpenAI.Provider? provider,
+            global::tryAGI.OpenAI.Provider4? provider,
             string? geography)
         {
             this.Provider = provider;

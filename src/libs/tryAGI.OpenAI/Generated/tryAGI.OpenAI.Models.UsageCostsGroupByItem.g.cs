@@ -19,6 +19,10 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        CompletionWindow,
+        /// <summary>
+        ///
+        /// </summary>
         LineItem,
         /// <summary>
         ///
@@ -44,6 +48,7 @@ namespace tryAGI.OpenAI
             {
                 UsageCostsGroupByItem.ApiKeyId => "api_key_id",
                 UsageCostsGroupByItem.ApiSource => "api_source",
+                UsageCostsGroupByItem.CompletionWindow => "completion_window",
                 UsageCostsGroupByItem.LineItem => "line_item",
                 UsageCostsGroupByItem.ProjectId => "project_id",
                 UsageCostsGroupByItem.UserId => "user_id",
@@ -59,6 +64,7 @@ namespace tryAGI.OpenAI
             {
                 "api_key_id" => UsageCostsGroupByItem.ApiKeyId,
                 "api_source" => UsageCostsGroupByItem.ApiSource,
+                "completion_window" => UsageCostsGroupByItem.CompletionWindow,
                 "line_item" => UsageCostsGroupByItem.LineItem,
                 "project_id" => UsageCostsGroupByItem.ProjectId,
                 "user_id" => UsageCostsGroupByItem.UserId,

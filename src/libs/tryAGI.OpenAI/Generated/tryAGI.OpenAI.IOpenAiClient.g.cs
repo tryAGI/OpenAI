@@ -110,11 +110,6 @@ namespace tryAGI.OpenAI
         public EmbeddingsClient Embeddings { get; }
 
         /// <summary>
-        /// Manage and run evals in the OpenAI platform.
-        /// </summary>
-        public EvalsClient Evals { get; }
-
-        /// <summary>
         /// Files are used to upload documents that can be used with features like Assistants and Fine-tuning.
         /// </summary>
         public FilesClient Files { get; }

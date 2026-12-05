@@ -15,6 +15,12 @@ namespace tryAGI.OpenAI
         public string? Model { get; set; }
 
         /// <summary>
+        /// Access-program settings to use when counting input tokens.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("access_programs")]
+        public global::tryAGI.OpenAI.TokenCountAccessProgramsParam? AccessPrograms { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("input")]
@@ -45,7 +51,9 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.Reasoning? Reasoning { get; set; }
 
         /// <summary>
-        /// The truncation strategy to use for the model response. - `auto`: If the input to this Response exceeds the model's context window size, the model will truncate the response to fit the context window by dropping items from the beginning of the conversation. - `disabled` (default): If the input size will exceed the context window size for a model, the request will fail with a 400 error.
+        /// The truncation strategy to use for the model response.<br/>
+        /// - `auto`: If the input to this Response exceeds the model's context window size, the model will truncate the response to fit the context window by dropping items from the beginning of the conversation. On some models, trimming can begin earlier because the API subtracts the model's maximum output allowance from its input limit before counting tokens.<br/>
+        /// - `disabled` (default): If the input size will exceed the context window size for a model, the request will fail with a 400 error.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("truncation")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.TruncationEnumJsonConverter))]
@@ -92,6 +100,9 @@ namespace tryAGI.OpenAI
         /// Initializes a new instance of the <see cref="TokenCountsBody" /> class.
         /// </summary>
         /// <param name="model"></param>
+        /// <param name="accessPrograms">
+        /// Access-program settings to use when counting input tokens.
+        /// </param>
         /// <param name="input"></param>
         /// <param name="previousResponseId"></param>
         /// <param name="tools"></param>
@@ -109,6 +120,7 @@ namespace tryAGI.OpenAI
 #endif
         public TokenCountsBody(
             string? model,
+            global::tryAGI.OpenAI.TokenCountAccessProgramsParam? accessPrograms,
             global::tryAGI.OpenAI.OneOf<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputItem>>? input,
             string? previousResponseId,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.Tool>? tools,
@@ -121,6 +133,7 @@ namespace tryAGI.OpenAI
             bool? parallelToolCalls)
         {
             this.Model = model;
+            this.AccessPrograms = accessPrograms;
             this.Input = input;
             this.PreviousResponseId = previousResponseId;
             this.Tools = tools;

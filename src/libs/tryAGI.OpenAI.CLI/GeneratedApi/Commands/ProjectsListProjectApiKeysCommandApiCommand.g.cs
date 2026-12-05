@@ -30,7 +30,14 @@ internal static partial class ProjectsListProjectApiKeysCommandApiCommand
     private static Option<global::tryAGI.OpenAI.ListProjectApiKeysOwnerProjectAccess?> OwnerProjectAccess { get; } = new(
         name: @"--owner-project-access")
     {
-        Description = @"Filter API keys by whether the owner currently has effective access to the project. Use `active` for owners with access, `inactive` for owners without access, or `any` for all enabled project API keys. If omitted, the endpoint applies its existing membership-based visibility rules, which may exclude some enabled keys.
+        Description = @"Filter API keys by whether the owner currently has effective access to the project. Use `active` for owners with access, `inactive` for owners without access, or `any` to include retained keys whose owners have lost access. This filter is independent of the key's `status`. If omitted, the endpoint applies its existing membership-based visibility rules.
+",
+    };
+
+    private static Option<global::tryAGI.OpenAI.ProjectApiKeyStatusFilter?> Status { get; } = new(
+        name: @"--status")
+    {
+        Description = @"Filter by the credential's status, independently of its owner's project access. Use `active` for enabled, unexpired keys, `inactive` for expired, disabled, or revoked keys, or `all` for both. If omitted, existing results and ordering are preserved, which can include expired keys.
 ",
     };
 
@@ -59,11 +66,22 @@ internal static partial class ProjectsListProjectApiKeysCommandApiCommand
     public static Command Create(string? commandName = null)
     {
         var command = new Command(commandName ?? @"list-project-api-keys", @"List project API keys
-Returns a list of API keys in the project.");
+Returns a list of API keys in the project. Use `status` to list active,
+inactive, or all retained keys. Inactive keys include expired, disabled,
+and revoked keys. Omitting `status` preserves the existing results and
+ordering, which can include expired keys.
+
+Status-filtered lists may take time to reflect changes, including revocations.
+Keep filters unchanged between pages; each page is a separate read. To check
+a known key's current retained metadata, use the retrieve endpoint with
+`include_disabled=true`. Keys whose owner or redacted value is no longer
+retained are omitted.
+");
                         command.Arguments.Add(ProjectId);
                         command.Options.Add(Limit);
                         command.Options.Add(After);
                         command.Options.Add(OwnerProjectAccess);
+                        command.Options.Add(Status);
 
 
         command.SetAction(async (ParseResult parseResult, CancellationToken cancellationToken) =>
@@ -73,6 +91,7 @@ Returns a list of API keys in the project.");
                         var limit = parseResult.GetValue(Limit);
                         var after = parseResult.GetValue(After);
                         var ownerProjectAccess = parseResult.GetValue(OwnerProjectAccess);
+                        var status = parseResult.GetValue(Status);
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
 
 
@@ -81,6 +100,7 @@ Returns a list of API keys in the project.");
                                     limit: limit,
                                     after: after,
                                     ownerProjectAccess: ownerProjectAccess,
+                                    status: status,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
 
 
