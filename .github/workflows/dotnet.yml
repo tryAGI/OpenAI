@@ -47,22 +47,13 @@ jobs:
           --maxcpucount:1
           -p:UseSharedCompilation=false
         
-      - name: Test
+      # Release tests must be reproducible without external provider credentials.
+      # Credential-gated integration tests remain available for explicit live runs.
+      - name: Test without provider credentials
         run: dotnet test
           --configuration Release
           --logger GitHubActions
           --no-build
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          FIREWORKS_API_KEY: ${{ secrets.FIREWORKS_API_KEY }}
-          DEEPINFRA_API_KEY: ${{ secrets.DEEPINFRA_API_KEY }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
-          TOGETHER_CHAT_MODEL: ${{ vars.TOGETHER_CHAT_MODEL }}
-          TOKEN_FOR_GITHUB_MODELS: ${{ secrets.TOKEN_FOR_GITHUB_MODELS }}
-          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
-          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
           
       - name: NuGet login (trusted publishing)
         id: nuget_login
