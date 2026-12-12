@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.VaultCredentialAuthResourceEnvironmentVariableType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0571.Create_VaultCredentialAuthResourceEnvironmentVariableType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0572.Create_VaultCredentialAuthResourceEnvironmentVariableType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.VaultCredentialAuthResourceEnvironmentVariableType?))
                 {

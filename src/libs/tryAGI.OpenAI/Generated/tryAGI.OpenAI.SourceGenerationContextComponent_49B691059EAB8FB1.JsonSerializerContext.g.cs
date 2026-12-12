@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.MessageContentTextAnnotationsFilePathObjectType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0201.Create_MessageContentTextAnnotationsFilePathObjectType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0202.Create_MessageContentTextAnnotationsFilePathObjectType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.MessageContentTextAnnotationsFilePathObjectType?))
                 {

@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.TaskGroupItemObject))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0553.Create_TaskGroupItemObject2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0554.Create_TaskGroupItemObject2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.TaskGroupItemObject?))
                 {

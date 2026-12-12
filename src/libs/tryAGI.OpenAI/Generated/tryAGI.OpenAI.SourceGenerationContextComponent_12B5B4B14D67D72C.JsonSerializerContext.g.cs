@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.StaticChunkingStrategyResponseParamType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0552.Create_StaticChunkingStrategyResponseParamType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0553.Create_StaticChunkingStrategyResponseParamType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.StaticChunkingStrategyResponseParamType?))
                 {

@@ -124,6 +124,43 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.InputFileContent PickInputFile() => InputFile is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'InputFile' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Native Responses audio input for a user message. Supply exactly one of audio_url or file_id. Container formats may omit format; raw PCM requires a mono signed 16-bit little-endian source and its actual sample rate.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.InputAudioContent? InputAudio { get; init; }
+#else
+        public global::tryAGI.OpenAI.InputAudioContent? InputAudio { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(InputAudio))]
+#endif
+        public bool IsInputAudio => InputAudio != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickInputAudio(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.InputAudioContent? value)
+        {
+            value = InputAudio;
+            return IsInputAudio;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.InputAudioContent PickInputAudio() => InputAudio is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'InputAudio' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -196,11 +233,35 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator InputContent(global::tryAGI.OpenAI.InputAudioContent value) => new InputContent((global::tryAGI.OpenAI.InputAudioContent?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.InputAudioContent?(InputContent @this) => @this.InputAudio;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public InputContent(global::tryAGI.OpenAI.InputAudioContent? value)
+        {
+            InputAudio = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static InputContent FromInputAudio(global::tryAGI.OpenAI.InputAudioContent? value) => new InputContent(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public InputContent(
             global::tryAGI.OpenAI.InputContentDiscriminatorType? type,
             global::tryAGI.OpenAI.InputTextContent? inputText,
             global::tryAGI.OpenAI.InputImageContent? inputImage,
-            global::tryAGI.OpenAI.InputFileContent? inputFile
+            global::tryAGI.OpenAI.InputFileContent? inputFile,
+            global::tryAGI.OpenAI.InputAudioContent? inputAudio
             )
         {
             Type = type;
@@ -208,12 +269,14 @@ namespace tryAGI.OpenAI
             InputText = inputText;
             InputImage = inputImage;
             InputFile = inputFile;
+            InputAudio = inputAudio;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            InputAudio as object ??
             InputFile as object ??
             InputImage as object ??
             InputText as object
@@ -225,7 +288,8 @@ namespace tryAGI.OpenAI
         public override string? ToString() =>
             InputText?.ToString() ??
             InputImage?.ToString() ??
-            InputFile?.ToString()
+            InputFile?.ToString() ??
+            InputAudio?.ToString()
             ;
 
         /// <summary>
@@ -233,7 +297,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsInputText && !IsInputImage && !IsInputFile || !IsInputText && IsInputImage && !IsInputFile || !IsInputText && !IsInputImage && IsInputFile;
+            return IsInputText && !IsInputImage && !IsInputFile && !IsInputAudio || !IsInputText && IsInputImage && !IsInputFile && !IsInputAudio || !IsInputText && !IsInputImage && IsInputFile && !IsInputAudio || !IsInputText && !IsInputImage && !IsInputFile && IsInputAudio;
         }
 
         /// <summary>
@@ -243,6 +307,7 @@ namespace tryAGI.OpenAI
             global::System.Func<global::tryAGI.OpenAI.InputTextContent, TResult>? inputText = null,
             global::System.Func<global::tryAGI.OpenAI.InputImageContent, TResult>? inputImage = null,
             global::System.Func<global::tryAGI.OpenAI.InputFileContent, TResult>? inputFile = null,
+            global::System.Func<global::tryAGI.OpenAI.InputAudioContent, TResult>? inputAudio = null,
             bool validate = true)
         {
             if (validate)
@@ -262,6 +327,10 @@ namespace tryAGI.OpenAI
             {
                 return inputFile(__value2);
             }
+            else if (InputAudio is { } __value3 && inputAudio != null)
+            {
+                return inputAudio(__value3);
+            }
 
             return default(TResult);
         }
@@ -275,6 +344,8 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.InputImageContent>? inputImage = null,
 
             global::System.Action<global::tryAGI.OpenAI.InputFileContent>? inputFile = null,
+
+            global::System.Action<global::tryAGI.OpenAI.InputAudioContent>? inputAudio = null,
             bool validate = true)
         {
             if (validate)
@@ -293,6 +364,10 @@ namespace tryAGI.OpenAI
             else if (InputFile is { } __value2)
             {
                 inputFile?.Invoke(__value2);
+            }
+            else if (InputAudio is { } __value3)
+            {
+                inputAudio?.Invoke(__value3);
             }
         }
 
@@ -303,6 +378,7 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.InputTextContent>? inputText = null,
             global::System.Action<global::tryAGI.OpenAI.InputImageContent>? inputImage = null,
             global::System.Action<global::tryAGI.OpenAI.InputFileContent>? inputFile = null,
+            global::System.Action<global::tryAGI.OpenAI.InputAudioContent>? inputAudio = null,
             bool validate = true)
         {
             if (validate)
@@ -321,6 +397,10 @@ namespace tryAGI.OpenAI
             else if (InputFile is { } __value2)
             {
                 inputFile?.Invoke(__value2);
+            }
+            else if (InputAudio is { } __value3)
+            {
+                inputAudio?.Invoke(__value3);
             }
         }
 
@@ -337,6 +417,8 @@ namespace tryAGI.OpenAI
                 typeof(global::tryAGI.OpenAI.InputImageContent),
                 InputFile,
                 typeof(global::tryAGI.OpenAI.InputFileContent),
+                InputAudio,
+                typeof(global::tryAGI.OpenAI.InputAudioContent),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -355,7 +437,8 @@ namespace tryAGI.OpenAI
             return
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.InputTextContent?>.Default.Equals(InputText, other.InputText) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.InputImageContent?>.Default.Equals(InputImage, other.InputImage) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.InputFileContent?>.Default.Equals(InputFile, other.InputFile)
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.InputFileContent?>.Default.Equals(InputFile, other.InputFile) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.InputAudioContent?>.Default.Equals(InputAudio, other.InputAudio)
                 ;
         }
 

@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.VaultCredentialAuthResourceStaticBearerType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0571.Create_VaultCredentialAuthResourceStaticBearerType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0572.Create_VaultCredentialAuthResourceStaticBearerType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.VaultCredentialAuthResourceStaticBearerType?))
                 {

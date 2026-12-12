@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.ResponseFileSearchCallSearchingEventType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0427.Create_ResponseFileSearchCallSearchingEventType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0428.Create_ResponseFileSearchCallSearchingEventType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.ResponseFileSearchCallSearchingEventType?))
                 {

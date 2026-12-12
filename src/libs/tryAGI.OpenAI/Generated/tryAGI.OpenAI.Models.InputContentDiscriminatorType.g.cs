@@ -11,6 +11,10 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        InputAudio,
+        /// <summary>
+        ///
+        /// </summary>
         InputFile,
         /// <summary>
         ///
@@ -34,6 +38,7 @@ namespace tryAGI.OpenAI
         {
             return value switch
             {
+                InputContentDiscriminatorType.InputAudio => "input_audio",
                 InputContentDiscriminatorType.InputFile => "input_file",
                 InputContentDiscriminatorType.InputImage => "input_image",
                 InputContentDiscriminatorType.InputText => "input_text",
@@ -47,6 +52,7 @@ namespace tryAGI.OpenAI
         {
             return value switch
             {
+                "input_audio" => InputContentDiscriminatorType.InputAudio,
                 "input_file" => InputContentDiscriminatorType.InputFile,
                 "input_image" => InputContentDiscriminatorType.InputImage,
                 "input_text" => InputContentDiscriminatorType.InputText,

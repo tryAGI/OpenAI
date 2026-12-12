@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.LiveWebRTCTransportType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0194.Create_LiveWebRTCTransportType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0195.Create_LiveWebRTCTransportType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.LiveWebRTCTransportType?))
                 {

@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.SessionEnvironmentStatusResource))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0453.Create_SessionEnvironmentStatusResource2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0454.Create_SessionEnvironmentStatusResource2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.SessionEnvironmentStatusResource?))
                 {

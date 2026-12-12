@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.MessageObjectIncompleteDetailsReason))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0203.Create_MessageObjectIncompleteDetailsReason2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0204.Create_MessageObjectIncompleteDetailsReason2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.MessageObjectIncompleteDetailsReason?))
                 {

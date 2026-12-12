@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.LiveInlineSkillSourceParamMediaType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0183.Create_LiveInlineSkillSourceParamMediaType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0184.Create_LiveInlineSkillSourceParamMediaType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.LiveInlineSkillSourceParamMediaType?))
                 {

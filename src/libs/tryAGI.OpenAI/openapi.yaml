@@ -54914,11 +54914,61 @@ components:
       required:
         - type
         - input_audio
+    InputAudioContent:
+      type: object
+      title: Input audio
+      description: >
+        Native Responses audio input for a user message. Supply exactly one of
+        audio_url or file_id. Container formats may omit format; raw PCM requires
+        a mono signed 16-bit little-endian source and its actual sample rate.
+      properties:
+        type:
+          type: string
+          enum:
+            - input_audio
+          default: input_audio
+          x-stainless-const: true
+        audio_url:
+          type: string
+          description: Base64 data URL, not a remote URL.
+          pattern: '^data:'
+          maxLength: 52428800
+        file_id:
+          type: string
+          description: Uploaded audio file ID.
+          minLength: 1
+        format:
+          $ref: "#/components/schemas/ResponseInputAudioFormat"
+        prompt_cache_breakpoint:
+          $ref: "#/components/schemas/PromptCacheBreakpointConfig"
+      required:
+        - type
+    ResponseInputAudioFormat:
+      type: object
+      description: Source format. sample_rate is required only for raw PCM.
+      properties:
+        type:
+          type: string
+          enum:
+            - audio/wav
+            - audio/mpeg
+            - audio/mp4
+            - audio/webm
+            - audio/ogg
+            - audio/pcm
+        sample_rate:
+          type: integer
+          minimum: 8000
+          maximum: 48000
+          description: Source sample rate in Hz for raw PCM only.
+      required:
+        - type
     InputContent:
       oneOf:
         - $ref: "#/components/schemas/InputTextContent"
         - $ref: "#/components/schemas/InputImageContent"
         - $ref: "#/components/schemas/InputFileContent"
+        - $ref: "#/components/schemas/InputAudioContent"
       discriminator:
         propertyName: type
     InputItem:

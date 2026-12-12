@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.RetrieveProjectGroupGroupType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0442.Create_RetrieveProjectGroupGroupType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0443.Create_RetrieveProjectGroupGroupType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.RetrieveProjectGroupGroupType?))
                 {

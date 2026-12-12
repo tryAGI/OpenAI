@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.OneOf<object, global::System.Collections.Generic.IList<object>>))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0475.Create_SourceGenerationContextMetadataType_29A07F028984E0E3(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0476.Create_SourceGenerationContextMetadataType_29A07F028984E0E3(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.OneOf<object, global::System.Collections.Generic.List<object>>))
                 {

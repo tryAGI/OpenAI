@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.LiveFunctionToolChoiceParamType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0180.Create_LiveFunctionToolChoiceParamType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0181.Create_LiveFunctionToolChoiceParamType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.LiveFunctionToolChoiceParamType?))
                 {

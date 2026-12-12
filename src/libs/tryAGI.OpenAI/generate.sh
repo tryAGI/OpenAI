@@ -57,6 +57,8 @@ fi
 
 # build-asyncapi.py requires PyYAML; install it on first run (CI or fresh clones).
 python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet --user --break-system-packages pyyaml
+# The upstream Responses OpenAPI export may lag the documented audio API.
+python3 patch-responses-audio.py openapi.yaml
 python3 build-asyncapi.py
 
 # Bound repeated serializer graphs; keep CLR loading, JSON and trim checks for this profile.

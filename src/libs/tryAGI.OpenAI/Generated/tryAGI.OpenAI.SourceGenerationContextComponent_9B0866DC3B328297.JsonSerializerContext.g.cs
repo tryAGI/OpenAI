@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.LiveToolChoiceValueEnum))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0193.Create_LiveToolChoiceValueEnum2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0194.Create_LiveToolChoiceValueEnum2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.LiveToolChoiceValueEnum?))
                 {
