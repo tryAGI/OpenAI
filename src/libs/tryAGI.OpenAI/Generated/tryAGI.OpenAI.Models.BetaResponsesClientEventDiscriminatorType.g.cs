@@ -11,6 +11,18 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        ContentPartBufferAppend,
+        /// <summary>
+        ///
+        /// </summary>
+        ContentPartBufferCreate,
+        /// <summary>
+        ///
+        /// </summary>
+        ContentPartBufferDelete,
+        /// <summary>
+        ///
+        /// </summary>
         ResponseInject,
         /// <summary>
         ///
@@ -30,6 +42,9 @@ namespace tryAGI.OpenAI
         {
             return value switch
             {
+                BetaResponsesClientEventDiscriminatorType.ContentPartBufferAppend => "content_part_buffer.append",
+                BetaResponsesClientEventDiscriminatorType.ContentPartBufferCreate => "content_part_buffer.create",
+                BetaResponsesClientEventDiscriminatorType.ContentPartBufferDelete => "content_part_buffer.delete",
                 BetaResponsesClientEventDiscriminatorType.ResponseInject => "response.inject",
                 BetaResponsesClientEventDiscriminatorType.ResponseSteer => "response.steer",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -42,6 +57,9 @@ namespace tryAGI.OpenAI
         {
             return value switch
             {
+                "content_part_buffer.append" => BetaResponsesClientEventDiscriminatorType.ContentPartBufferAppend,
+                "content_part_buffer.create" => BetaResponsesClientEventDiscriminatorType.ContentPartBufferCreate,
+                "content_part_buffer.delete" => BetaResponsesClientEventDiscriminatorType.ContentPartBufferDelete,
                 "response.inject" => BetaResponsesClientEventDiscriminatorType.ResponseInject,
                 "response.steer" => BetaResponsesClientEventDiscriminatorType.ResponseSteer,
                 _ => null,

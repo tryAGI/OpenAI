@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.in_progress`.<br/>
         /// Default Value: agent.session.in_progress
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionEventAgentSessionInProgressType.AgentSessionInProgress</default>
+        /// <default>"agent.session.in_progress"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionEventAgentSessionInProgressTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionEventAgentSessionInProgressType Type { get; set; } = global::tryAGI.OpenAI.SessionEventAgentSessionInProgressType.AgentSessionInProgress;
+        public string Type { get; set; } = "agent.session.in_progress";
 
         /// <summary>
         /// The unique ID of the event.
@@ -32,6 +31,12 @@ namespace tryAGI.OpenAI
         public required global::tryAGI.OpenAI.SessionResource Session { get; set; }
 
         /// <summary>
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("obfuscation")]
+        public string? Obfuscation { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -46,6 +51,9 @@ namespace tryAGI.OpenAI
         /// <param name="session">
         /// The session that started processing.
         /// </param>
+        /// <param name="obfuscation">
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `agent.session.in_progress`.<br/>
         /// Default Value: agent.session.in_progress
@@ -56,11 +64,13 @@ namespace tryAGI.OpenAI
         public SessionEventAgentSessionInProgress(
             string eventId,
             global::tryAGI.OpenAI.SessionResource session,
-            global::tryAGI.OpenAI.SessionEventAgentSessionInProgressType type = global::tryAGI.OpenAI.SessionEventAgentSessionInProgressType.AgentSessionInProgress)
+            string? obfuscation,
+            string type = "agent.session.in_progress")
         {
             this.Type = type;
             this.EventId = eventId ?? throw new global::System.ArgumentNullException(nameof(eventId));
             this.Session = session ?? throw new global::System.ArgumentNullException(nameof(session));
+            this.Obfuscation = obfuscation;
         }
 
         /// <summary>

@@ -18,37 +18,44 @@ namespace tryAGI.OpenAI.JsonConverters
 
 
             var readerCopy = reader;
-            var discriminatorTypeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ProviderDiscriminator), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ProviderDiscriminator> ??
-                            throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.ProviderDiscriminator)}");
+            var discriminatorTypeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ExternalStorageResponseProviderDiscriminator), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ExternalStorageResponseProviderDiscriminator> ??
+                            throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.ExternalStorageResponseProviderDiscriminator)}");
             var discriminator = global::System.Text.Json.JsonSerializer.Deserialize(ref readerCopy, discriminatorTypeInfo);
 
             global::tryAGI.OpenAI.AwsExternalStorageProviderResponse? aws = default;
-            if (discriminator?.Type == global::tryAGI.OpenAI.ProviderDiscriminatorType.Aws)
+            if (discriminator?.Type == global::tryAGI.OpenAI.ExternalStorageResponseProviderDiscriminatorType.Aws)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.AwsExternalStorageProviderResponse), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.AwsExternalStorageProviderResponse> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.AwsExternalStorageProviderResponse)}");
                 aws = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
             global::tryAGI.OpenAI.AzureExternalStorageProviderResponse? azure = default;
-            if (discriminator?.Type == global::tryAGI.OpenAI.ProviderDiscriminatorType.Azure)
+            if (discriminator?.Type == global::tryAGI.OpenAI.ExternalStorageResponseProviderDiscriminatorType.Azure)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.AzureExternalStorageProviderResponse), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.AzureExternalStorageProviderResponse> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.AzureExternalStorageProviderResponse)}");
                 azure = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
             global::tryAGI.OpenAI.GcpExternalStorageProviderResponse? gcp = default;
-            if (discriminator?.Type == global::tryAGI.OpenAI.ProviderDiscriminatorType.Gcp)
+            if (discriminator?.Type == global::tryAGI.OpenAI.ExternalStorageResponseProviderDiscriminatorType.Gcp)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.GcpExternalStorageProviderResponse), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.GcpExternalStorageProviderResponse> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.GcpExternalStorageProviderResponse)}");
                 gcp = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
             global::tryAGI.OpenAI.OciExternalStorageProviderResponse? oci = default;
-            if (discriminator?.Type == global::tryAGI.OpenAI.ProviderDiscriminatorType.Oci)
+            if (discriminator?.Type == global::tryAGI.OpenAI.ExternalStorageResponseProviderDiscriminatorType.Oci)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.OciExternalStorageProviderResponse), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.OciExternalStorageProviderResponse> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.OciExternalStorageProviderResponse)}");
                 oci = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::tryAGI.OpenAI.CustomEndpointProviderResponse? customEndpoint = default;
+            if (discriminator?.Type == global::tryAGI.OpenAI.ExternalStorageResponseProviderDiscriminatorType.CustomEndpoint)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.CustomEndpointProviderResponse), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.CustomEndpointProviderResponse> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.CustomEndpointProviderResponse)}");
+                customEndpoint = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
 
             var __value = new global::tryAGI.OpenAI.Provider(
@@ -59,7 +66,9 @@ namespace tryAGI.OpenAI.JsonConverters
 
                 gcp,
 
-                oci
+                oci,
+
+                customEndpoint
                 );
 
             return __value;
@@ -98,6 +107,12 @@ namespace tryAGI.OpenAI.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.OciExternalStorageProviderResponse), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.OciExternalStorageProviderResponse?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.OciExternalStorageProviderResponse).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickOci(), typeInfo);
+            }
+            else if (value.IsCustomEndpoint)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.CustomEndpointProviderResponse), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.CustomEndpointProviderResponse?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.CustomEndpointProviderResponse).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCustomEndpoint(), typeInfo);
             }
         }
     }

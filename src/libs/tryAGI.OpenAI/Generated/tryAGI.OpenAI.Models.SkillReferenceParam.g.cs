@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// References a skill created with the /v1/skills endpoint.<br/>
         /// Default Value: skill_reference
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SkillReferenceParamType.SkillReference</default>
+        /// <default>"skill_reference"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SkillReferenceParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SkillReferenceParamType Type { get; set; } = global::tryAGI.OpenAI.SkillReferenceParamType.SkillReference;
+        public string Type { get; set; } = "skill_reference";
 
         /// <summary>
         /// The ID of the referenced skill.
@@ -55,7 +54,7 @@ namespace tryAGI.OpenAI
         public SkillReferenceParam(
             string skillId,
             string? version,
-            global::tryAGI.OpenAI.SkillReferenceParamType type = global::tryAGI.OpenAI.SkillReferenceParamType.SkillReference)
+            string type = "skill_reference")
         {
             this.Type = type;
             this.SkillId = skillId ?? throw new global::System.ArgumentNullException(nameof(skillId));

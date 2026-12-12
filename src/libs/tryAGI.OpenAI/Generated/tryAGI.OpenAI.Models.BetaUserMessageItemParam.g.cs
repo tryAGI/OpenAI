@@ -24,19 +24,17 @@ namespace tryAGI.OpenAI
         /// The item type. Always `message`.<br/>
         /// Default Value: message
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaUserMessageItemParamType.Message</default>
+        /// <default>"message"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaUserMessageItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaUserMessageItemParamType Type { get; set; } = global::tryAGI.OpenAI.BetaUserMessageItemParamType.Message;
+        public string Type { get; set; } = "message";
 
         /// <summary>
         /// The message role. Always `user`.<br/>
         /// Default Value: user
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaUserMessageItemParamRole.User</default>
+        /// <default>"user"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("role")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaUserMessageItemParamRoleJsonConverter))]
-        public global::tryAGI.OpenAI.BetaUserMessageItemParamRole Role { get; set; } = global::tryAGI.OpenAI.BetaUserMessageItemParamRole.User;
+        public string Role { get; set; } = "user";
 
         /// <summary>
         /// The message content, as an array of content parts.
@@ -83,8 +81,8 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.BetaAgentTagParam? agent,
             string? id,
             string? status,
-            global::tryAGI.OpenAI.BetaUserMessageItemParamType type = global::tryAGI.OpenAI.BetaUserMessageItemParamType.Message,
-            global::tryAGI.OpenAI.BetaUserMessageItemParamRole role = global::tryAGI.OpenAI.BetaUserMessageItemParamRole.User)
+            string type = "message",
+            string role = "user")
         {
             this.Agent = agent;
             this.Id = id;

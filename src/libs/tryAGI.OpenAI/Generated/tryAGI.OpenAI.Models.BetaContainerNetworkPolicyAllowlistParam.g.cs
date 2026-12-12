@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Allow outbound network access only to specified domains. Always `allowlist`.<br/>
         /// Default Value: allowlist
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaContainerNetworkPolicyAllowlistParamType.Allowlist</default>
+        /// <default>"allowlist"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaContainerNetworkPolicyAllowlistParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaContainerNetworkPolicyAllowlistParamType Type { get; set; } = global::tryAGI.OpenAI.BetaContainerNetworkPolicyAllowlistParamType.Allowlist;
+        public string Type { get; set; } = "allowlist";
 
         /// <summary>
         /// A list of allowed domains when type is `allowlist`.
@@ -55,7 +54,7 @@ namespace tryAGI.OpenAI
         public BetaContainerNetworkPolicyAllowlistParam(
             global::System.Collections.Generic.IList<string> allowedDomains,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaContainerNetworkPolicyDomainSecretParam>? domainSecrets,
-            global::tryAGI.OpenAI.BetaContainerNetworkPolicyAllowlistParamType type = global::tryAGI.OpenAI.BetaContainerNetworkPolicyAllowlistParamType.Allowlist)
+            string type = "allowlist")
         {
             this.Type = type;
             this.AllowedDomains = allowedDomains ?? throw new global::System.ArgumentNullException(nameof(allowedDomains));

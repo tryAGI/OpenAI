@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The outcome type. Always `exit`.<br/>
         /// Default Value: exit
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.FunctionShellCallOutputExitOutcomeParamType.Exit</default>
+        /// <default>"exit"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.FunctionShellCallOutputExitOutcomeParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.FunctionShellCallOutputExitOutcomeParamType Type { get; set; } = global::tryAGI.OpenAI.FunctionShellCallOutputExitOutcomeParamType.Exit;
+        public string Type { get; set; } = "exit";
 
         /// <summary>
         /// The exit code returned by the shell process.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public FunctionShellCallOutputExitOutcomeParam(
             int exitCode,
-            global::tryAGI.OpenAI.FunctionShellCallOutputExitOutcomeParamType type = global::tryAGI.OpenAI.FunctionShellCallOutputExitOutcomeParamType.Exit)
+            string type = "exit")
         {
             this.Type = type;
             this.ExitCode = exitCode;

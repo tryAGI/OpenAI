@@ -9,7 +9,7 @@ namespace tryAGI.OpenAI
         internal static readonly global::tryAGI.OpenAI.SourceGenerationContextMetadataScope MetadataScope = new(
                 new SharedMetadataResolver(),
                 new global::System.Func<global::tryAGI.OpenAI.SourceGenerationContextMetadataScope>[] {
-                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_20E16622C5B64D41.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_9411576DDF14A2BD.MetadataScope,
+                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_473287F8298DBA71.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_621360DE773EE4C1.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_75B977A42E5EDDD6.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_9FBA43926FD4E6C5.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_D9698C0E5125515B.MetadataScope,
                 }, ContributeConverters);
         internal static global::System.Text.Json.Serialization.JsonSerializerContext Default => MetadataScope.Default;
 
@@ -20,7 +20,6 @@ namespace tryAGI.OpenAI
         #pragma warning disable CS0612, CS0618 // Generated converters may target deprecated API models.
         private static void ContributeConverters(global::tryAGI.OpenAI.SourceGenerationContextMetadataScope.ConverterCollector collector)
         {
-            collector.AddEager<global::tryAGI.OpenAI.JsonConverters.InputMessageResourceJsonConverter>(static () => new global::tryAGI.OpenAI.JsonConverters.InputMessageResourceJsonConverter());
             collector.AddEager<global::tryAGI.OpenAI.JsonConverters.UnixTimestampJsonConverter>(static () => new global::tryAGI.OpenAI.JsonConverters.UnixTimestampJsonConverter());
         }
         #pragma warning restore CS0612, CS0618
@@ -32,11 +31,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.InputMessageResource))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0161.Create_InputMessageResource2_3(options);
-                }
-                if (type == typeof(global::tryAGI.OpenAI.InputMessageResource?))
-                {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0286.Create_NullableInputMessageResource2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0140.Create_InputMessageResource(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

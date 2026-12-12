@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `new_session`.<br/>
         /// Default Value: new_session
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AutomationTargetResourceNewSessionType.NewSession</default>
+        /// <default>"new_session"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationTargetResourceNewSessionTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AutomationTargetResourceNewSessionType Type { get; set; } = global::tryAGI.OpenAI.AutomationTargetResourceNewSessionType.NewSession;
+        public string Type { get; set; } = "new_session";
 
         /// <summary>
         /// The saved agent reference, or null when an inline agent is configured.
@@ -99,7 +98,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.Dictionary<string, string> metadata,
             string? agentId,
             global::tryAGI.OpenAI.AutomationAgentConfigResource? agent,
-            global::tryAGI.OpenAI.AutomationTargetResourceNewSessionType type = global::tryAGI.OpenAI.AutomationTargetResourceNewSessionType.NewSession)
+            string type = "new_session")
         {
             this.Type = type;
             this.AgentId = agentId;

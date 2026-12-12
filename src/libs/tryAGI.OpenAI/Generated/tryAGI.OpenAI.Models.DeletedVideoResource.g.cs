@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The object type that signals the deletion response.<br/>
         /// Default Value: video.deleted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DeletedVideoResourceObject.VideoDeleted</default>
+        /// <default>"video.deleted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DeletedVideoResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.DeletedVideoResourceObject Object { get; set; } = global::tryAGI.OpenAI.DeletedVideoResourceObject.VideoDeleted;
+        public string Object { get; set; } = "video.deleted";
 
         /// <summary>
         /// Indicates that the video resource was deleted.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public DeletedVideoResource(
             bool deleted,
             string id,
-            global::tryAGI.OpenAI.DeletedVideoResourceObject @object = global::tryAGI.OpenAI.DeletedVideoResourceObject.VideoDeleted)
+            string @object = "video.deleted")
         {
             this.Object = @object;
             this.Deleted = deleted;

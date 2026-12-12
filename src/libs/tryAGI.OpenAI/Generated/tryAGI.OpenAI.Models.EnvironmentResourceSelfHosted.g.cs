@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `self_hosted`.<br/>
         /// Default Value: self_hosted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.EnvironmentResourceSelfHostedType.SelfHosted</default>
+        /// <default>"self_hosted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.EnvironmentResourceSelfHostedTypeJsonConverter))]
-        public global::tryAGI.OpenAI.EnvironmentResourceSelfHostedType Type { get; set; } = global::tryAGI.OpenAI.EnvironmentResourceSelfHostedType.SelfHosted;
+        public string Type { get; set; } = "self_hosted";
 
         /// <summary>
         /// Pass this URL unchanged to `codex exec-server --remote` when connecting this environment.
@@ -78,7 +77,7 @@ namespace tryAGI.OpenAI
             string id,
             string workspaceDirectory,
             global::System.Collections.Generic.IList<string> capabilityDirectories,
-            global::tryAGI.OpenAI.EnvironmentResourceSelfHostedType type = global::tryAGI.OpenAI.EnvironmentResourceSelfHostedType.SelfHosted)
+            string type = "self_hosted")
         {
             this.Type = type;
             this.RemoteUrl = remoteUrl ?? throw new global::System.ArgumentNullException(nameof(remoteUrl));

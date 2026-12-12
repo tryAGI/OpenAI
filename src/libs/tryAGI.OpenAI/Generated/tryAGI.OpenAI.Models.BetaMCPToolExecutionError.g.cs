@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: mcp_tool_execution_error
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaMCPToolExecutionErrorType.McpToolExecutionError</default>
+        /// <default>"mcp_tool_execution_error"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaMCPToolExecutionErrorTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaMCPToolExecutionErrorType Type { get; set; } = global::tryAGI.OpenAI.BetaMCPToolExecutionErrorType.McpToolExecutionError;
+        public string Type { get; set; } = "mcp_tool_execution_error";
 
         /// <summary>
         ///
@@ -41,7 +40,7 @@ namespace tryAGI.OpenAI
 #endif
         public BetaMCPToolExecutionError(
             object content,
-            global::tryAGI.OpenAI.BetaMCPToolExecutionErrorType type = global::tryAGI.OpenAI.BetaMCPToolExecutionErrorType.McpToolExecutionError)
+            string type = "mcp_tool_execution_error")
         {
             this.Type = type;
             this.Content = content ?? throw new global::System.ArgumentNullException(nameof(content));

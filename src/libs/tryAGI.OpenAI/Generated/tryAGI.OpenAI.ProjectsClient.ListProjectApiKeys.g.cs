@@ -30,14 +30,16 @@ namespace tryAGI.OpenAI
             ref string projectId,
             ref int? limit,
             ref string? after,
-            ref global::tryAGI.OpenAI.ListProjectApiKeysOwnerProjectAccess? ownerProjectAccess);
+            ref global::tryAGI.OpenAI.ListProjectApiKeysOwnerProjectAccess? ownerProjectAccess,
+            ref global::tryAGI.OpenAI.ProjectApiKeyStatusFilter? status);
         partial void PrepareListProjectApiKeysRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
             string projectId,
             int? limit,
             string? after,
-            global::tryAGI.OpenAI.ListProjectApiKeysOwnerProjectAccess? ownerProjectAccess);
+            global::tryAGI.OpenAI.ListProjectApiKeysOwnerProjectAccess? ownerProjectAccess,
+            global::tryAGI.OpenAI.ProjectApiKeyStatusFilter? status);
         partial void ProcessListProjectApiKeysResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -49,7 +51,15 @@ namespace tryAGI.OpenAI
 
         /// <summary>
         /// List project API keys<br/>
-        /// Returns a list of API keys in the project.
+        /// Returns a list of API keys in the project. Use `status` to list active,<br/>
+        /// inactive, or all retained keys. Inactive keys include expired, disabled,<br/>
+        /// and revoked keys. Omitting `status` preserves the existing results and<br/>
+        /// ordering, which can include expired keys.<br/>
+        /// Status-filtered lists may take time to reflect changes, including revocations.<br/>
+        /// Keep filters unchanged between pages; each page is a separate read. To check<br/>
+        /// a known key's current retained metadata, use the retrieve endpoint with<br/>
+        /// `include_disabled=true`. Keys whose owner or redacted value is no longer<br/>
+        /// retained are omitted.
         /// </summary>
         /// <param name="projectId"></param>
         /// <param name="limit">
@@ -57,6 +67,7 @@ namespace tryAGI.OpenAI
         /// </param>
         /// <param name="after"></param>
         /// <param name="ownerProjectAccess"></param>
+        /// <param name="status"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::tryAGI.OpenAI.ApiException"></exception>
@@ -65,6 +76,7 @@ namespace tryAGI.OpenAI
             int? limit = default,
             string? after = default,
             global::tryAGI.OpenAI.ListProjectApiKeysOwnerProjectAccess? ownerProjectAccess = default,
+            global::tryAGI.OpenAI.ProjectApiKeyStatusFilter? status = default,
             global::tryAGI.OpenAI.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -73,6 +85,7 @@ namespace tryAGI.OpenAI
                 limit: limit,
                 after: after,
                 ownerProjectAccess: ownerProjectAccess,
+                status: status,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -81,7 +94,15 @@ namespace tryAGI.OpenAI
         }
         /// <summary>
         /// List project API keys<br/>
-        /// Returns a list of API keys in the project.
+        /// Returns a list of API keys in the project. Use `status` to list active,<br/>
+        /// inactive, or all retained keys. Inactive keys include expired, disabled,<br/>
+        /// and revoked keys. Omitting `status` preserves the existing results and<br/>
+        /// ordering, which can include expired keys.<br/>
+        /// Status-filtered lists may take time to reflect changes, including revocations.<br/>
+        /// Keep filters unchanged between pages; each page is a separate read. To check<br/>
+        /// a known key's current retained metadata, use the retrieve endpoint with<br/>
+        /// `include_disabled=true`. Keys whose owner or redacted value is no longer<br/>
+        /// retained are omitted.
         /// </summary>
         /// <param name="projectId"></param>
         /// <param name="limit">
@@ -89,6 +110,7 @@ namespace tryAGI.OpenAI
         /// </param>
         /// <param name="after"></param>
         /// <param name="ownerProjectAccess"></param>
+        /// <param name="status"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::tryAGI.OpenAI.ApiException"></exception>
@@ -97,6 +119,7 @@ namespace tryAGI.OpenAI
             int? limit = default,
             string? after = default,
             global::tryAGI.OpenAI.ListProjectApiKeysOwnerProjectAccess? ownerProjectAccess = default,
+            global::tryAGI.OpenAI.ProjectApiKeyStatusFilter? status = default,
             global::tryAGI.OpenAI.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -109,7 +132,8 @@ namespace tryAGI.OpenAI
                 projectId: ref projectId,
                 limit: ref limit,
                 after: ref after,
-                ownerProjectAccess: ref ownerProjectAccess);
+                ownerProjectAccess: ref ownerProjectAccess,
+                status: ref status);
 
 
             var __authorizations = global::tryAGI.OpenAI.EndPointSecurityResolver.ResolveAuthorizations(
@@ -141,6 +165,7 @@ namespace tryAGI.OpenAI
                                 .AddOptionalParameter("limit", limit?.ToString())
                                 .AddOptionalParameter("after", after)
                                 .AddOptionalParameter("owner_project_access", ownerProjectAccess?.ToValueString())
+                                .AddOptionalParameter("status", status?.ToValueString())
                                 ;
                             var __path = __pathBuilder.ToString();
                 __path = global::tryAGI.OpenAI.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -185,7 +210,8 @@ namespace tryAGI.OpenAI
                     projectId: projectId,
                     limit: limit,
                     after: after,
-                    ownerProjectAccess: ownerProjectAccess);
+                    ownerProjectAccess: ownerProjectAccess,
+                    status: status);
 
                 global::tryAGI.OpenAI.AutoSDKHttpRequestOptions.StampAuthorizationOverride(__httpRequest);
 
@@ -366,7 +392,7 @@ namespace tryAGI.OpenAI
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // The listing parameters are invalid or the project is archived.
+                            // The listing parameters are invalid, the project is archived, or `status=inactive` or `status=all` was requested when history listing is not available for the organization.
                             if ((int)__response.StatusCode == 400)
                             {
                                 string? __content_400 = null;
@@ -377,13 +403,13 @@ namespace tryAGI.OpenAI
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_400 = global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_400, JsonSerializerContext);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_400, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_400 = global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_400, JsonSerializerContext);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_400, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -394,7 +420,7 @@ namespace tryAGI.OpenAI
 
                                 throw global::tryAGI.OpenAI.ApiException<global::tryAGI.OpenAI.ErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_400 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_400 is { Length: > 0 } ? __content_400 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_400,
                                     responseBody: __content_400,
                                     responseObject: __value_400,
@@ -414,13 +440,13 @@ namespace tryAGI.OpenAI
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_403 = global::tryAGI.OpenAI.PermissionErrorResponse.FromJson(__content_403, JsonSerializerContext);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.PermissionErrorResponse.FromJson(__content_403, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_403 = global::tryAGI.OpenAI.PermissionErrorResponse.FromJson(__content_403, JsonSerializerContext);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.PermissionErrorResponse.FromJson(__content_403, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -431,7 +457,7 @@ namespace tryAGI.OpenAI
 
                                 throw global::tryAGI.OpenAI.ApiException<global::tryAGI.OpenAI.PermissionErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_403 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_403,
                                     responseBody: __content_403,
                                     responseObject: __value_403,
@@ -451,13 +477,13 @@ namespace tryAGI.OpenAI
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_404 = global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_404, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_404 = global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_404, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -468,7 +494,7 @@ namespace tryAGI.OpenAI
 
                                 throw global::tryAGI.OpenAI.ApiException<global::tryAGI.OpenAI.ErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_404 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_404,
                                     responseBody: __content_404,
                                     responseObject: __value_404,
@@ -488,13 +514,13 @@ namespace tryAGI.OpenAI
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_429 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_429 = global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_429, JsonSerializerContext);
+                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_429, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_429 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_429 = global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_429, JsonSerializerContext);
+                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::tryAGI.OpenAI.ErrorResponse.FromJson(__content_429, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -505,7 +531,7 @@ namespace tryAGI.OpenAI
 
                                 throw global::tryAGI.OpenAI.ApiException<global::tryAGI.OpenAI.ErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_429 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_429 is { Length: > 0 } ? __content_429 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_429,
                                     responseBody: __content_429,
                                     responseObject: __value_429,
@@ -548,7 +574,7 @@ namespace tryAGI.OpenAI
                                 {
                                     throw global::tryAGI.OpenAI.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -593,7 +619,7 @@ namespace tryAGI.OpenAI
 
                                     throw global::tryAGI.OpenAI.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -619,11 +645,13 @@ namespace tryAGI.OpenAI
         /// Default Value: 20
         /// </param>
         /// <param name="ownerProjectAccess"></param>
+        /// <param name="status"></param>
         /// <param name="after">Initial cursor to start enumerating from. Defaults to null (first page).</param>
         /// <param name="cancellationToken"></param>
         public global::System.Collections.Generic.IAsyncEnumerable<global::tryAGI.OpenAI.ProjectApiKey> ListProjectApiKeysAutoPagingAsync(
             string projectId,             int? limit = default,
             global::tryAGI.OpenAI.ListProjectApiKeysOwnerProjectAccess? ownerProjectAccess = default,
+            global::tryAGI.OpenAI.ProjectApiKeyStatusFilter? status = default,
             string? after = null,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -633,6 +661,7 @@ namespace tryAGI.OpenAI
                     limit: limit,
                     after: __cursor,
                     ownerProjectAccess: ownerProjectAccess,
+                    status: status,
                     cancellationToken: __ct),
                 extractItems: static __response => __response is null
                     ? null

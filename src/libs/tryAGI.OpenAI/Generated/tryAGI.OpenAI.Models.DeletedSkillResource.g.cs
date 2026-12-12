@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: skill.deleted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DeletedSkillResourceObject.SkillDeleted</default>
+        /// <default>"skill.deleted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DeletedSkillResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.DeletedSkillResourceObject Object { get; set; } = global::tryAGI.OpenAI.DeletedSkillResourceObject.SkillDeleted;
+        public string Object { get; set; } = "skill.deleted";
 
         /// <summary>
         ///
@@ -50,7 +49,7 @@ namespace tryAGI.OpenAI
         public DeletedSkillResource(
             bool deleted,
             string id,
-            global::tryAGI.OpenAI.DeletedSkillResourceObject @object = global::tryAGI.OpenAI.DeletedSkillResourceObject.SkillDeleted)
+            string @object = "skill.deleted")
         {
             this.Object = @object;
             this.Deleted = deleted;

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `file_id`.<br/>
         /// Default Value: file_id
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.HostedEnvironmentFileParamFileIdType.FileId</default>
+        /// <default>"file_id"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.HostedEnvironmentFileParamFileIdTypeJsonConverter))]
-        public global::tryAGI.OpenAI.HostedEnvironmentFileParamFileIdType Type { get; set; } = global::tryAGI.OpenAI.HostedEnvironmentFileParamFileIdType.FileId;
+        public string Type { get; set; } = "file_id";
 
         /// <summary>
         /// The ID of the uploaded file.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public HostedEnvironmentFileParamFileId(
             string fileId,
             string path,
-            global::tryAGI.OpenAI.HostedEnvironmentFileParamFileIdType type = global::tryAGI.OpenAI.HostedEnvironmentFileParamFileIdType.FileId)
+            string type = "file_id")
         {
             this.Type = type;
             this.FileId = fileId ?? throw new global::System.ArgumentNullException(nameof(fileId));

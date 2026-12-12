@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `openai_hosted`.<br/>
         /// Default Value: openai_hosted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.EnvironmentResourceOpenaiHostedType.OpenaiHosted</default>
+        /// <default>"openai_hosted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.EnvironmentResourceOpenaiHostedTypeJsonConverter))]
-        public global::tryAGI.OpenAI.EnvironmentResourceOpenaiHostedType Type { get; set; } = global::tryAGI.OpenAI.EnvironmentResourceOpenaiHostedType.OpenaiHosted;
+        public string Type { get; set; } = "openai_hosted";
 
         /// <summary>
         /// The public ID of the environment.
@@ -132,7 +131,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.HostedPluginResource> plugins,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.HostedEnvironmentFileResource> files,
             global::tryAGI.OpenAI.ContainerSizeResource? containerSize,
-            global::tryAGI.OpenAI.EnvironmentResourceOpenaiHostedType type = global::tryAGI.OpenAI.EnvironmentResourceOpenaiHostedType.OpenaiHosted)
+            string type = "openai_hosted")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

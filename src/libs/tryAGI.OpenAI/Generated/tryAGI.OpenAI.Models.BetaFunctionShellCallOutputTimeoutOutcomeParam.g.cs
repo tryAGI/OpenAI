@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The outcome type. Always `timeout`.<br/>
         /// Default Value: timeout
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParamType.Timeout</default>
+        /// <default>"timeout"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaFunctionShellCallOutputTimeoutOutcomeParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParamType Type { get; set; } = global::tryAGI.OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParamType.Timeout;
+        public string Type { get; set; } = "timeout";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaFunctionShellCallOutputTimeoutOutcomeParam(
-            global::tryAGI.OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParamType type = global::tryAGI.OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParamType.Timeout)
+            string type = "timeout")
         {
             this.Type = type;
         }

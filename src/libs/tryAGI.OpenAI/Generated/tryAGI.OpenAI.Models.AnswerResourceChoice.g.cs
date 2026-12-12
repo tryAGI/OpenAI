@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `choice`.<br/>
         /// Default Value: choice
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AnswerResourceChoiceType.Choice</default>
+        /// <default>"choice"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AnswerResourceChoiceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AnswerResourceChoiceType Type { get; set; } = global::tryAGI.OpenAI.AnswerResourceChoiceType.Choice;
+        public string Type { get; set; } = "choice";
 
         /// <summary>
         ///
@@ -72,7 +71,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ChoiceProbabilityResource> probabilities,
             double confidence,
             string? name,
-            global::tryAGI.OpenAI.AnswerResourceChoiceType type = global::tryAGI.OpenAI.AnswerResourceChoiceType.Choice)
+            string type = "choice")
         {
             this.Type = type;
             this.Name = name;

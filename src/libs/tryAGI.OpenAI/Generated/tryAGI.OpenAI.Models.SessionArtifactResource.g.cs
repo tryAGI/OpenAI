@@ -19,10 +19,9 @@ namespace tryAGI.OpenAI
         /// The object type. Always `agent.session.artifact`.<br/>
         /// Default Value: agent.session.artifact
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionArtifactResourceObject.AgentSessionArtifact</default>
+        /// <default>"agent.session.artifact"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionArtifactResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.SessionArtifactResourceObject Object { get; set; } = global::tryAGI.OpenAI.SessionArtifactResourceObject.AgentSessionArtifact;
+        public string Object { get; set; } = "agent.session.artifact";
 
         /// <summary>
         /// The ID of the session that owns the artifact.
@@ -112,7 +111,7 @@ namespace tryAGI.OpenAI
             string path,
             long sizeBytes,
             global::System.DateTimeOffset createdAt,
-            global::tryAGI.OpenAI.SessionArtifactResourceObject @object = global::tryAGI.OpenAI.SessionArtifactResourceObject.AgentSessionArtifact)
+            string @object = "agent.session.artifact")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

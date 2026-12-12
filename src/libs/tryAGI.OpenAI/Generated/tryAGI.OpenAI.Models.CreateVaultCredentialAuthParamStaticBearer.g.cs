@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `static_bearer`.<br/>
         /// Default Value: static_bearer
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CreateVaultCredentialAuthParamStaticBearerType.StaticBearer</default>
+        /// <default>"static_bearer"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CreateVaultCredentialAuthParamStaticBearerTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CreateVaultCredentialAuthParamStaticBearerType Type { get; set; } = global::tryAGI.OpenAI.CreateVaultCredentialAuthParamStaticBearerType.StaticBearer;
+        public string Type { get; set; } = "static_bearer";
 
         /// <summary>
         /// The HTTPS MCP server URL authorized by this credential.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public CreateVaultCredentialAuthParamStaticBearer(
             string mcpServerUrl,
             string token,
-            global::tryAGI.OpenAI.CreateVaultCredentialAuthParamStaticBearerType type = global::tryAGI.OpenAI.CreateVaultCredentialAuthParamStaticBearerType.StaticBearer)
+            string type = "static_bearer")
         {
             this.Type = type;
             this.McpServerUrl = mcpServerUrl ?? throw new global::System.ArgumentNullException(nameof(mcpServerUrl));

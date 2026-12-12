@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The content type. Always `encrypted_content`.<br/>
         /// Default Value: encrypted_content
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.EncryptedContentResourceType.EncryptedContent</default>
+        /// <default>"encrypted_content"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.EncryptedContentResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.EncryptedContentResourceType Type { get; set; } = global::tryAGI.OpenAI.EncryptedContentResourceType.EncryptedContent;
+        public string Type { get; set; } = "encrypted_content";
 
         /// <summary>
         /// The encrypted content payload.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public EncryptedContentResource(
             string encryptedContent,
-            global::tryAGI.OpenAI.EncryptedContentResourceType type = global::tryAGI.OpenAI.EncryptedContentResourceType.EncryptedContent)
+            string type = "encrypted_content")
         {
             this.Type = type;
             this.EncryptedContent = encryptedContent ?? throw new global::System.ArgumentNullException(nameof(encryptedContent));

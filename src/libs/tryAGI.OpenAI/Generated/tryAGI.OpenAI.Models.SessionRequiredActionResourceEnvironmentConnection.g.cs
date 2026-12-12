@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `environment_connection`.<br/>
         /// Default Value: environment_connection
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionRequiredActionResourceEnvironmentConnectionType.EnvironmentConnection</default>
+        /// <default>"environment_connection"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionRequiredActionResourceEnvironmentConnectionTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionRequiredActionResourceEnvironmentConnectionType Type { get; set; } = global::tryAGI.OpenAI.SessionRequiredActionResourceEnvironmentConnectionType.EnvironmentConnection;
+        public string Type { get; set; } = "environment_connection";
 
         /// <summary>
         /// The ID of the environment to reconnect.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public SessionRequiredActionResourceEnvironmentConnection(
             string environmentId,
-            global::tryAGI.OpenAI.SessionRequiredActionResourceEnvironmentConnectionType type = global::tryAGI.OpenAI.SessionRequiredActionResourceEnvironmentConnectionType.EnvironmentConnection)
+            string type = "environment_connection")
         {
             this.Type = type;
             this.EnvironmentId = environmentId ?? throw new global::System.ArgumentNullException(nameof(environmentId));

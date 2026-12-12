@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `self_hosted`.<br/>
         /// Default Value: self_hosted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.EnvironmentParamSelfHostedType.SelfHosted</default>
+        /// <default>"self_hosted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.EnvironmentParamSelfHostedTypeJsonConverter))]
-        public global::tryAGI.OpenAI.EnvironmentParamSelfHostedType Type { get; set; } = global::tryAGI.OpenAI.EnvironmentParamSelfHostedType.SelfHosted;
+        public string Type { get; set; } = "self_hosted";
 
         /// <summary>
         /// Directories that contain capabilities exposed to the agent. Defaults to an empty list.
@@ -55,7 +54,7 @@ namespace tryAGI.OpenAI
         public EnvironmentParamSelfHosted(
             string workspaceDirectory,
             global::System.Collections.Generic.IList<string>? capabilityDirectories,
-            global::tryAGI.OpenAI.EnvironmentParamSelfHostedType type = global::tryAGI.OpenAI.EnvironmentParamSelfHostedType.SelfHosted)
+            string type = "self_hosted")
         {
             this.Type = type;
             this.CapabilityDirectories = capabilityDirectories;

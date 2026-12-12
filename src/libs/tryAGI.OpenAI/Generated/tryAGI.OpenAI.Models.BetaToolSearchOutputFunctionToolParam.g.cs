@@ -36,10 +36,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: function
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaToolSearchOutputFunctionToolParamType.Function</default>
+        /// <default>"function"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaToolSearchOutputFunctionToolParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaToolSearchOutputFunctionToolParamType Type { get; set; } = global::tryAGI.OpenAI.BetaToolSearchOutputFunctionToolParamType.Function;
+        public string Type { get; set; } = "function";
 
         /// <summary>
         /// Whether the tool response can be returned asynchronously versus immediately returned on next response creation.
@@ -103,7 +102,7 @@ namespace tryAGI.OpenAI
             object? outputSchema,
             bool? deferLoading,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaCallableToolAllowedCaller>? allowedCallers,
-            global::tryAGI.OpenAI.BetaToolSearchOutputFunctionToolParamType type = global::tryAGI.OpenAI.BetaToolSearchOutputFunctionToolParamType.Function)
+            string type = "function")
         {
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.Description = description;

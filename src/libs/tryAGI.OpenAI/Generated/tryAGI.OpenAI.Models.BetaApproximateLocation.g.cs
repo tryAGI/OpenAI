@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of location approximation. Always `approximate`.<br/>
         /// Default Value: approximate
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaApproximateLocationType.Approximate</default>
+        /// <default>"approximate"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaApproximateLocationTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaApproximateLocationType Type { get; set; } = global::tryAGI.OpenAI.BetaApproximateLocationType.Approximate;
+        public string Type { get; set; } = "approximate";
 
         /// <summary>
         ///
@@ -66,7 +65,7 @@ namespace tryAGI.OpenAI
             string? region,
             string? city,
             string? timezone,
-            global::tryAGI.OpenAI.BetaApproximateLocationType type = global::tryAGI.OpenAI.BetaApproximateLocationType.Approximate)
+            string type = "approximate")
         {
             this.Type = type;
             this.Country = country;

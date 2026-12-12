@@ -19,29 +19,11 @@ namespace tryAGI.OpenAI.JsonConverters
             using var __jsonDocument = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
             var __rawJson = __jsonDocument.RootElement.GetRawText();
 
-            global::tryAGI.OpenAI.BetaCreateModelResponseProperties? modelProperties = default;
+            global::tryAGI.OpenAI.BetaCreateResponseProperties? properties = default;
             try
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.BetaCreateModelResponseProperties), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.BetaCreateModelResponseProperties> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.BetaCreateModelResponseProperties).Name}");
-                modelProperties = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
-            }
-            catch (global::System.Text.Json.JsonException)
-            {
-            }
-            catch (global::System.InvalidOperationException)
-            {
-            }
-            catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
-            {
-                // Legacy enum converters signal an incompatible JSON token with this exception.
-            }
-
-            global::tryAGI.OpenAI.BetaResponseProperties? properties = default;
-            try
-            {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.BetaResponseProperties), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.BetaResponseProperties> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.BetaResponseProperties).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.BetaCreateResponseProperties), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.BetaCreateResponseProperties> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.BetaCreateResponseProperties).Name}");
                 properties = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
             }
             catch (global::System.Text.Json.JsonException)
@@ -55,12 +37,12 @@ namespace tryAGI.OpenAI.JsonConverters
                 // Legacy enum converters signal an incompatible JSON token with this exception.
             }
 
-            global::tryAGI.OpenAI.BetaCreateResponseVariant3? betaCreateResponseVariant3 = default;
+            global::tryAGI.OpenAI.BetaCreateResponseVariant2? betaCreateResponseVariant2 = default;
             try
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.BetaCreateResponseVariant3), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.BetaCreateResponseVariant3> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.BetaCreateResponseVariant3).Name}");
-                betaCreateResponseVariant3 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.BetaCreateResponseVariant2), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.BetaCreateResponseVariant2> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.BetaCreateResponseVariant2).Name}");
+                betaCreateResponseVariant2 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
             }
             catch (global::System.Text.Json.JsonException)
             {
@@ -73,11 +55,9 @@ namespace tryAGI.OpenAI.JsonConverters
                 // Legacy enum converters signal an incompatible JSON token with this exception.
             }
             var __value = new global::tryAGI.OpenAI.BetaCreateResponse(
-                modelProperties,
-
                 properties,
 
-                betaCreateResponseVariant3
+                betaCreateResponseVariant2
                 );
 
             return __value;
@@ -96,11 +76,11 @@ namespace tryAGI.OpenAI.JsonConverters
 
             writer.WriteStartObject();
             var __writtenPropertyNames = new global::System.Collections.Generic.HashSet<string>(global::System.StringComparer.Ordinal);
-            if (value.IsModelProperties)
+            if (value.IsProperties)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.BetaCreateModelResponseProperties), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.BetaCreateModelResponseProperties> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.BetaCreateModelResponseProperties).Name}");
-                var __element0 = global::System.Text.Json.JsonSerializer.SerializeToElement(value.PickModelProperties(), typeInfo);
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.BetaCreateResponseProperties), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.BetaCreateResponseProperties> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.BetaCreateResponseProperties).Name}");
+                var __element0 = global::System.Text.Json.JsonSerializer.SerializeToElement(value.PickProperties(), typeInfo);
                 if (__element0.ValueKind != global::System.Text.Json.JsonValueKind.Object)
                 {
                     throw new global::System.Text.Json.JsonException("AllOf values must serialize as JSON objects.");
@@ -114,35 +94,17 @@ namespace tryAGI.OpenAI.JsonConverters
                     }
                 }
             }
-            if (value.IsProperties)
+            if (value.IsBetaCreateResponseVariant2)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.BetaResponseProperties), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.BetaResponseProperties?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.BetaResponseProperties).Name}");
-                var __element1 = global::System.Text.Json.JsonSerializer.SerializeToElement(value.PickProperties(), typeInfo);
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.BetaCreateResponseVariant2), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.BetaCreateResponseVariant2?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.BetaCreateResponseVariant2).Name}");
+                var __element1 = global::System.Text.Json.JsonSerializer.SerializeToElement(value.PickBetaCreateResponseVariant2(), typeInfo);
                 if (__element1.ValueKind != global::System.Text.Json.JsonValueKind.Object)
                 {
                     throw new global::System.Text.Json.JsonException("AllOf values must serialize as JSON objects.");
                 }
 
                 foreach (var __property in __element1.EnumerateObject())
-                {
-                    if (__writtenPropertyNames.Add(__property.Name))
-                    {
-                        __property.WriteTo(writer);
-                    }
-                }
-            }
-            if (value.IsBetaCreateResponseVariant3)
-            {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.BetaCreateResponseVariant3), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.BetaCreateResponseVariant3?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.BetaCreateResponseVariant3).Name}");
-                var __element2 = global::System.Text.Json.JsonSerializer.SerializeToElement(value.PickBetaCreateResponseVariant3(), typeInfo);
-                if (__element2.ValueKind != global::System.Text.Json.JsonValueKind.Object)
-                {
-                    throw new global::System.Text.Json.JsonException("AllOf values must serialize as JSON objects.");
-                }
-
-                foreach (var __property in __element2.EnumerateObject())
                 {
                     if (__writtenPropertyNames.Add(__property.Name))
                     {

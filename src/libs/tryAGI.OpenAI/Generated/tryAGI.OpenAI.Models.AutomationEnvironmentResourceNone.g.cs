@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `none`.<br/>
         /// Default Value: none
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AutomationEnvironmentResourceNoneType.None</default>
+        /// <default>"none"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationEnvironmentResourceNoneTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AutomationEnvironmentResourceNoneType Type { get; set; } = global::tryAGI.OpenAI.AutomationEnvironmentResourceNoneType.None;
+        public string Type { get; set; } = "none";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public AutomationEnvironmentResourceNone(
-            global::tryAGI.OpenAI.AutomationEnvironmentResourceNoneType type = global::tryAGI.OpenAI.AutomationEnvironmentResourceNoneType.None)
+            string type = "none")
         {
             this.Type = type;
         }

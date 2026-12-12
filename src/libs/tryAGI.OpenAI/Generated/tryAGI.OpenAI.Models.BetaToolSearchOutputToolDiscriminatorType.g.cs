@@ -43,10 +43,6 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        LocalShell,
-        /// <summary>
-        ///
-        /// </summary>
         Mcp,
         /// <summary>
         ///
@@ -86,7 +82,6 @@ namespace tryAGI.OpenAI
                 BetaToolSearchOutputToolDiscriminatorType.FileSearch => "file_search",
                 BetaToolSearchOutputToolDiscriminatorType.Function => "function",
                 BetaToolSearchOutputToolDiscriminatorType.ImageGeneration => "image_generation",
-                BetaToolSearchOutputToolDiscriminatorType.LocalShell => "local_shell",
                 BetaToolSearchOutputToolDiscriminatorType.Mcp => "mcp",
                 BetaToolSearchOutputToolDiscriminatorType.Namespace => "namespace",
                 BetaToolSearchOutputToolDiscriminatorType.ProgrammaticToolCalling => "programmatic_tool_calling",
@@ -110,7 +105,6 @@ namespace tryAGI.OpenAI
                 "file_search" => BetaToolSearchOutputToolDiscriminatorType.FileSearch,
                 "function" => BetaToolSearchOutputToolDiscriminatorType.Function,
                 "image_generation" => BetaToolSearchOutputToolDiscriminatorType.ImageGeneration,
-                "local_shell" => BetaToolSearchOutputToolDiscriminatorType.LocalShell,
                 "mcp" => BetaToolSearchOutputToolDiscriminatorType.Mcp,
                 "namespace" => BetaToolSearchOutputToolDiscriminatorType.Namespace,
                 "programmatic_tool_calling" => BetaToolSearchOutputToolDiscriminatorType.ProgrammaticToolCalling,

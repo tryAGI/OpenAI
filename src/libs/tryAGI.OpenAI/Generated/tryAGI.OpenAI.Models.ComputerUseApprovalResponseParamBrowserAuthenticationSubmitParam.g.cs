@@ -11,18 +11,16 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: browser_authentication
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamType.BrowserAuthentication</default>
+        /// <default>"browser_authentication"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamType Type { get; set; } = global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamType.BrowserAuthentication;
+        public string Type { get; set; } = "browser_authentication";
 
         /// <summary>
         /// Default Value: submit
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamAction.Submit</default>
+        /// <default>"submit"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("action")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamActionJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamAction Action { get; set; } = global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamAction.Submit;
+        public string Action { get; set; } = "submit";
 
         /// <summary>
         /// Values for up to six active fields in the required action. The submitted field-value mapping and selected option must fit within 120 KiB of JSON.
@@ -64,8 +62,8 @@ namespace tryAGI.OpenAI
         public ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam(
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BrowserAuthenticationFieldValueParam> fields,
             string? selectedOption,
-            global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamType type = global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamType.BrowserAuthentication,
-            global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamAction action = global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamAction.Submit)
+            string type = "browser_authentication",
+            string action = "submit")
         {
             this.Type = type;
             this.Action = action;

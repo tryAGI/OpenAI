@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `mcp_call`.<br/>
         /// Default Value: mcp_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.McpCallItemResourceType.McpCall</default>
+        /// <default>"mcp_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.McpCallItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.McpCallItemResourceType Type { get; set; } = global::tryAGI.OpenAI.McpCallItemResourceType.McpCall;
+        public string Type { get; set; } = "mcp_call";
 
         /// <summary>
         /// The ID of the MCP call item.
@@ -121,7 +120,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.FunctionCallStatusResource status,
             object? output,
             object? error,
-            global::tryAGI.OpenAI.McpCallItemResourceType type = global::tryAGI.OpenAI.McpCallItemResourceType.McpCall)
+            string type = "mcp_call")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

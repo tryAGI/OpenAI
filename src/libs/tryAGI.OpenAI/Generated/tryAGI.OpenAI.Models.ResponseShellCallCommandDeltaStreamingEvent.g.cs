@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the event, always `response.shell_call_command.delta`.<br/>
         /// Default Value: response.shell_call_command.delta
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ResponseShellCallCommandDeltaStreamingEventType.ResponseShellCallCommandDelta</default>
+        /// <default>"response.shell_call_command.delta"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ResponseShellCallCommandDeltaStreamingEventTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ResponseShellCallCommandDeltaStreamingEventType Type { get; set; } = global::tryAGI.OpenAI.ResponseShellCallCommandDeltaStreamingEventType.ResponseShellCallCommandDelta;
+        public string Type { get; set; } = "response.shell_call_command.delta";
 
         /// <summary>
         /// The sequence number of the event that was emitted.
@@ -88,7 +87,7 @@ namespace tryAGI.OpenAI
             int commandIndex,
             string delta,
             string? obfuscation,
-            global::tryAGI.OpenAI.ResponseShellCallCommandDeltaStreamingEventType type = global::tryAGI.OpenAI.ResponseShellCallCommandDeltaStreamingEventType.ResponseShellCallCommandDelta)
+            string type = "response.shell_call_command.delta")
         {
             this.Type = type;
             this.SequenceNumber = sequenceNumber;

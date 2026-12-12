@@ -24,10 +24,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `compaction_trigger`.<br/>
         /// Default Value: compaction_trigger
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaCompactionTriggerItemParamType.CompactionTrigger</default>
+        /// <default>"compaction_trigger"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaCompactionTriggerItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaCompactionTriggerItemParamType Type { get; set; } = global::tryAGI.OpenAI.BetaCompactionTriggerItemParamType.CompactionTrigger;
+        public string Type { get; set; } = "compaction_trigger";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -50,7 +49,7 @@ namespace tryAGI.OpenAI
         public BetaCompactionTriggerItemParam(
             global::tryAGI.OpenAI.BetaAgentTagParam? agent,
             string? id,
-            global::tryAGI.OpenAI.BetaCompactionTriggerItemParamType type = global::tryAGI.OpenAI.BetaCompactionTriggerItemParamType.CompactionTrigger)
+            string type = "compaction_trigger")
         {
             this.Agent = agent;
             this.Id = id;

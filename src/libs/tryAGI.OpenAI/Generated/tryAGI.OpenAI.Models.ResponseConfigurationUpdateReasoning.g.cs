@@ -9,6 +9,12 @@ namespace tryAGI.OpenAI
     public sealed partial class ResponseConfigurationUpdateReasoning
     {
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("experimental")]
+        public global::tryAGI.OpenAI.ExperimentalReasoning? Experimental { get; set; }
+
+        /// <summary>
         /// The reasoning effort used for subsequent responses until another<br/>
         /// configuration update replaces it.
         /// </summary>
@@ -24,6 +30,7 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Initializes a new instance of the <see cref="ResponseConfigurationUpdateReasoning" /> class.
         /// </summary>
+        /// <param name="experimental"></param>
         /// <param name="effort">
         /// The reasoning effort used for subsequent responses until another<br/>
         /// configuration update replaces it.
@@ -32,8 +39,10 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ResponseConfigurationUpdateReasoning(
+            global::tryAGI.OpenAI.ExperimentalReasoning? experimental,
             global::tryAGI.OpenAI.ReasoningEffortEnum? effort)
         {
+            this.Experimental = experimental;
             this.Effort = effort;
         }
 

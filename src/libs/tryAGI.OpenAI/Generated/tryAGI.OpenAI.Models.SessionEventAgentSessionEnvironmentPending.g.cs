@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.environment.pending`.<br/>
         /// Default Value: agent.session.environment.pending
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionEventAgentSessionEnvironmentPendingType.AgentSessionEnvironmentPending</default>
+        /// <default>"agent.session.environment.pending"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionEventAgentSessionEnvironmentPendingTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionEventAgentSessionEnvironmentPendingType Type { get; set; } = global::tryAGI.OpenAI.SessionEventAgentSessionEnvironmentPendingType.AgentSessionEnvironmentPending;
+        public string Type { get; set; } = "agent.session.environment.pending";
 
         /// <summary>
         /// The unique ID of the event.
@@ -45,6 +44,12 @@ namespace tryAGI.OpenAI
         public required global::tryAGI.OpenAI.SessionEnvironmentStateResource Environment { get; set; }
 
         /// <summary>
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("obfuscation")]
+        public string? Obfuscation { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -65,6 +70,9 @@ namespace tryAGI.OpenAI
         /// <param name="turnId">
         /// The ID of the turn associated with the event, when applicable.
         /// </param>
+        /// <param name="obfuscation">
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `agent.session.environment.pending`.<br/>
         /// Default Value: agent.session.environment.pending
@@ -77,13 +85,15 @@ namespace tryAGI.OpenAI
             string sessionId,
             global::tryAGI.OpenAI.SessionEnvironmentStateResource environment,
             string? turnId,
-            global::tryAGI.OpenAI.SessionEventAgentSessionEnvironmentPendingType type = global::tryAGI.OpenAI.SessionEventAgentSessionEnvironmentPendingType.AgentSessionEnvironmentPending)
+            string? obfuscation,
+            string type = "agent.session.environment.pending")
         {
             this.Type = type;
             this.EventId = eventId ?? throw new global::System.ArgumentNullException(nameof(eventId));
             this.SessionId = sessionId ?? throw new global::System.ArgumentNullException(nameof(sessionId));
             this.TurnId = turnId;
             this.Environment = environment ?? throw new global::System.ArgumentNullException(nameof(environment));
+            this.Obfuscation = obfuscation;
         }
 
         /// <summary>

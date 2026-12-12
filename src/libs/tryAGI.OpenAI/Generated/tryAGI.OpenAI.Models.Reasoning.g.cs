@@ -24,6 +24,12 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.ReasoningEffortEnum? Effort { get; set; }
 
         /// <summary>
+        /// Experimental reasoning capabilities.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("experimental")]
+        public global::tryAGI.OpenAI.ExperimentalReasoningParam? Experimental { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("summary")]
@@ -55,6 +61,9 @@ namespace tryAGI.OpenAI
         /// When returned on a response, this is the effective execution mode.
         /// </param>
         /// <param name="effort"></param>
+        /// <param name="experimental">
+        /// Experimental reasoning capabilities.
+        /// </param>
         /// <param name="summary"></param>
         /// <param name="context"></param>
         /// <param name="generateSummary"></param>
@@ -64,12 +73,14 @@ namespace tryAGI.OpenAI
         public Reasoning(
             global::tryAGI.OpenAI.ReasoningModeEnum? mode,
             global::tryAGI.OpenAI.ReasoningEffortEnum? effort,
+            global::tryAGI.OpenAI.ExperimentalReasoningParam? experimental,
             global::tryAGI.OpenAI.ReasoningSummary? summary,
             global::tryAGI.OpenAI.ReasoningContext? context,
             global::tryAGI.OpenAI.ReasoningGenerateSummary? generateSummary)
         {
             this.Mode = mode;
             this.Effort = effort;
+            this.Experimental = experimental;
             this.Summary = summary;
             this.Context = context;
             this.GenerateSummary = generateSummary;

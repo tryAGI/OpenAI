@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the file search tool. Always `file_search`.<br/>
         /// Default Value: file_search
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaFileSearchToolType.FileSearch</default>
+        /// <default>"file_search"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaFileSearchToolTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaFileSearchToolType Type { get; set; } = global::tryAGI.OpenAI.BetaFileSearchToolType.FileSearch;
+        public string Type { get; set; } = "file_search";
 
         /// <summary>
         /// The IDs of the vector stores to search.
@@ -73,7 +72,7 @@ namespace tryAGI.OpenAI
             int? maxNumResults,
             global::tryAGI.OpenAI.BetaRankingOptions? rankingOptions,
             global::tryAGI.OpenAI.BetaFilters? filters,
-            global::tryAGI.OpenAI.BetaFileSearchToolType type = global::tryAGI.OpenAI.BetaFileSearchToolType.FileSearch)
+            string type = "file_search")
         {
             this.Type = type;
             this.VectorStoreIds = vectorStoreIds ?? throw new global::System.ArgumentNullException(nameof(vectorStoreIds));

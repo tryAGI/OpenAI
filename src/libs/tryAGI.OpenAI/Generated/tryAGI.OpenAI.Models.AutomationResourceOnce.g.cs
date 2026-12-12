@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `once`.<br/>
         /// Default Value: once
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AutomationResourceOnceType.Once</default>
+        /// <default>"once"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationResourceOnceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AutomationResourceOnceType Type { get; set; } = global::tryAGI.OpenAI.AutomationResourceOnceType.Once;
+        public string Type { get; set; } = "once";
 
         /// <summary>
         /// The automation ID.
@@ -28,10 +27,9 @@ namespace tryAGI.OpenAI
         /// Always `agent.automation`.<br/>
         /// Default Value: agent.automation
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AutomationResourceOnceObject.AgentAutomation</default>
+        /// <default>"agent.automation"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationResourceOnceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.AutomationResourceOnceObject Object { get; set; } = global::tryAGI.OpenAI.AutomationResourceOnceObject.AgentAutomation;
+        public string Object { get; set; } = "agent.automation";
 
         /// <summary>
         /// The creation time as a Unix timestamp in seconds.
@@ -70,6 +68,12 @@ namespace tryAGI.OpenAI
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationCreatedByResourceJsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::tryAGI.OpenAI.AutomationCreatedByResource CreatedBy { get; set; }
+
+        /// <summary>
+        /// Why the service paused this schedule, or null for other schedules.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("pause_reason")]
+        public string? PauseReason { get; set; }
 
         /// <summary>
         /// The Unix timestamp, in seconds, of the scheduled occurrence.
@@ -120,6 +124,9 @@ namespace tryAGI.OpenAI
         /// <param name="status">
         /// Completion means the schedule has finished, not the agent's work.
         /// </param>
+        /// <param name="pauseReason">
+        /// Why the service paused this schedule, or null for other schedules.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `once`.<br/>
         /// Default Value: once
@@ -140,8 +147,9 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.AutomationCreatedByResource createdBy,
             global::System.DateTimeOffset runAt,
             global::tryAGI.OpenAI.OnceAutomationStatusResource status,
-            global::tryAGI.OpenAI.AutomationResourceOnceType type = global::tryAGI.OpenAI.AutomationResourceOnceType.Once,
-            global::tryAGI.OpenAI.AutomationResourceOnceObject @object = global::tryAGI.OpenAI.AutomationResourceOnceObject.AgentAutomation)
+            string? pauseReason,
+            string type = "once",
+            string @object = "agent.automation")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
@@ -151,6 +159,7 @@ namespace tryAGI.OpenAI
             this.Target = target;
             this.Metadata = metadata ?? throw new global::System.ArgumentNullException(nameof(metadata));
             this.CreatedBy = createdBy;
+            this.PauseReason = pauseReason;
             this.RunAt = runAt;
             this.Status = status;
         }

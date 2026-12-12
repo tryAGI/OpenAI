@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `input_image`.<br/>
         /// Default Value: input_image
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.InputContentResourceInputImageType.InputImage</default>
+        /// <default>"input_image"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InputContentResourceInputImageTypeJsonConverter))]
-        public global::tryAGI.OpenAI.InputContentResourceInputImageType Type { get; set; } = global::tryAGI.OpenAI.InputContentResourceInputImageType.InputImage;
+        public string Type { get; set; } = "input_image";
 
         /// <summary>
         /// The URL of the image supplied to the agent, which may be a base64-encoded data URL.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public InputContentResourceInputImage(
             string imageUrl,
-            global::tryAGI.OpenAI.InputContentResourceInputImageType type = global::tryAGI.OpenAI.InputContentResourceInputImageType.InputImage)
+            string type = "input_image")
         {
             this.Type = type;
             this.ImageUrl = imageUrl ?? throw new global::System.ArgumentNullException(nameof(imageUrl));

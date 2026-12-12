@@ -84,7 +84,10 @@ internal static partial class InvitesInviteUserCommandApiCommand
     public static Command Create(string? commandName = null)
     {
         var command = new Command(commandName ?? @"user", @"Create invite
-Create an invite for a user to the organization. The invite must be accepted by the user before they have access to the organization.");
+Create an invite for a user to the organization. The invite must be accepted by the user before they have access to the organization.
+
+Admin API keys currently cannot create invites with `role=owner`, even if the key has all permissions and was created by an organization owner. To invite an organization owner, use the [Members page](https://platform.openai.com/settings/organization/team) while signed in as an organization owner.
+");
                         command.Options.Add(Email);
                         command.Options.Add(Role);
                         command.Options.Add(Projects);

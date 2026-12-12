@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Specifies the event type. For a drag action, this property is always set to `drag`.<br/>
         /// Default Value: drag
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaDragParamType.Drag</default>
+        /// <default>"drag"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaDragParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaDragParamType Type { get; set; } = global::tryAGI.OpenAI.BetaDragParamType.Drag;
+        public string Type { get; set; } = "drag";
 
         /// <summary>
         /// An array of coordinates representing the path of the drag action. Coordinates will appear as an array of objects, eg<br/>
@@ -65,7 +64,7 @@ namespace tryAGI.OpenAI
         public BetaDragParam(
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaCoordParam> path,
             global::System.Collections.Generic.IList<string>? keys,
-            global::tryAGI.OpenAI.BetaDragParamType type = global::tryAGI.OpenAI.BetaDragParamType.Drag)
+            string type = "drag")
         {
             this.Type = type;
             this.Path = path ?? throw new global::System.ArgumentNullException(nameof(path));

@@ -19,10 +19,9 @@ namespace tryAGI.OpenAI
         /// The object type. Always `vault`.<br/>
         /// Default Value: vault
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.VaultResourceObject.Vault</default>
+        /// <default>"vault"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.VaultResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.VaultResourceObject Object { get; set; } = global::tryAGI.OpenAI.VaultResourceObject.Vault;
+        public string Object { get; set; } = "vault";
 
         /// <summary>
         /// The human-readable name of the vault, if set.
@@ -78,7 +77,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.Dictionary<string, string> metadata,
             global::System.DateTimeOffset createdAt,
             string? name,
-            global::tryAGI.OpenAI.VaultResourceObject @object = global::tryAGI.OpenAI.VaultResourceObject.Vault)
+            string @object = "vault")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

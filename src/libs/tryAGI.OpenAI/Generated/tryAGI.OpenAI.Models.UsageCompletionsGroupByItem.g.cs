@@ -23,6 +23,10 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        CompletionWindow,
+        /// <summary>
+        ///
+        /// </summary>
         Model,
         /// <summary>
         ///
@@ -53,6 +57,7 @@ namespace tryAGI.OpenAI
                 UsageCompletionsGroupByItem.ApiKeyId => "api_key_id",
                 UsageCompletionsGroupByItem.ApiSource => "api_source",
                 UsageCompletionsGroupByItem.Batch => "batch",
+                UsageCompletionsGroupByItem.CompletionWindow => "completion_window",
                 UsageCompletionsGroupByItem.Model => "model",
                 UsageCompletionsGroupByItem.ProjectId => "project_id",
                 UsageCompletionsGroupByItem.ServiceTier => "service_tier",
@@ -70,6 +75,7 @@ namespace tryAGI.OpenAI
                 "api_key_id" => UsageCompletionsGroupByItem.ApiKeyId,
                 "api_source" => UsageCompletionsGroupByItem.ApiSource,
                 "batch" => UsageCompletionsGroupByItem.Batch,
+                "completion_window" => UsageCompletionsGroupByItem.CompletionWindow,
                 "model" => UsageCompletionsGroupByItem.Model,
                 "project_id" => UsageCompletionsGroupByItem.ProjectId,
                 "service_tier" => UsageCompletionsGroupByItem.ServiceTier,

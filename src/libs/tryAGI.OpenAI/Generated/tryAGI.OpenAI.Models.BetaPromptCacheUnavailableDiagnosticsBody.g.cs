@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: unavailable
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaPromptCacheUnavailableDiagnosticsBodyType.Unavailable</default>
+        /// <default>"unavailable"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaPromptCacheUnavailableDiagnosticsBodyTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaPromptCacheUnavailableDiagnosticsBodyType Type { get; set; } = global::tryAGI.OpenAI.BetaPromptCacheUnavailableDiagnosticsBodyType.Unavailable;
+        public string Type { get; set; } = "unavailable";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -32,7 +31,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaPromptCacheUnavailableDiagnosticsBody(
-            global::tryAGI.OpenAI.BetaPromptCacheUnavailableDiagnosticsBodyType type = global::tryAGI.OpenAI.BetaPromptCacheUnavailableDiagnosticsBodyType.Unavailable)
+            string type = "unavailable")
         {
             this.Type = type;
         }

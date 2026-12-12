@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of object returned, must be `list`.<br/>
         /// Default Value: list
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SkillListResourceObject.List</default>
+        /// <default>"list"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SkillListResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.SkillListResourceObject Object { get; set; } = global::tryAGI.OpenAI.SkillListResourceObject.List;
+        public string Object { get; set; } = "list";
 
         /// <summary>
         /// A list of items
@@ -72,7 +71,7 @@ namespace tryAGI.OpenAI
             bool hasMore,
             string? firstId,
             string? lastId,
-            global::tryAGI.OpenAI.SkillListResourceObject @object = global::tryAGI.OpenAI.SkillListResourceObject.List)
+            string @object = "list")
         {
             this.Object = @object;
             this.Data = data ?? throw new global::System.ArgumentNullException(nameof(data));

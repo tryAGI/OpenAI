@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the tool. Always `programmatic_tool_calling`.<br/>
         /// Default Value: programmatic_tool_calling
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ProgrammaticToolCallingParamType.ProgrammaticToolCalling</default>
+        /// <default>"programmatic_tool_calling"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ProgrammaticToolCallingParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ProgrammaticToolCallingParamType Type { get; set; } = global::tryAGI.OpenAI.ProgrammaticToolCallingParamType.ProgrammaticToolCalling;
+        public string Type { get; set; } = "programmatic_tool_calling";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ProgrammaticToolCallingParam(
-            global::tryAGI.OpenAI.ProgrammaticToolCallingParamType type = global::tryAGI.OpenAI.ProgrammaticToolCallingParamType.ProgrammaticToolCalling)
+            string type = "programmatic_tool_calling")
         {
             this.Type = type;
         }

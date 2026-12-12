@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `client_secret_basic`.<br/>
         /// Default Value: client_secret_basic
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType.ClientSecretBasic</default>
+        /// <default>"client_secret_basic"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.RotateMcpOauthTokenEndpointAuthParamClientSecretBasicTypeJsonConverter))]
-        public global::tryAGI.OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType Type { get; set; } = global::tryAGI.OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType.ClientSecretBasic;
+        public string Type { get; set; } = "client_secret_basic";
 
         /// <summary>
         /// The replacement OAuth client secret. Omit or pass `null` to keep the stored secret. This secret is never returned in resources.
@@ -44,7 +43,7 @@ namespace tryAGI.OpenAI
 #endif
         public RotateMcpOauthTokenEndpointAuthParamClientSecretBasic(
             string? clientSecret,
-            global::tryAGI.OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType type = global::tryAGI.OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType.ClientSecretBasic)
+            string type = "client_secret_basic")
         {
             this.Type = type;
             this.ClientSecret = clientSecret;

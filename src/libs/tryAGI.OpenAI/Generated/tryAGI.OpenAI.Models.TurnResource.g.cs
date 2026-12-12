@@ -9,6 +9,12 @@ namespace tryAGI.OpenAI
     public sealed partial class TurnResource
     {
         /// <summary>
+        /// Prompt cache lifetime selected when this turn started, including an inherited session TTL. Null when the turn used the model default or no TTL was recorded.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("prompt_cache_options")]
+        public global::tryAGI.OpenAI.PromptCacheOptionsResource? PromptCacheOptions { get; set; }
+
+        /// <summary>
         /// The ID of the turn.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -19,10 +25,9 @@ namespace tryAGI.OpenAI
         /// The object type. Always `agent.session.turn`.<br/>
         /// Default Value: agent.session.turn
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.TurnObjectResource.AgentSessionTurn</default>
+        /// <default>"agent.session.turn"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.TurnObjectResourceJsonConverter))]
-        public global::tryAGI.OpenAI.TurnObjectResource Object { get; set; } = global::tryAGI.OpenAI.TurnObjectResource.AgentSessionTurn;
+        public string Object { get; set; } = "agent.session.turn";
 
         /// <summary>
         /// The ID of the session that owns the turn.
@@ -81,7 +86,7 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.SessionTurnErrorResource? Error { get; set; }
 
         /// <summary>
-        /// Best-effort token usage for the turn, or null if unknown. Recorded usage may change.
+        /// Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("usage")]
         public global::tryAGI.OpenAI.TokenUsageResource? Usage { get; set; }
@@ -110,6 +115,9 @@ namespace tryAGI.OpenAI
         /// <param name="createdAt">
         /// The Unix timestamp, in seconds, used to order the turn by creation time. Subagent turns use their start time, falling back to completion time or the subagent opening time when the preceding timestamps are unavailable.
         /// </param>
+        /// <param name="promptCacheOptions">
+        /// Prompt cache lifetime selected when this turn started, including an inherited session TTL. Null when the turn used the model default or no TTL was recorded.
+        /// </param>
         /// <param name="subagentId">
         /// The ID of the subagent that ran the turn, if applicable.
         /// </param>
@@ -123,7 +131,7 @@ namespace tryAGI.OpenAI
         /// A customer-safe error. Non-null only for a failed turn.
         /// </param>
         /// <param name="usage">
-        /// Best-effort token usage for the turn, or null if unknown. Recorded usage may change.
+        /// Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.
         /// </param>
         /// <param name="object">
         /// The object type. Always `agent.session.turn`.<br/>
@@ -138,13 +146,15 @@ namespace tryAGI.OpenAI
             string agentId,
             global::tryAGI.OpenAI.TurnStatusResource status,
             global::System.DateTimeOffset createdAt,
+            global::tryAGI.OpenAI.PromptCacheOptionsResource? promptCacheOptions,
             string? subagentId,
             global::System.DateTimeOffset? startedAt,
             global::System.DateTimeOffset? completedAt,
             global::tryAGI.OpenAI.SessionTurnErrorResource? error,
             global::tryAGI.OpenAI.TokenUsageResource? usage,
-            global::tryAGI.OpenAI.TurnObjectResource @object = global::tryAGI.OpenAI.TurnObjectResource.AgentSessionTurn)
+            string @object = "agent.session.turn")
         {
+            this.PromptCacheOptions = promptCacheOptions;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;
             this.SessionId = sessionId ?? throw new global::System.ArgumentNullException(nameof(sessionId));

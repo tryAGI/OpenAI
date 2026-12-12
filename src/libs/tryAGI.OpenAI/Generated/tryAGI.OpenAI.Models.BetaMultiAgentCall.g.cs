@@ -18,10 +18,9 @@ namespace tryAGI.OpenAI
         /// The type of the multi-agent call. Always `multi_agent_call`.<br/>
         /// Default Value: multi_agent_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaMultiAgentCallType.MultiAgentCall</default>
+        /// <default>"multi_agent_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaMultiAgentCallTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaMultiAgentCallType Type { get; set; } = global::tryAGI.OpenAI.BetaMultiAgentCallType.MultiAgentCall;
+        public string Type { get; set; } = "multi_agent_call";
 
         /// <summary>
         /// The unique ID of the multi-agent call item.
@@ -89,7 +88,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.BetaMultiAgentAction action,
             string arguments,
             global::tryAGI.OpenAI.BetaAgentTag? agent,
-            global::tryAGI.OpenAI.BetaMultiAgentCallType type = global::tryAGI.OpenAI.BetaMultiAgentCallType.MultiAgentCall)
+            string type = "multi_agent_call")
         {
             this.Agent = agent;
             this.Type = type;

@@ -19,10 +19,9 @@ namespace tryAGI.OpenAI
         /// The object type. Always `vault.deleted`.<br/>
         /// Default Value: vault.deleted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DeletedVaultResourceObject.VaultDeleted</default>
+        /// <default>"vault.deleted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DeletedVaultResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.DeletedVaultResourceObject Object { get; set; } = global::tryAGI.OpenAI.DeletedVaultResourceObject.VaultDeleted;
+        public string Object { get; set; } = "vault.deleted";
 
         /// <summary>
         /// Whether the resource was deleted. Always `true`.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public DeletedVaultResource(
             string id,
             bool deleted,
-            global::tryAGI.OpenAI.DeletedVaultResourceObject @object = global::tryAGI.OpenAI.DeletedVaultResourceObject.VaultDeleted)
+            string @object = "vault.deleted")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `shell_call`.<br/>
         /// Default Value: shell_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.FunctionShellCallType.ShellCall</default>
+        /// <default>"shell_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.FunctionShellCallTypeJsonConverter))]
-        public global::tryAGI.OpenAI.FunctionShellCallType Type { get; set; } = global::tryAGI.OpenAI.FunctionShellCallType.ShellCall;
+        public string Type { get; set; } = "shell_call";
 
         /// <summary>
         /// The unique ID of the shell tool call. Populated when this item is returned via API.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("environment")]
-        public global::tryAGI.OpenAI.EnvironmentVariant12? Environment { get; set; }
+        public global::tryAGI.OpenAI.EnvironmentVariant1? Environment { get; set; }
 
         /// <summary>
         /// The ID of the entity that created this tool call.
@@ -103,9 +102,9 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.FunctionShellAction action,
             global::tryAGI.OpenAI.FunctionShellCallStatus status,
             global::tryAGI.OpenAI.ToolCallCaller? caller,
-            global::tryAGI.OpenAI.EnvironmentVariant12? environment,
+            global::tryAGI.OpenAI.EnvironmentVariant1? environment,
             string? createdBy,
-            global::tryAGI.OpenAI.FunctionShellCallType type = global::tryAGI.OpenAI.FunctionShellCallType.ShellCall)
+            string type = "shell_call")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

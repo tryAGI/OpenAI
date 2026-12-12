@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `limited`.<br/>
         /// Default Value: limited
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.VaultCredentialNetworkingResourceLimitedType.Limited</default>
+        /// <default>"limited"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.VaultCredentialNetworkingResourceLimitedTypeJsonConverter))]
-        public global::tryAGI.OpenAI.VaultCredentialNetworkingResourceLimitedType Type { get; set; } = global::tryAGI.OpenAI.VaultCredentialNetworkingResourceLimitedType.Limited;
+        public string Type { get; set; } = "limited";
 
         /// <summary>
         /// The 1 to 16 distinct allowed hostnames or IPv4 addresses, normalized to lowercase. Entries contain no scheme, path, port, or wildcard. IPv6 addresses are not supported.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public VaultCredentialNetworkingResourceLimited(
             global::System.Collections.Generic.IList<string> allowedHosts,
-            global::tryAGI.OpenAI.VaultCredentialNetworkingResourceLimitedType type = global::tryAGI.OpenAI.VaultCredentialNetworkingResourceLimitedType.Limited)
+            string type = "limited")
         {
             this.Type = type;
             this.AllowedHosts = allowedHosts ?? throw new global::System.ArgumentNullException(nameof(allowedHosts));

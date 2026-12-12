@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `web_search_call`.<br/>
         /// Default Value: web_search_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.WebSearchCallItemResourceType.WebSearchCall</default>
+        /// <default>"web_search_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.WebSearchCallItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.WebSearchCallItemResourceType Type { get; set; } = global::tryAGI.OpenAI.WebSearchCallItemResourceType.WebSearchCall;
+        public string Type { get; set; } = "web_search_call";
 
         /// <summary>
         /// The ID of the web search call.
@@ -78,7 +77,7 @@ namespace tryAGI.OpenAI
             string turnId,
             global::tryAGI.OpenAI.OutputItemStatusResource status,
             global::tryAGI.OpenAI.WebSearchActionResource? action,
-            global::tryAGI.OpenAI.WebSearchCallItemResourceType type = global::tryAGI.OpenAI.WebSearchCallItemResourceType.WebSearchCall)
+            string type = "web_search_call")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

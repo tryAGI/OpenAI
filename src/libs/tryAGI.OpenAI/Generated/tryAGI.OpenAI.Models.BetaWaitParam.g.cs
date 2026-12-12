@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Specifies the event type. For a wait action, this property is always set to `wait`.<br/>
         /// Default Value: wait
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaWaitParamType.Wait</default>
+        /// <default>"wait"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaWaitParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaWaitParamType Type { get; set; } = global::tryAGI.OpenAI.BetaWaitParamType.Wait;
+        public string Type { get; set; } = "wait";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaWaitParam(
-            global::tryAGI.OpenAI.BetaWaitParamType type = global::tryAGI.OpenAI.BetaWaitParamType.Wait)
+            string type = "wait")
         {
             this.Type = type;
         }

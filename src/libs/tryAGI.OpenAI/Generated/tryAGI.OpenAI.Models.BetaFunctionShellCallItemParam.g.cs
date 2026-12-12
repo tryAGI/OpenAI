@@ -37,10 +37,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `shell_call`.<br/>
         /// Default Value: shell_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaFunctionShellCallItemParamType.ShellCall</default>
+        /// <default>"shell_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaFunctionShellCallItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaFunctionShellCallItemParamType Type { get; set; } = global::tryAGI.OpenAI.BetaFunctionShellCallItemParamType.ShellCall;
+        public string Type { get; set; } = "shell_call";
 
         /// <summary>
         /// The shell commands and limits that describe how to run the tool call.
@@ -59,7 +58,7 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("environment")]
-        public global::tryAGI.OpenAI.EnvironmentVariant16? Environment { get; set; }
+        public global::tryAGI.OpenAI.EnvironmentVariant17? Environment { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -95,8 +94,8 @@ namespace tryAGI.OpenAI
             string? id,
             global::tryAGI.OpenAI.BetaToolCallCallerParam? caller,
             global::tryAGI.OpenAI.BetaFunctionShellCallItemStatus? status,
-            global::tryAGI.OpenAI.EnvironmentVariant16? environment,
-            global::tryAGI.OpenAI.BetaFunctionShellCallItemParamType type = global::tryAGI.OpenAI.BetaFunctionShellCallItemParamType.ShellCall)
+            global::tryAGI.OpenAI.EnvironmentVariant17? environment,
+            string type = "shell_call")
         {
             this.Agent = agent;
             this.Id = id;

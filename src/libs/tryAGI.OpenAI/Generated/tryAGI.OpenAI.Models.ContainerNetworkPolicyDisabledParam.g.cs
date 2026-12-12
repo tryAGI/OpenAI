@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Disable outbound network access. Always `disabled`.<br/>
         /// Default Value: disabled
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ContainerNetworkPolicyDisabledParamType.Disabled</default>
+        /// <default>"disabled"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ContainerNetworkPolicyDisabledParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ContainerNetworkPolicyDisabledParamType Type { get; set; } = global::tryAGI.OpenAI.ContainerNetworkPolicyDisabledParamType.Disabled;
+        public string Type { get; set; } = "disabled";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ContainerNetworkPolicyDisabledParam(
-            global::tryAGI.OpenAI.ContainerNetworkPolicyDisabledParamType type = global::tryAGI.OpenAI.ContainerNetworkPolicyDisabledParamType.Disabled)
+            string type = "disabled")
         {
             this.Type = type;
         }

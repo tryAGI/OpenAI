@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The object type, which was always `error` for moderation failures.<br/>
         /// Default Value: error
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaModerationErrorBodyType.Error</default>
+        /// <default>"error"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaModerationErrorBodyTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaModerationErrorBodyType Type { get; set; } = global::tryAGI.OpenAI.BetaModerationErrorBodyType.Error;
+        public string Type { get; set; } = "error";
 
         /// <summary>
         /// The error code.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public BetaModerationErrorBody(
             string code,
             string message,
-            global::tryAGI.OpenAI.BetaModerationErrorBodyType type = global::tryAGI.OpenAI.BetaModerationErrorBodyType.Error)
+            string type = "error")
         {
             this.Type = type;
             this.Code = code ?? throw new global::System.ArgumentNullException(nameof(code));

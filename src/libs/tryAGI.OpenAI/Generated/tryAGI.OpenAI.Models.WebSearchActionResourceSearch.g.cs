@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `search`.<br/>
         /// Default Value: search
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.WebSearchActionResourceSearchType.Search</default>
+        /// <default>"search"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.WebSearchActionResourceSearchTypeJsonConverter))]
-        public global::tryAGI.OpenAI.WebSearchActionResourceSearchType Type { get; set; } = global::tryAGI.OpenAI.WebSearchActionResourceSearchType.Search;
+        public string Type { get; set; } = "search";
 
         /// <summary>
         /// The search query, when a single query was used.
@@ -54,7 +53,7 @@ namespace tryAGI.OpenAI
         public WebSearchActionResourceSearch(
             string? query,
             global::System.Collections.Generic.IList<string>? queries,
-            global::tryAGI.OpenAI.WebSearchActionResourceSearchType type = global::tryAGI.OpenAI.WebSearchActionResourceSearchType.Search)
+            string type = "search")
         {
             this.Type = type;
             this.Query = query;

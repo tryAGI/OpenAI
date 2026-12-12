@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Specifies the event type. For a double click action, this property is always set to `double_click`.<br/>
         /// Default Value: double_click
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaDoubleClickActionType.DoubleClick</default>
+        /// <default>"double_click"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaDoubleClickActionTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaDoubleClickActionType Type { get; set; } = global::tryAGI.OpenAI.BetaDoubleClickActionType.DoubleClick;
+        public string Type { get; set; } = "double_click";
 
         /// <summary>
         /// The x-coordinate where the double click occurred.
@@ -64,7 +63,7 @@ namespace tryAGI.OpenAI
             int x,
             int y,
             global::System.Collections.Generic.IList<string>? keys,
-            global::tryAGI.OpenAI.BetaDoubleClickActionType type = global::tryAGI.OpenAI.BetaDoubleClickActionType.DoubleClick)
+            string type = "double_click")
         {
             this.Type = type;
             this.X = x;

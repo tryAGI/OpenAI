@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `inline`.<br/>
         /// Default Value: inline
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.HostedTemplateFileResourceInlineType.Inline</default>
+        /// <default>"inline"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.HostedTemplateFileResourceInlineTypeJsonConverter))]
-        public global::tryAGI.OpenAI.HostedTemplateFileResourceInlineType Type { get; set; } = global::tryAGI.OpenAI.HostedTemplateFileResourceInlineType.Inline;
+        public string Type { get; set; } = "inline";
 
         /// <summary>
         /// The file's absolute path inside the environment.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public HostedTemplateFileResourceInline(
             string path,
             long sizeBytes,
-            global::tryAGI.OpenAI.HostedTemplateFileResourceInlineType type = global::tryAGI.OpenAI.HostedTemplateFileResourceInlineType.Inline)
+            string type = "inline")
         {
             this.Type = type;
             this.Path = path ?? throw new global::System.ArgumentNullException(nameof(path));

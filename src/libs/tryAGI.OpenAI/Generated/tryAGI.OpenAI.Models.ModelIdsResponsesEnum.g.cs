@@ -47,6 +47,46 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        Gpt6AstraHealthcare,
+        /// <summary>
+        ///
+        /// </summary>
+        Gpt6Cyber,
+        /// <summary>
+        ///
+        /// </summary>
+        Gpt6LunaHealthcare,
+        /// <summary>
+        ///
+        /// </summary>
+        Gpt6Rosalind,
+        /// <summary>
+        ///
+        /// </summary>
+        Gpt61SolHealthcare,
+        /// <summary>
+        ///
+        /// </summary>
+        Gpt61TerraHealthcare,
+        /// <summary>
+        ///
+        /// </summary>
+        Gpt62AstraHealthcare,
+        /// <summary>
+        ///
+        /// </summary>
+        Gpt62AstraLaw,
+        /// <summary>
+        ///
+        /// </summary>
+        Gpt62SolHealthcare,
+        /// <summary>
+        ///
+        /// </summary>
+        Gpt63AstraHealthcare,
+        /// <summary>
+        ///
+        /// </summary>
         GptDaybreakBlueLatest,
         /// <summary>
         ///
@@ -111,6 +151,16 @@ namespace tryAGI.OpenAI
                 ModelIdsResponsesEnum.Gpt55Pro => "gpt-5.5-pro",
                 ModelIdsResponsesEnum.Gpt55Pro20260423 => "gpt-5.5-pro-2026-04-23",
                 ModelIdsResponsesEnum.Gpt56Cyber => "gpt-5.6-cyber",
+                ModelIdsResponsesEnum.Gpt6AstraHealthcare => "gpt-6-astra-healthcare",
+                ModelIdsResponsesEnum.Gpt6Cyber => "gpt-6-cyber",
+                ModelIdsResponsesEnum.Gpt6LunaHealthcare => "gpt-6-luna-healthcare",
+                ModelIdsResponsesEnum.Gpt6Rosalind => "gpt-6-rosalind",
+                ModelIdsResponsesEnum.Gpt61SolHealthcare => "gpt-6.1-sol-healthcare",
+                ModelIdsResponsesEnum.Gpt61TerraHealthcare => "gpt-6.1-terra-healthcare",
+                ModelIdsResponsesEnum.Gpt62AstraHealthcare => "gpt-6.2-astra-healthcare",
+                ModelIdsResponsesEnum.Gpt62AstraLaw => "gpt-6.2-astra-law",
+                ModelIdsResponsesEnum.Gpt62SolHealthcare => "gpt-6.2-sol-healthcare",
+                ModelIdsResponsesEnum.Gpt63AstraHealthcare => "gpt-6.3-astra-healthcare",
                 ModelIdsResponsesEnum.GptDaybreakBlueLatest => "gpt-daybreak-blue-latest",
                 ModelIdsResponsesEnum.GptDaybreakRedLatest => "gpt-daybreak-red-latest",
                 ModelIdsResponsesEnum.GptRosalindResearch => "gpt-rosalind-research",
@@ -141,6 +191,16 @@ namespace tryAGI.OpenAI
                 "gpt-5.5-pro" => ModelIdsResponsesEnum.Gpt55Pro,
                 "gpt-5.5-pro-2026-04-23" => ModelIdsResponsesEnum.Gpt55Pro20260423,
                 "gpt-5.6-cyber" => ModelIdsResponsesEnum.Gpt56Cyber,
+                "gpt-6-astra-healthcare" => ModelIdsResponsesEnum.Gpt6AstraHealthcare,
+                "gpt-6-cyber" => ModelIdsResponsesEnum.Gpt6Cyber,
+                "gpt-6-luna-healthcare" => ModelIdsResponsesEnum.Gpt6LunaHealthcare,
+                "gpt-6-rosalind" => ModelIdsResponsesEnum.Gpt6Rosalind,
+                "gpt-6.1-sol-healthcare" => ModelIdsResponsesEnum.Gpt61SolHealthcare,
+                "gpt-6.1-terra-healthcare" => ModelIdsResponsesEnum.Gpt61TerraHealthcare,
+                "gpt-6.2-astra-healthcare" => ModelIdsResponsesEnum.Gpt62AstraHealthcare,
+                "gpt-6.2-astra-law" => ModelIdsResponsesEnum.Gpt62AstraLaw,
+                "gpt-6.2-sol-healthcare" => ModelIdsResponsesEnum.Gpt62SolHealthcare,
+                "gpt-6.3-astra-healthcare" => ModelIdsResponsesEnum.Gpt63AstraHealthcare,
                 "gpt-daybreak-blue-latest" => ModelIdsResponsesEnum.GptDaybreakBlueLatest,
                 "gpt-daybreak-red-latest" => ModelIdsResponsesEnum.GptDaybreakRedLatest,
                 "gpt-rosalind-research" => ModelIdsResponsesEnum.GptRosalindResearch,

@@ -18,10 +18,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `program`.<br/>
         /// Default Value: program
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaProgramType.Program</default>
+        /// <default>"program"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaProgramTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaProgramType Type { get; set; } = global::tryAGI.OpenAI.BetaProgramType.Program;
+        public string Type { get; set; } = "program";
 
         /// <summary>
         /// The unique ID of the program item.
@@ -88,7 +87,7 @@ namespace tryAGI.OpenAI
             string code,
             string fingerprint,
             global::tryAGI.OpenAI.BetaAgentTag? agent,
-            global::tryAGI.OpenAI.BetaProgramType type = global::tryAGI.OpenAI.BetaProgramType.Program)
+            string type = "program")
         {
             this.Agent = agent;
             this.Type = type;

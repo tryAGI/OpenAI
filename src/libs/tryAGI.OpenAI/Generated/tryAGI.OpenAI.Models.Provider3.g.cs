@@ -12,15 +12,15 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public global::tryAGI.OpenAI.CreateExternalStorageBodyProviderDiscriminatorType? Type { get; }
+        public global::tryAGI.OpenAI.ExternalStorageCreateResourceProviderDiscriminatorType? Type { get; }
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.AwsExternalStorageProviderParams? Aws { get; init; }
+        public global::tryAGI.OpenAI.AwsExternalStorageProviderResponse? Aws { get; init; }
 #else
-        public global::tryAGI.OpenAI.AwsExternalStorageProviderParams? Aws { get; }
+        public global::tryAGI.OpenAI.AwsExternalStorageProviderResponse? Aws { get; }
 #endif
 
         /// <summary>
@@ -38,7 +38,7 @@ namespace tryAGI.OpenAI
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::tryAGI.OpenAI.AwsExternalStorageProviderParams? value)
+            out global::tryAGI.OpenAI.AwsExternalStorageProviderResponse? value)
         {
             value = Aws;
             return IsAws;
@@ -47,7 +47,7 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public global::tryAGI.OpenAI.AwsExternalStorageProviderParams PickAws() => Aws is { } value
+        public global::tryAGI.OpenAI.AwsExternalStorageProviderResponse PickAws() => Aws is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Aws' but the value was {ToString()}.");
 
@@ -55,9 +55,9 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.AzureExternalStorageProviderParams? Azure { get; init; }
+        public global::tryAGI.OpenAI.AzureExternalStorageProviderResponse? Azure { get; init; }
 #else
-        public global::tryAGI.OpenAI.AzureExternalStorageProviderParams? Azure { get; }
+        public global::tryAGI.OpenAI.AzureExternalStorageProviderResponse? Azure { get; }
 #endif
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace tryAGI.OpenAI
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::tryAGI.OpenAI.AzureExternalStorageProviderParams? value)
+            out global::tryAGI.OpenAI.AzureExternalStorageProviderResponse? value)
         {
             value = Azure;
             return IsAzure;
@@ -84,7 +84,7 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public global::tryAGI.OpenAI.AzureExternalStorageProviderParams PickAzure() => Azure is { } value
+        public global::tryAGI.OpenAI.AzureExternalStorageProviderResponse PickAzure() => Azure is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Azure' but the value was {ToString()}.");
 
@@ -92,9 +92,9 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.GcpExternalStorageProviderParams? Gcp { get; init; }
+        public global::tryAGI.OpenAI.GcpExternalStorageProviderResponse? Gcp { get; init; }
 #else
-        public global::tryAGI.OpenAI.GcpExternalStorageProviderParams? Gcp { get; }
+        public global::tryAGI.OpenAI.GcpExternalStorageProviderResponse? Gcp { get; }
 #endif
 
         /// <summary>
@@ -112,7 +112,7 @@ namespace tryAGI.OpenAI
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::tryAGI.OpenAI.GcpExternalStorageProviderParams? value)
+            out global::tryAGI.OpenAI.GcpExternalStorageProviderResponse? value)
         {
             value = Gcp;
             return IsGcp;
@@ -121,7 +121,7 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public global::tryAGI.OpenAI.GcpExternalStorageProviderParams PickGcp() => Gcp is { } value
+        public global::tryAGI.OpenAI.GcpExternalStorageProviderResponse PickGcp() => Gcp is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Gcp' but the value was {ToString()}.");
 
@@ -129,9 +129,9 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.OciExternalStorageProviderParams? Oci { get; init; }
+        public global::tryAGI.OpenAI.OciExternalStorageProviderResponse? Oci { get; init; }
 #else
-        public global::tryAGI.OpenAI.OciExternalStorageProviderParams? Oci { get; }
+        public global::tryAGI.OpenAI.OciExternalStorageProviderResponse? Oci { get; }
 #endif
 
         /// <summary>
@@ -149,7 +149,7 @@ namespace tryAGI.OpenAI
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::tryAGI.OpenAI.OciExternalStorageProviderParams? value)
+            out global::tryAGI.OpenAI.OciExternalStorageProviderResponse? value)
         {
             value = Oci;
             return IsOci;
@@ -158,23 +158,60 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public global::tryAGI.OpenAI.OciExternalStorageProviderParams PickOci() => Oci is { } value
+        public global::tryAGI.OpenAI.OciExternalStorageProviderResponse PickOci() => Oci is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Oci' but the value was {ToString()}.");
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Provider3(global::tryAGI.OpenAI.AwsExternalStorageProviderParams value) => new Provider3((global::tryAGI.OpenAI.AwsExternalStorageProviderParams?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.AwsExternalStorageProviderParams?(Provider3 @this) => @this.Aws;
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse? CustomEndpoint { get; init; }
+#else
+        public global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse? CustomEndpoint { get; }
+#endif
 
         /// <summary>
         ///
         /// </summary>
-        public Provider3(global::tryAGI.OpenAI.AwsExternalStorageProviderParams? value)
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(CustomEndpoint))]
+#endif
+        public bool IsCustomEndpoint => CustomEndpoint != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickCustomEndpoint(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse? value)
+        {
+            value = CustomEndpoint;
+            return IsCustomEndpoint;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse PickCustomEndpoint() => CustomEndpoint is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'CustomEndpoint' but the value was {ToString()}.");
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator Provider3(global::tryAGI.OpenAI.AwsExternalStorageProviderResponse value) => new Provider3((global::tryAGI.OpenAI.AwsExternalStorageProviderResponse?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.AwsExternalStorageProviderResponse?(Provider3 @this) => @this.Aws;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Provider3(global::tryAGI.OpenAI.AwsExternalStorageProviderResponse? value)
         {
             Aws = value;
         }
@@ -182,22 +219,22 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public static Provider3 FromAws(global::tryAGI.OpenAI.AwsExternalStorageProviderParams? value) => new Provider3(value);
+        public static Provider3 FromAws(global::tryAGI.OpenAI.AwsExternalStorageProviderResponse? value) => new Provider3(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Provider3(global::tryAGI.OpenAI.AzureExternalStorageProviderParams value) => new Provider3((global::tryAGI.OpenAI.AzureExternalStorageProviderParams?)value);
+        public static implicit operator Provider3(global::tryAGI.OpenAI.AzureExternalStorageProviderResponse value) => new Provider3((global::tryAGI.OpenAI.AzureExternalStorageProviderResponse?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.AzureExternalStorageProviderParams?(Provider3 @this) => @this.Azure;
+        public static implicit operator global::tryAGI.OpenAI.AzureExternalStorageProviderResponse?(Provider3 @this) => @this.Azure;
 
         /// <summary>
         ///
         /// </summary>
-        public Provider3(global::tryAGI.OpenAI.AzureExternalStorageProviderParams? value)
+        public Provider3(global::tryAGI.OpenAI.AzureExternalStorageProviderResponse? value)
         {
             Azure = value;
         }
@@ -205,22 +242,22 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public static Provider3 FromAzure(global::tryAGI.OpenAI.AzureExternalStorageProviderParams? value) => new Provider3(value);
+        public static Provider3 FromAzure(global::tryAGI.OpenAI.AzureExternalStorageProviderResponse? value) => new Provider3(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Provider3(global::tryAGI.OpenAI.GcpExternalStorageProviderParams value) => new Provider3((global::tryAGI.OpenAI.GcpExternalStorageProviderParams?)value);
+        public static implicit operator Provider3(global::tryAGI.OpenAI.GcpExternalStorageProviderResponse value) => new Provider3((global::tryAGI.OpenAI.GcpExternalStorageProviderResponse?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.GcpExternalStorageProviderParams?(Provider3 @this) => @this.Gcp;
+        public static implicit operator global::tryAGI.OpenAI.GcpExternalStorageProviderResponse?(Provider3 @this) => @this.Gcp;
 
         /// <summary>
         ///
         /// </summary>
-        public Provider3(global::tryAGI.OpenAI.GcpExternalStorageProviderParams? value)
+        public Provider3(global::tryAGI.OpenAI.GcpExternalStorageProviderResponse? value)
         {
             Gcp = value;
         }
@@ -228,22 +265,22 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public static Provider3 FromGcp(global::tryAGI.OpenAI.GcpExternalStorageProviderParams? value) => new Provider3(value);
+        public static Provider3 FromGcp(global::tryAGI.OpenAI.GcpExternalStorageProviderResponse? value) => new Provider3(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Provider3(global::tryAGI.OpenAI.OciExternalStorageProviderParams value) => new Provider3((global::tryAGI.OpenAI.OciExternalStorageProviderParams?)value);
+        public static implicit operator Provider3(global::tryAGI.OpenAI.OciExternalStorageProviderResponse value) => new Provider3((global::tryAGI.OpenAI.OciExternalStorageProviderResponse?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.OciExternalStorageProviderParams?(Provider3 @this) => @this.Oci;
+        public static implicit operator global::tryAGI.OpenAI.OciExternalStorageProviderResponse?(Provider3 @this) => @this.Oci;
 
         /// <summary>
         ///
         /// </summary>
-        public Provider3(global::tryAGI.OpenAI.OciExternalStorageProviderParams? value)
+        public Provider3(global::tryAGI.OpenAI.OciExternalStorageProviderResponse? value)
         {
             Oci = value;
         }
@@ -251,17 +288,41 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public static Provider3 FromOci(global::tryAGI.OpenAI.OciExternalStorageProviderParams? value) => new Provider3(value);
+        public static Provider3 FromOci(global::tryAGI.OpenAI.OciExternalStorageProviderResponse? value) => new Provider3(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator Provider3(global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse value) => new Provider3((global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse?(Provider3 @this) => @this.CustomEndpoint;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Provider3(global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse? value)
+        {
+            CustomEndpoint = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Provider3 FromCustomEndpoint(global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse? value) => new Provider3(value);
 
         /// <summary>
         ///
         /// </summary>
         public Provider3(
-            global::tryAGI.OpenAI.CreateExternalStorageBodyProviderDiscriminatorType? type,
-            global::tryAGI.OpenAI.AwsExternalStorageProviderParams? aws,
-            global::tryAGI.OpenAI.AzureExternalStorageProviderParams? azure,
-            global::tryAGI.OpenAI.GcpExternalStorageProviderParams? gcp,
-            global::tryAGI.OpenAI.OciExternalStorageProviderParams? oci
+            global::tryAGI.OpenAI.ExternalStorageCreateResourceProviderDiscriminatorType? type,
+            global::tryAGI.OpenAI.AwsExternalStorageProviderResponse? aws,
+            global::tryAGI.OpenAI.AzureExternalStorageProviderResponse? azure,
+            global::tryAGI.OpenAI.GcpExternalStorageProviderResponse? gcp,
+            global::tryAGI.OpenAI.OciExternalStorageProviderResponse? oci,
+            global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse? customEndpoint
             )
         {
             Type = type;
@@ -270,12 +331,14 @@ namespace tryAGI.OpenAI
             Azure = azure;
             Gcp = gcp;
             Oci = oci;
+            CustomEndpoint = customEndpoint;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            CustomEndpoint as object ??
             Oci as object ??
             Gcp as object ??
             Azure as object ??
@@ -289,7 +352,8 @@ namespace tryAGI.OpenAI
             Aws?.ToString() ??
             Azure?.ToString() ??
             Gcp?.ToString() ??
-            Oci?.ToString()
+            Oci?.ToString() ??
+            CustomEndpoint?.ToString()
             ;
 
         /// <summary>
@@ -297,17 +361,18 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsAws && !IsAzure && !IsGcp && !IsOci || !IsAws && IsAzure && !IsGcp && !IsOci || !IsAws && !IsAzure && IsGcp && !IsOci || !IsAws && !IsAzure && !IsGcp && IsOci;
+            return IsAws && !IsAzure && !IsGcp && !IsOci && !IsCustomEndpoint || !IsAws && IsAzure && !IsGcp && !IsOci && !IsCustomEndpoint || !IsAws && !IsAzure && IsGcp && !IsOci && !IsCustomEndpoint || !IsAws && !IsAzure && !IsGcp && IsOci && !IsCustomEndpoint || !IsAws && !IsAzure && !IsGcp && !IsOci && IsCustomEndpoint;
         }
 
         /// <summary>
         ///
         /// </summary>
         public TResult? Match<TResult>(
-            global::System.Func<global::tryAGI.OpenAI.AwsExternalStorageProviderParams, TResult>? aws = null,
-            global::System.Func<global::tryAGI.OpenAI.AzureExternalStorageProviderParams, TResult>? azure = null,
-            global::System.Func<global::tryAGI.OpenAI.GcpExternalStorageProviderParams, TResult>? gcp = null,
-            global::System.Func<global::tryAGI.OpenAI.OciExternalStorageProviderParams, TResult>? oci = null,
+            global::System.Func<global::tryAGI.OpenAI.AwsExternalStorageProviderResponse, TResult>? aws = null,
+            global::System.Func<global::tryAGI.OpenAI.AzureExternalStorageProviderResponse, TResult>? azure = null,
+            global::System.Func<global::tryAGI.OpenAI.GcpExternalStorageProviderResponse, TResult>? gcp = null,
+            global::System.Func<global::tryAGI.OpenAI.OciExternalStorageProviderResponse, TResult>? oci = null,
+            global::System.Func<global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse, TResult>? customEndpoint = null,
             bool validate = true)
         {
             if (validate)
@@ -331,6 +396,10 @@ namespace tryAGI.OpenAI
             {
                 return oci(__value3);
             }
+            else if (CustomEndpoint is { } __value4 && customEndpoint != null)
+            {
+                return customEndpoint(__value4);
+            }
 
             return default(TResult);
         }
@@ -339,13 +408,15 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         public void Match(
-            global::System.Action<global::tryAGI.OpenAI.AwsExternalStorageProviderParams>? aws = null,
+            global::System.Action<global::tryAGI.OpenAI.AwsExternalStorageProviderResponse>? aws = null,
 
-            global::System.Action<global::tryAGI.OpenAI.AzureExternalStorageProviderParams>? azure = null,
+            global::System.Action<global::tryAGI.OpenAI.AzureExternalStorageProviderResponse>? azure = null,
 
-            global::System.Action<global::tryAGI.OpenAI.GcpExternalStorageProviderParams>? gcp = null,
+            global::System.Action<global::tryAGI.OpenAI.GcpExternalStorageProviderResponse>? gcp = null,
 
-            global::System.Action<global::tryAGI.OpenAI.OciExternalStorageProviderParams>? oci = null,
+            global::System.Action<global::tryAGI.OpenAI.OciExternalStorageProviderResponse>? oci = null,
+
+            global::System.Action<global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse>? customEndpoint = null,
             bool validate = true)
         {
             if (validate)
@@ -368,6 +439,10 @@ namespace tryAGI.OpenAI
             else if (Oci is { } __value3)
             {
                 oci?.Invoke(__value3);
+            }
+            else if (CustomEndpoint is { } __value4)
+            {
+                customEndpoint?.Invoke(__value4);
             }
         }
 
@@ -375,10 +450,11 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         public void Switch(
-            global::System.Action<global::tryAGI.OpenAI.AwsExternalStorageProviderParams>? aws = null,
-            global::System.Action<global::tryAGI.OpenAI.AzureExternalStorageProviderParams>? azure = null,
-            global::System.Action<global::tryAGI.OpenAI.GcpExternalStorageProviderParams>? gcp = null,
-            global::System.Action<global::tryAGI.OpenAI.OciExternalStorageProviderParams>? oci = null,
+            global::System.Action<global::tryAGI.OpenAI.AwsExternalStorageProviderResponse>? aws = null,
+            global::System.Action<global::tryAGI.OpenAI.AzureExternalStorageProviderResponse>? azure = null,
+            global::System.Action<global::tryAGI.OpenAI.GcpExternalStorageProviderResponse>? gcp = null,
+            global::System.Action<global::tryAGI.OpenAI.OciExternalStorageProviderResponse>? oci = null,
+            global::System.Action<global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse>? customEndpoint = null,
             bool validate = true)
         {
             if (validate)
@@ -401,6 +477,10 @@ namespace tryAGI.OpenAI
             else if (Oci is { } __value3)
             {
                 oci?.Invoke(__value3);
+            }
+            else if (CustomEndpoint is { } __value4)
+            {
+                customEndpoint?.Invoke(__value4);
             }
         }
 
@@ -412,13 +492,15 @@ namespace tryAGI.OpenAI
             var fields = new object?[]
             {
                 Aws,
-                typeof(global::tryAGI.OpenAI.AwsExternalStorageProviderParams),
+                typeof(global::tryAGI.OpenAI.AwsExternalStorageProviderResponse),
                 Azure,
-                typeof(global::tryAGI.OpenAI.AzureExternalStorageProviderParams),
+                typeof(global::tryAGI.OpenAI.AzureExternalStorageProviderResponse),
                 Gcp,
-                typeof(global::tryAGI.OpenAI.GcpExternalStorageProviderParams),
+                typeof(global::tryAGI.OpenAI.GcpExternalStorageProviderResponse),
                 Oci,
-                typeof(global::tryAGI.OpenAI.OciExternalStorageProviderParams),
+                typeof(global::tryAGI.OpenAI.OciExternalStorageProviderResponse),
+                CustomEndpoint,
+                typeof(global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -435,10 +517,11 @@ namespace tryAGI.OpenAI
         public bool Equals(Provider3 other)
         {
             return
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.AwsExternalStorageProviderParams?>.Default.Equals(Aws, other.Aws) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.AzureExternalStorageProviderParams?>.Default.Equals(Azure, other.Azure) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.GcpExternalStorageProviderParams?>.Default.Equals(Gcp, other.Gcp) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.OciExternalStorageProviderParams?>.Default.Equals(Oci, other.Oci)
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.AwsExternalStorageProviderResponse?>.Default.Equals(Aws, other.Aws) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.AzureExternalStorageProviderResponse?>.Default.Equals(Azure, other.Azure) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.GcpExternalStorageProviderResponse?>.Default.Equals(Gcp, other.Gcp) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.OciExternalStorageProviderResponse?>.Default.Equals(Oci, other.Oci) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.CreatedCustomEndpointProviderResponse?>.Default.Equals(CustomEndpoint, other.CustomEndpoint)
                 ;
         }
 

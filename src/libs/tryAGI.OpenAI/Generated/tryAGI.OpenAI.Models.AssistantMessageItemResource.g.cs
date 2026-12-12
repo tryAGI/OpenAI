@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `message`.<br/>
         /// Default Value: message
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AssistantMessageItemResourceType.Message</default>
+        /// <default>"message"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AssistantMessageItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AssistantMessageItemResourceType Type { get; set; } = global::tryAGI.OpenAI.AssistantMessageItemResourceType.Message;
+        public string Type { get; set; } = "message";
 
         /// <summary>
         /// The ID of the message.
@@ -35,10 +34,9 @@ namespace tryAGI.OpenAI
         /// The role of the message author. Always `assistant`.<br/>
         /// Default Value: assistant
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AssistantMessageItemResourceRole.Assistant</default>
+        /// <default>"assistant"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("role")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AssistantMessageItemResourceRoleJsonConverter))]
-        public global::tryAGI.OpenAI.AssistantMessageItemResourceRole Role { get; set; } = global::tryAGI.OpenAI.AssistantMessageItemResourceRole.Assistant;
+        public string Role { get; set; } = "assistant";
 
         /// <summary>
         /// The status of the message.
@@ -102,8 +100,8 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.OutputItemStatusResource status,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.OutputTextResource> content,
             global::tryAGI.OpenAI.MessagePhaseResource? phase,
-            global::tryAGI.OpenAI.AssistantMessageItemResourceType type = global::tryAGI.OpenAI.AssistantMessageItemResourceType.Message,
-            global::tryAGI.OpenAI.AssistantMessageItemResourceRole role = global::tryAGI.OpenAI.AssistantMessageItemResourceRole.Assistant)
+            string type = "message",
+            string role = "assistant")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

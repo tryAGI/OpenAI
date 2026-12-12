@@ -424,6 +424,154 @@ namespace tryAGI.OpenAI
             : throw new global::System.InvalidOperationException($"Expected union variant 'Reasoning' but the value was {ToString()}.");
 
         /// <summary>
+        /// The UTC deadline for the current turn of persistent reasoning.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.BetaReasoningDeadline? ReasoningDeadline { get; init; }
+#else
+        public global::tryAGI.OpenAI.BetaReasoningDeadline? ReasoningDeadline { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ReasoningDeadline))]
+#endif
+        public bool IsReasoningDeadline => ReasoningDeadline != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickReasoningDeadline(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.BetaReasoningDeadline? value)
+        {
+            value = ReasoningDeadline;
+            return IsReasoningDeadline;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.BetaReasoningDeadline PickReasoningDeadline() => ReasoningDeadline is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ReasoningDeadline' but the value was {ToString()}.");
+
+        /// <summary>
+        /// A reminder of the current UTC time that the server supplied to the model.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.BetaCurrentTimeReminder? CurrentTimeReminder { get; init; }
+#else
+        public global::tryAGI.OpenAI.BetaCurrentTimeReminder? CurrentTimeReminder { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(CurrentTimeReminder))]
+#endif
+        public bool IsCurrentTimeReminder => CurrentTimeReminder != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickCurrentTimeReminder(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.BetaCurrentTimeReminder? value)
+        {
+            value = CurrentTimeReminder;
+            return IsCurrentTimeReminder;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.BetaCurrentTimeReminder PickCurrentTimeReminder() => CurrentTimeReminder is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'CurrentTimeReminder' but the value was {ToString()}.");
+
+        /// <summary>
+        /// A call to the hosted clock. The server provides the result automatically.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.BetaClockCall? ClockCall { get; init; }
+#else
+        public global::tryAGI.OpenAI.BetaClockCall? ClockCall { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ClockCall))]
+#endif
+        public bool IsClockCall => ClockCall != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickClockCall(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.BetaClockCall? value)
+        {
+            value = ClockCall;
+            return IsClockCall;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.BetaClockCall PickClockCall() => ClockCall is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ClockCall' but the value was {ToString()}.");
+
+        /// <summary>
+        /// The UTC time returned by the hosted clock for the matching `call_id`.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.BetaClockCallOutput? ClockCallOutput { get; init; }
+#else
+        public global::tryAGI.OpenAI.BetaClockCallOutput? ClockCallOutput { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ClockCallOutput))]
+#endif
+        public bool IsClockCallOutput => ClockCallOutput != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickClockCallOutput(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.BetaClockCallOutput? value)
+        {
+            value = ClockCallOutput;
+            return IsClockCallOutput;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.BetaClockCallOutput PickClockCallOutput() => ClockCallOutput is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ClockCallOutput' but the value was {ToString()}.");
+
+        /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
@@ -718,80 +866,6 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.BetaCodeInterpreterToolCall PickCodeInterpreterCall() => CodeInterpreterCall is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'CodeInterpreterCall' but the value was {ToString()}.");
-
-        /// <summary>
-        /// A tool call to run a command on the local shell.
-        /// </summary>
-#if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.BetaLocalShellToolCall? LocalShellCall { get; init; }
-#else
-        public global::tryAGI.OpenAI.BetaLocalShellToolCall? LocalShellCall { get; }
-#endif
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(LocalShellCall))]
-#endif
-        public bool IsLocalShellCall => LocalShellCall != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickLocalShellCall(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::tryAGI.OpenAI.BetaLocalShellToolCall? value)
-        {
-            value = LocalShellCall;
-            return IsLocalShellCall;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public global::tryAGI.OpenAI.BetaLocalShellToolCall PickLocalShellCall() => LocalShellCall is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'LocalShellCall' but the value was {ToString()}.");
-
-        /// <summary>
-        /// The output of a local shell tool call.
-        /// </summary>
-#if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.BetaLocalShellToolCallOutput? LocalShellCallOutput { get; init; }
-#else
-        public global::tryAGI.OpenAI.BetaLocalShellToolCallOutput? LocalShellCallOutput { get; }
-#endif
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(LocalShellCallOutput))]
-#endif
-        public bool IsLocalShellCallOutput => LocalShellCallOutput != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickLocalShellCallOutput(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::tryAGI.OpenAI.BetaLocalShellToolCallOutput? value)
-        {
-            value = LocalShellCallOutput;
-            return IsLocalShellCallOutput;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public global::tryAGI.OpenAI.BetaLocalShellToolCallOutput PickLocalShellCallOutput() => LocalShellCallOutput is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'LocalShellCallOutput' but the value was {ToString()}.");
 
         /// <summary>
         /// A tool call that executes one or more shell commands in a managed environment.
@@ -1162,6 +1236,154 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.BetaCustomToolCallOutputResource PickResponseCustomToolCallOutputItem() => ResponseCustomToolCallOutputItem is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'ResponseCustomToolCallOutputItem' but the value was {ToString()}.");
+
+        /// <summary>
+        /// A request to return the source video's metadata.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.BetaVideoMetadataCall? VideoMetadataCall { get; init; }
+#else
+        public global::tryAGI.OpenAI.BetaVideoMetadataCall? VideoMetadataCall { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(VideoMetadataCall))]
+#endif
+        public bool IsVideoMetadataCall => VideoMetadataCall != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickVideoMetadataCall(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.BetaVideoMetadataCall? value)
+        {
+            value = VideoMetadataCall;
+            return IsVideoMetadataCall;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.BetaVideoMetadataCall PickVideoMetadataCall() => VideoMetadataCall is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'VideoMetadataCall' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Metadata returned in response to a video call.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.BetaVideoMetadataCallOutput? VideoMetadataCallOutput { get; init; }
+#else
+        public global::tryAGI.OpenAI.BetaVideoMetadataCallOutput? VideoMetadataCallOutput { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(VideoMetadataCallOutput))]
+#endif
+        public bool IsVideoMetadataCallOutput => VideoMetadataCallOutput != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickVideoMetadataCallOutput(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.BetaVideoMetadataCallOutput? value)
+        {
+            value = VideoMetadataCallOutput;
+            return IsVideoMetadataCallOutput;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.BetaVideoMetadataCallOutput PickVideoMetadataCallOutput() => VideoMetadataCallOutput is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'VideoMetadataCallOutput' but the value was {ToString()}.");
+
+        /// <summary>
+        /// A request to read an interval of video.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.BetaVideoReadCall? VideoReadCall { get; init; }
+#else
+        public global::tryAGI.OpenAI.BetaVideoReadCall? VideoReadCall { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(VideoReadCall))]
+#endif
+        public bool IsVideoReadCall => VideoReadCall != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickVideoReadCall(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.BetaVideoReadCall? value)
+        {
+            value = VideoReadCall;
+            return IsVideoReadCall;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.BetaVideoReadCall PickVideoReadCall() => VideoReadCall is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'VideoReadCall' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Frames, audio, or a diagnostic returned in response to a video read call.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.BetaVideoReadCallOutput? VideoReadCallOutput { get; init; }
+#else
+        public global::tryAGI.OpenAI.BetaVideoReadCallOutput? VideoReadCallOutput { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(VideoReadCallOutput))]
+#endif
+        public bool IsVideoReadCallOutput => VideoReadCallOutput != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickVideoReadCallOutput(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.BetaVideoReadCallOutput? value)
+        {
+            value = VideoReadCallOutput;
+            return IsVideoReadCallOutput;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.BetaVideoReadCallOutput PickVideoReadCallOutput() => VideoReadCallOutput is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'VideoReadCallOutput' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -1418,6 +1640,98 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator BetaOutputItem(global::tryAGI.OpenAI.BetaReasoningDeadline value) => new BetaOutputItem((global::tryAGI.OpenAI.BetaReasoningDeadline?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.BetaReasoningDeadline?(BetaOutputItem @this) => @this.ReasoningDeadline;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaOutputItem(global::tryAGI.OpenAI.BetaReasoningDeadline? value)
+        {
+            ReasoningDeadline = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaOutputItem FromReasoningDeadline(global::tryAGI.OpenAI.BetaReasoningDeadline? value) => new BetaOutputItem(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator BetaOutputItem(global::tryAGI.OpenAI.BetaCurrentTimeReminder value) => new BetaOutputItem((global::tryAGI.OpenAI.BetaCurrentTimeReminder?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.BetaCurrentTimeReminder?(BetaOutputItem @this) => @this.CurrentTimeReminder;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaOutputItem(global::tryAGI.OpenAI.BetaCurrentTimeReminder? value)
+        {
+            CurrentTimeReminder = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaOutputItem FromCurrentTimeReminder(global::tryAGI.OpenAI.BetaCurrentTimeReminder? value) => new BetaOutputItem(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator BetaOutputItem(global::tryAGI.OpenAI.BetaClockCall value) => new BetaOutputItem((global::tryAGI.OpenAI.BetaClockCall?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.BetaClockCall?(BetaOutputItem @this) => @this.ClockCall;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaOutputItem(global::tryAGI.OpenAI.BetaClockCall? value)
+        {
+            ClockCall = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaOutputItem FromClockCall(global::tryAGI.OpenAI.BetaClockCall? value) => new BetaOutputItem(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator BetaOutputItem(global::tryAGI.OpenAI.BetaClockCallOutput value) => new BetaOutputItem((global::tryAGI.OpenAI.BetaClockCallOutput?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.BetaClockCallOutput?(BetaOutputItem @this) => @this.ClockCallOutput;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaOutputItem(global::tryAGI.OpenAI.BetaClockCallOutput? value)
+        {
+            ClockCallOutput = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaOutputItem FromClockCallOutput(global::tryAGI.OpenAI.BetaClockCallOutput? value) => new BetaOutputItem(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator BetaOutputItem(global::tryAGI.OpenAI.BetaProgram value) => new BetaOutputItem((global::tryAGI.OpenAI.BetaProgram?)value);
 
         /// <summary>
@@ -1598,52 +1912,6 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         public static BetaOutputItem FromCodeInterpreterCall(global::tryAGI.OpenAI.BetaCodeInterpreterToolCall? value) => new BetaOutputItem(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator BetaOutputItem(global::tryAGI.OpenAI.BetaLocalShellToolCall value) => new BetaOutputItem((global::tryAGI.OpenAI.BetaLocalShellToolCall?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.BetaLocalShellToolCall?(BetaOutputItem @this) => @this.LocalShellCall;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public BetaOutputItem(global::tryAGI.OpenAI.BetaLocalShellToolCall? value)
-        {
-            LocalShellCall = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static BetaOutputItem FromLocalShellCall(global::tryAGI.OpenAI.BetaLocalShellToolCall? value) => new BetaOutputItem(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator BetaOutputItem(global::tryAGI.OpenAI.BetaLocalShellToolCallOutput value) => new BetaOutputItem((global::tryAGI.OpenAI.BetaLocalShellToolCallOutput?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.BetaLocalShellToolCallOutput?(BetaOutputItem @this) => @this.LocalShellCallOutput;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public BetaOutputItem(global::tryAGI.OpenAI.BetaLocalShellToolCallOutput? value)
-        {
-            LocalShellCallOutput = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static BetaOutputItem FromLocalShellCallOutput(global::tryAGI.OpenAI.BetaLocalShellToolCallOutput? value) => new BetaOutputItem(value);
 
         /// <summary>
         ///
@@ -1878,6 +2146,98 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator BetaOutputItem(global::tryAGI.OpenAI.BetaVideoMetadataCall value) => new BetaOutputItem((global::tryAGI.OpenAI.BetaVideoMetadataCall?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.BetaVideoMetadataCall?(BetaOutputItem @this) => @this.VideoMetadataCall;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaOutputItem(global::tryAGI.OpenAI.BetaVideoMetadataCall? value)
+        {
+            VideoMetadataCall = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaOutputItem FromVideoMetadataCall(global::tryAGI.OpenAI.BetaVideoMetadataCall? value) => new BetaOutputItem(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator BetaOutputItem(global::tryAGI.OpenAI.BetaVideoMetadataCallOutput value) => new BetaOutputItem((global::tryAGI.OpenAI.BetaVideoMetadataCallOutput?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.BetaVideoMetadataCallOutput?(BetaOutputItem @this) => @this.VideoMetadataCallOutput;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaOutputItem(global::tryAGI.OpenAI.BetaVideoMetadataCallOutput? value)
+        {
+            VideoMetadataCallOutput = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaOutputItem FromVideoMetadataCallOutput(global::tryAGI.OpenAI.BetaVideoMetadataCallOutput? value) => new BetaOutputItem(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator BetaOutputItem(global::tryAGI.OpenAI.BetaVideoReadCall value) => new BetaOutputItem((global::tryAGI.OpenAI.BetaVideoReadCall?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.BetaVideoReadCall?(BetaOutputItem @this) => @this.VideoReadCall;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaOutputItem(global::tryAGI.OpenAI.BetaVideoReadCall? value)
+        {
+            VideoReadCall = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaOutputItem FromVideoReadCall(global::tryAGI.OpenAI.BetaVideoReadCall? value) => new BetaOutputItem(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator BetaOutputItem(global::tryAGI.OpenAI.BetaVideoReadCallOutput value) => new BetaOutputItem((global::tryAGI.OpenAI.BetaVideoReadCallOutput?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.BetaVideoReadCallOutput?(BetaOutputItem @this) => @this.VideoReadCallOutput;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaOutputItem(global::tryAGI.OpenAI.BetaVideoReadCallOutput? value)
+        {
+            VideoReadCallOutput = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaOutputItem FromVideoReadCallOutput(global::tryAGI.OpenAI.BetaVideoReadCallOutput? value) => new BetaOutputItem(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public BetaOutputItem(
             global::tryAGI.OpenAI.BetaOutputMessage? message,
             global::tryAGI.OpenAI.BetaFileSearchToolCall? fileSearchCall,
@@ -1890,6 +2250,10 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.BetaComputerToolCall? computerCall,
             global::tryAGI.OpenAI.BetaComputerToolCallOutputResource? computerToolCallResource,
             global::tryAGI.OpenAI.BetaReasoningItem? reasoning,
+            global::tryAGI.OpenAI.BetaReasoningDeadline? reasoningDeadline,
+            global::tryAGI.OpenAI.BetaCurrentTimeReminder? currentTimeReminder,
+            global::tryAGI.OpenAI.BetaClockCall? clockCall,
+            global::tryAGI.OpenAI.BetaClockCallOutput? clockCallOutput,
             global::tryAGI.OpenAI.BetaProgram? program,
             global::tryAGI.OpenAI.BetaProgramOutput? programOutput,
             global::tryAGI.OpenAI.BetaToolSearchCall? toolSearchCall,
@@ -1898,8 +2262,6 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.BetaCompactionBody? compaction,
             global::tryAGI.OpenAI.BetaImageGenToolCall? imageGenerationCall,
             global::tryAGI.OpenAI.BetaCodeInterpreterToolCall? codeInterpreterCall,
-            global::tryAGI.OpenAI.BetaLocalShellToolCall? localShellCall,
-            global::tryAGI.OpenAI.BetaLocalShellToolCallOutput? localShellCallOutput,
             global::tryAGI.OpenAI.BetaFunctionShellCall? shellCall,
             global::tryAGI.OpenAI.BetaFunctionShellCallOutput? shellCallOutput,
             global::tryAGI.OpenAI.BetaApplyPatchToolCall? applyPatchCall,
@@ -1909,7 +2271,11 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.BetaMCPApprovalRequest? mcpApprovalRequest,
             global::tryAGI.OpenAI.BetaMCPApprovalResponseResource? mcpApprovalResponse,
             global::tryAGI.OpenAI.BetaCustomToolCall? customToolCall,
-            global::tryAGI.OpenAI.BetaCustomToolCallOutputResource? responseCustomToolCallOutputItem
+            global::tryAGI.OpenAI.BetaCustomToolCallOutputResource? responseCustomToolCallOutputItem,
+            global::tryAGI.OpenAI.BetaVideoMetadataCall? videoMetadataCall,
+            global::tryAGI.OpenAI.BetaVideoMetadataCallOutput? videoMetadataCallOutput,
+            global::tryAGI.OpenAI.BetaVideoReadCall? videoReadCall,
+            global::tryAGI.OpenAI.BetaVideoReadCallOutput? videoReadCallOutput
             )
         {
             Message = message;
@@ -1923,6 +2289,10 @@ namespace tryAGI.OpenAI
             ComputerCall = computerCall;
             ComputerToolCallResource = computerToolCallResource;
             Reasoning = reasoning;
+            ReasoningDeadline = reasoningDeadline;
+            CurrentTimeReminder = currentTimeReminder;
+            ClockCall = clockCall;
+            ClockCallOutput = clockCallOutput;
             Program = program;
             ProgramOutput = programOutput;
             ToolSearchCall = toolSearchCall;
@@ -1931,8 +2301,6 @@ namespace tryAGI.OpenAI
             Compaction = compaction;
             ImageGenerationCall = imageGenerationCall;
             CodeInterpreterCall = codeInterpreterCall;
-            LocalShellCall = localShellCall;
-            LocalShellCallOutput = localShellCallOutput;
             ShellCall = shellCall;
             ShellCallOutput = shellCallOutput;
             ApplyPatchCall = applyPatchCall;
@@ -1943,12 +2311,20 @@ namespace tryAGI.OpenAI
             McpApprovalResponse = mcpApprovalResponse;
             CustomToolCall = customToolCall;
             ResponseCustomToolCallOutputItem = responseCustomToolCallOutputItem;
+            VideoMetadataCall = videoMetadataCall;
+            VideoMetadataCallOutput = videoMetadataCallOutput;
+            VideoReadCall = videoReadCall;
+            VideoReadCallOutput = videoReadCallOutput;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            VideoReadCallOutput as object ??
+            VideoReadCall as object ??
+            VideoMetadataCallOutput as object ??
+            VideoMetadataCall as object ??
             ResponseCustomToolCallOutputItem as object ??
             CustomToolCall as object ??
             McpApprovalResponse as object ??
@@ -1959,8 +2335,6 @@ namespace tryAGI.OpenAI
             ApplyPatchCall as object ??
             ShellCallOutput as object ??
             ShellCall as object ??
-            LocalShellCallOutput as object ??
-            LocalShellCall as object ??
             CodeInterpreterCall as object ??
             ImageGenerationCall as object ??
             Compaction as object ??
@@ -1969,6 +2343,10 @@ namespace tryAGI.OpenAI
             ToolSearchCall as object ??
             ProgramOutput as object ??
             Program as object ??
+            ClockCallOutput as object ??
+            ClockCall as object ??
+            CurrentTimeReminder as object ??
+            ReasoningDeadline as object ??
             Reasoning as object ??
             ComputerToolCallResource as object ??
             ComputerCall as object ??
@@ -1997,6 +2375,10 @@ namespace tryAGI.OpenAI
             ComputerCall?.ToString() ??
             ComputerToolCallResource?.ToString() ??
             Reasoning?.ToString() ??
+            ReasoningDeadline?.ToString() ??
+            CurrentTimeReminder?.ToString() ??
+            ClockCall?.ToString() ??
+            ClockCallOutput?.ToString() ??
             Program?.ToString() ??
             ProgramOutput?.ToString() ??
             ToolSearchCall?.ToString() ??
@@ -2005,8 +2387,6 @@ namespace tryAGI.OpenAI
             Compaction?.ToString() ??
             ImageGenerationCall?.ToString() ??
             CodeInterpreterCall?.ToString() ??
-            LocalShellCall?.ToString() ??
-            LocalShellCallOutput?.ToString() ??
             ShellCall?.ToString() ??
             ShellCallOutput?.ToString() ??
             ApplyPatchCall?.ToString() ??
@@ -2016,7 +2396,11 @@ namespace tryAGI.OpenAI
             McpApprovalRequest?.ToString() ??
             McpApprovalResponse?.ToString() ??
             CustomToolCall?.ToString() ??
-            ResponseCustomToolCallOutputItem?.ToString()
+            ResponseCustomToolCallOutputItem?.ToString() ??
+            VideoMetadataCall?.ToString() ??
+            VideoMetadataCallOutput?.ToString() ??
+            VideoReadCall?.ToString() ??
+            VideoReadCallOutput?.ToString()
             ;
 
         /// <summary>
@@ -2024,7 +2408,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && IsCustomToolCall && !IsResponseCustomToolCallOutputItem || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && IsResponseCustomToolCallOutputItem;
+            return IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && IsVideoMetadataCallOutput && !IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && IsVideoReadCall && !IsVideoReadCallOutput || !IsMessage && !IsFileSearchCall && !IsFunctionCall && !IsFunctionToolCallResource && !IsAgentMessage && !IsMultiAgentCall && !IsMultiAgentCallOutput && !IsWebSearchCall && !IsComputerCall && !IsComputerToolCallResource && !IsReasoning && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsProgram && !IsProgramOutput && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsCompaction && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpCall && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsCustomToolCall && !IsResponseCustomToolCallOutputItem && !IsVideoMetadataCall && !IsVideoMetadataCallOutput && !IsVideoReadCall && IsVideoReadCallOutput;
         }
 
         /// <summary>
@@ -2042,6 +2426,10 @@ namespace tryAGI.OpenAI
             global::System.Func<global::tryAGI.OpenAI.BetaComputerToolCall, TResult>? computerCall = null,
             global::System.Func<global::tryAGI.OpenAI.BetaComputerToolCallOutputResource?, TResult>? computerToolCallResource = null,
             global::System.Func<global::tryAGI.OpenAI.BetaReasoningItem, TResult>? reasoning = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaReasoningDeadline, TResult>? reasoningDeadline = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaCurrentTimeReminder, TResult>? currentTimeReminder = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaClockCall, TResult>? clockCall = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaClockCallOutput, TResult>? clockCallOutput = null,
             global::System.Func<global::tryAGI.OpenAI.BetaProgram, TResult>? program = null,
             global::System.Func<global::tryAGI.OpenAI.BetaProgramOutput, TResult>? programOutput = null,
             global::System.Func<global::tryAGI.OpenAI.BetaToolSearchCall, TResult>? toolSearchCall = null,
@@ -2050,8 +2438,6 @@ namespace tryAGI.OpenAI
             global::System.Func<global::tryAGI.OpenAI.BetaCompactionBody, TResult>? compaction = null,
             global::System.Func<global::tryAGI.OpenAI.BetaImageGenToolCall, TResult>? imageGenerationCall = null,
             global::System.Func<global::tryAGI.OpenAI.BetaCodeInterpreterToolCall, TResult>? codeInterpreterCall = null,
-            global::System.Func<global::tryAGI.OpenAI.BetaLocalShellToolCall, TResult>? localShellCall = null,
-            global::System.Func<global::tryAGI.OpenAI.BetaLocalShellToolCallOutput, TResult>? localShellCallOutput = null,
             global::System.Func<global::tryAGI.OpenAI.BetaFunctionShellCall, TResult>? shellCall = null,
             global::System.Func<global::tryAGI.OpenAI.BetaFunctionShellCallOutput, TResult>? shellCallOutput = null,
             global::System.Func<global::tryAGI.OpenAI.BetaApplyPatchToolCall, TResult>? applyPatchCall = null,
@@ -2062,6 +2448,10 @@ namespace tryAGI.OpenAI
             global::System.Func<global::tryAGI.OpenAI.BetaMCPApprovalResponseResource, TResult>? mcpApprovalResponse = null,
             global::System.Func<global::tryAGI.OpenAI.BetaCustomToolCall, TResult>? customToolCall = null,
             global::System.Func<global::tryAGI.OpenAI.BetaCustomToolCallOutputResource?, TResult>? responseCustomToolCallOutputItem = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaVideoMetadataCall, TResult>? videoMetadataCall = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaVideoMetadataCallOutput, TResult>? videoMetadataCallOutput = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaVideoReadCall, TResult>? videoReadCall = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaVideoReadCallOutput, TResult>? videoReadCallOutput = null,
             bool validate = true)
         {
             if (validate)
@@ -2113,85 +2503,109 @@ namespace tryAGI.OpenAI
             {
                 return reasoning(__value10);
             }
-            else if (Program is { } __value11 && program != null)
+            else if (ReasoningDeadline is { } __value11 && reasoningDeadline != null)
             {
-                return program(__value11);
+                return reasoningDeadline(__value11);
             }
-            else if (ProgramOutput is { } __value12 && programOutput != null)
+            else if (CurrentTimeReminder is { } __value12 && currentTimeReminder != null)
             {
-                return programOutput(__value12);
+                return currentTimeReminder(__value12);
             }
-            else if (ToolSearchCall is { } __value13 && toolSearchCall != null)
+            else if (ClockCall is { } __value13 && clockCall != null)
             {
-                return toolSearchCall(__value13);
+                return clockCall(__value13);
             }
-            else if (ToolSearchOutput is { } __value14 && toolSearchOutput != null)
+            else if (ClockCallOutput is { } __value14 && clockCallOutput != null)
             {
-                return toolSearchOutput(__value14);
+                return clockCallOutput(__value14);
             }
-            else if (AdditionalTools is { } __value15 && additionalTools != null)
+            else if (Program is { } __value15 && program != null)
             {
-                return additionalTools(__value15);
+                return program(__value15);
             }
-            else if (Compaction is { } __value16 && compaction != null)
+            else if (ProgramOutput is { } __value16 && programOutput != null)
             {
-                return compaction(__value16);
+                return programOutput(__value16);
             }
-            else if (ImageGenerationCall is { } __value17 && imageGenerationCall != null)
+            else if (ToolSearchCall is { } __value17 && toolSearchCall != null)
             {
-                return imageGenerationCall(__value17);
+                return toolSearchCall(__value17);
             }
-            else if (CodeInterpreterCall is { } __value18 && codeInterpreterCall != null)
+            else if (ToolSearchOutput is { } __value18 && toolSearchOutput != null)
             {
-                return codeInterpreterCall(__value18);
+                return toolSearchOutput(__value18);
             }
-            else if (LocalShellCall is { } __value19 && localShellCall != null)
+            else if (AdditionalTools is { } __value19 && additionalTools != null)
             {
-                return localShellCall(__value19);
+                return additionalTools(__value19);
             }
-            else if (LocalShellCallOutput is { } __value20 && localShellCallOutput != null)
+            else if (Compaction is { } __value20 && compaction != null)
             {
-                return localShellCallOutput(__value20);
+                return compaction(__value20);
             }
-            else if (ShellCall is { } __value21 && shellCall != null)
+            else if (ImageGenerationCall is { } __value21 && imageGenerationCall != null)
             {
-                return shellCall(__value21);
+                return imageGenerationCall(__value21);
             }
-            else if (ShellCallOutput is { } __value22 && shellCallOutput != null)
+            else if (CodeInterpreterCall is { } __value22 && codeInterpreterCall != null)
             {
-                return shellCallOutput(__value22);
+                return codeInterpreterCall(__value22);
             }
-            else if (ApplyPatchCall is { } __value23 && applyPatchCall != null)
+            else if (ShellCall is { } __value23 && shellCall != null)
             {
-                return applyPatchCall(__value23);
+                return shellCall(__value23);
             }
-            else if (ApplyPatchCallOutput is { } __value24 && applyPatchCallOutput != null)
+            else if (ShellCallOutput is { } __value24 && shellCallOutput != null)
             {
-                return applyPatchCallOutput(__value24);
+                return shellCallOutput(__value24);
             }
-            else if (McpCall is { } __value25 && mcpCall != null)
+            else if (ApplyPatchCall is { } __value25 && applyPatchCall != null)
             {
-                return mcpCall(__value25);
+                return applyPatchCall(__value25);
             }
-            else if (McpListTools is { } __value26 && mcpListTools != null)
+            else if (ApplyPatchCallOutput is { } __value26 && applyPatchCallOutput != null)
             {
-                return mcpListTools(__value26);
+                return applyPatchCallOutput(__value26);
             }
-            else if (McpApprovalRequest is { } __value27 && mcpApprovalRequest != null)
+            else if (McpCall is { } __value27 && mcpCall != null)
             {
-                return mcpApprovalRequest(__value27);
+                return mcpCall(__value27);
             }
-            else if (McpApprovalResponse is { } __value28 && mcpApprovalResponse != null)
+            else if (McpListTools is { } __value28 && mcpListTools != null)
             {
-                return mcpApprovalResponse(__value28);
+                return mcpListTools(__value28);
             }
-            else if (CustomToolCall is { } __value29 && customToolCall != null)
+            else if (McpApprovalRequest is { } __value29 && mcpApprovalRequest != null)
             {
-                return customToolCall(__value29);
+                return mcpApprovalRequest(__value29);
             }
-            else if (ResponseCustomToolCallOutputItem is { } __value30 && responseCustomToolCallOutputItem != null)
+            else if (McpApprovalResponse is { } __value30 && mcpApprovalResponse != null)
             {
-                return responseCustomToolCallOutputItem(__value30);
+                return mcpApprovalResponse(__value30);
+            }
+            else if (CustomToolCall is { } __value31 && customToolCall != null)
+            {
+                return customToolCall(__value31);
+            }
+            else if (ResponseCustomToolCallOutputItem is { } __value32 && responseCustomToolCallOutputItem != null)
+            {
+                return responseCustomToolCallOutputItem(__value32);
+            }
+            else if (VideoMetadataCall is { } __value33 && videoMetadataCall != null)
+            {
+                return videoMetadataCall(__value33);
+            }
+            else if (VideoMetadataCallOutput is { } __value34 && videoMetadataCallOutput != null)
+            {
+                return videoMetadataCallOutput(__value34);
+            }
+            else if (VideoReadCall is { } __value35 && videoReadCall != null)
+            {
+                return videoReadCall(__value35);
+            }
+            else if (VideoReadCallOutput is { } __value36 && videoReadCallOutput != null)
+            {
+                return videoReadCallOutput(__value36);
             }
 
             return default(TResult);
@@ -2223,6 +2637,14 @@ namespace tryAGI.OpenAI
 
             global::System.Action<global::tryAGI.OpenAI.BetaReasoningItem>? reasoning = null,
 
+            global::System.Action<global::tryAGI.OpenAI.BetaReasoningDeadline>? reasoningDeadline = null,
+
+            global::System.Action<global::tryAGI.OpenAI.BetaCurrentTimeReminder>? currentTimeReminder = null,
+
+            global::System.Action<global::tryAGI.OpenAI.BetaClockCall>? clockCall = null,
+
+            global::System.Action<global::tryAGI.OpenAI.BetaClockCallOutput>? clockCallOutput = null,
+
             global::System.Action<global::tryAGI.OpenAI.BetaProgram>? program = null,
 
             global::System.Action<global::tryAGI.OpenAI.BetaProgramOutput>? programOutput = null,
@@ -2238,10 +2660,6 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.BetaImageGenToolCall>? imageGenerationCall = null,
 
             global::System.Action<global::tryAGI.OpenAI.BetaCodeInterpreterToolCall>? codeInterpreterCall = null,
-
-            global::System.Action<global::tryAGI.OpenAI.BetaLocalShellToolCall>? localShellCall = null,
-
-            global::System.Action<global::tryAGI.OpenAI.BetaLocalShellToolCallOutput>? localShellCallOutput = null,
 
             global::System.Action<global::tryAGI.OpenAI.BetaFunctionShellCall>? shellCall = null,
 
@@ -2262,6 +2680,14 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.BetaCustomToolCall>? customToolCall = null,
 
             global::System.Action<global::tryAGI.OpenAI.BetaCustomToolCallOutputResource?>? responseCustomToolCallOutputItem = null,
+
+            global::System.Action<global::tryAGI.OpenAI.BetaVideoMetadataCall>? videoMetadataCall = null,
+
+            global::System.Action<global::tryAGI.OpenAI.BetaVideoMetadataCallOutput>? videoMetadataCallOutput = null,
+
+            global::System.Action<global::tryAGI.OpenAI.BetaVideoReadCall>? videoReadCall = null,
+
+            global::System.Action<global::tryAGI.OpenAI.BetaVideoReadCallOutput>? videoReadCallOutput = null,
             bool validate = true)
         {
             if (validate)
@@ -2313,85 +2739,109 @@ namespace tryAGI.OpenAI
             {
                 reasoning?.Invoke(__value10);
             }
-            else if (Program is { } __value11)
+            else if (ReasoningDeadline is { } __value11)
             {
-                program?.Invoke(__value11);
+                reasoningDeadline?.Invoke(__value11);
             }
-            else if (ProgramOutput is { } __value12)
+            else if (CurrentTimeReminder is { } __value12)
             {
-                programOutput?.Invoke(__value12);
+                currentTimeReminder?.Invoke(__value12);
             }
-            else if (ToolSearchCall is { } __value13)
+            else if (ClockCall is { } __value13)
             {
-                toolSearchCall?.Invoke(__value13);
+                clockCall?.Invoke(__value13);
             }
-            else if (ToolSearchOutput is { } __value14)
+            else if (ClockCallOutput is { } __value14)
             {
-                toolSearchOutput?.Invoke(__value14);
+                clockCallOutput?.Invoke(__value14);
             }
-            else if (AdditionalTools is { } __value15)
+            else if (Program is { } __value15)
             {
-                additionalTools?.Invoke(__value15);
+                program?.Invoke(__value15);
             }
-            else if (Compaction is { } __value16)
+            else if (ProgramOutput is { } __value16)
             {
-                compaction?.Invoke(__value16);
+                programOutput?.Invoke(__value16);
             }
-            else if (ImageGenerationCall is { } __value17)
+            else if (ToolSearchCall is { } __value17)
             {
-                imageGenerationCall?.Invoke(__value17);
+                toolSearchCall?.Invoke(__value17);
             }
-            else if (CodeInterpreterCall is { } __value18)
+            else if (ToolSearchOutput is { } __value18)
             {
-                codeInterpreterCall?.Invoke(__value18);
+                toolSearchOutput?.Invoke(__value18);
             }
-            else if (LocalShellCall is { } __value19)
+            else if (AdditionalTools is { } __value19)
             {
-                localShellCall?.Invoke(__value19);
+                additionalTools?.Invoke(__value19);
             }
-            else if (LocalShellCallOutput is { } __value20)
+            else if (Compaction is { } __value20)
             {
-                localShellCallOutput?.Invoke(__value20);
+                compaction?.Invoke(__value20);
             }
-            else if (ShellCall is { } __value21)
+            else if (ImageGenerationCall is { } __value21)
             {
-                shellCall?.Invoke(__value21);
+                imageGenerationCall?.Invoke(__value21);
             }
-            else if (ShellCallOutput is { } __value22)
+            else if (CodeInterpreterCall is { } __value22)
             {
-                shellCallOutput?.Invoke(__value22);
+                codeInterpreterCall?.Invoke(__value22);
             }
-            else if (ApplyPatchCall is { } __value23)
+            else if (ShellCall is { } __value23)
             {
-                applyPatchCall?.Invoke(__value23);
+                shellCall?.Invoke(__value23);
             }
-            else if (ApplyPatchCallOutput is { } __value24)
+            else if (ShellCallOutput is { } __value24)
             {
-                applyPatchCallOutput?.Invoke(__value24);
+                shellCallOutput?.Invoke(__value24);
             }
-            else if (McpCall is { } __value25)
+            else if (ApplyPatchCall is { } __value25)
             {
-                mcpCall?.Invoke(__value25);
+                applyPatchCall?.Invoke(__value25);
             }
-            else if (McpListTools is { } __value26)
+            else if (ApplyPatchCallOutput is { } __value26)
             {
-                mcpListTools?.Invoke(__value26);
+                applyPatchCallOutput?.Invoke(__value26);
             }
-            else if (McpApprovalRequest is { } __value27)
+            else if (McpCall is { } __value27)
             {
-                mcpApprovalRequest?.Invoke(__value27);
+                mcpCall?.Invoke(__value27);
             }
-            else if (McpApprovalResponse is { } __value28)
+            else if (McpListTools is { } __value28)
             {
-                mcpApprovalResponse?.Invoke(__value28);
+                mcpListTools?.Invoke(__value28);
             }
-            else if (CustomToolCall is { } __value29)
+            else if (McpApprovalRequest is { } __value29)
             {
-                customToolCall?.Invoke(__value29);
+                mcpApprovalRequest?.Invoke(__value29);
             }
-            else if (ResponseCustomToolCallOutputItem is { } __value30)
+            else if (McpApprovalResponse is { } __value30)
             {
-                responseCustomToolCallOutputItem?.Invoke(__value30);
+                mcpApprovalResponse?.Invoke(__value30);
+            }
+            else if (CustomToolCall is { } __value31)
+            {
+                customToolCall?.Invoke(__value31);
+            }
+            else if (ResponseCustomToolCallOutputItem is { } __value32)
+            {
+                responseCustomToolCallOutputItem?.Invoke(__value32);
+            }
+            else if (VideoMetadataCall is { } __value33)
+            {
+                videoMetadataCall?.Invoke(__value33);
+            }
+            else if (VideoMetadataCallOutput is { } __value34)
+            {
+                videoMetadataCallOutput?.Invoke(__value34);
+            }
+            else if (VideoReadCall is { } __value35)
+            {
+                videoReadCall?.Invoke(__value35);
+            }
+            else if (VideoReadCallOutput is { } __value36)
+            {
+                videoReadCallOutput?.Invoke(__value36);
             }
         }
 
@@ -2410,6 +2860,10 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.BetaComputerToolCall>? computerCall = null,
             global::System.Action<global::tryAGI.OpenAI.BetaComputerToolCallOutputResource?>? computerToolCallResource = null,
             global::System.Action<global::tryAGI.OpenAI.BetaReasoningItem>? reasoning = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaReasoningDeadline>? reasoningDeadline = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaCurrentTimeReminder>? currentTimeReminder = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaClockCall>? clockCall = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaClockCallOutput>? clockCallOutput = null,
             global::System.Action<global::tryAGI.OpenAI.BetaProgram>? program = null,
             global::System.Action<global::tryAGI.OpenAI.BetaProgramOutput>? programOutput = null,
             global::System.Action<global::tryAGI.OpenAI.BetaToolSearchCall>? toolSearchCall = null,
@@ -2418,8 +2872,6 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.BetaCompactionBody>? compaction = null,
             global::System.Action<global::tryAGI.OpenAI.BetaImageGenToolCall>? imageGenerationCall = null,
             global::System.Action<global::tryAGI.OpenAI.BetaCodeInterpreterToolCall>? codeInterpreterCall = null,
-            global::System.Action<global::tryAGI.OpenAI.BetaLocalShellToolCall>? localShellCall = null,
-            global::System.Action<global::tryAGI.OpenAI.BetaLocalShellToolCallOutput>? localShellCallOutput = null,
             global::System.Action<global::tryAGI.OpenAI.BetaFunctionShellCall>? shellCall = null,
             global::System.Action<global::tryAGI.OpenAI.BetaFunctionShellCallOutput>? shellCallOutput = null,
             global::System.Action<global::tryAGI.OpenAI.BetaApplyPatchToolCall>? applyPatchCall = null,
@@ -2430,6 +2882,10 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.BetaMCPApprovalResponseResource>? mcpApprovalResponse = null,
             global::System.Action<global::tryAGI.OpenAI.BetaCustomToolCall>? customToolCall = null,
             global::System.Action<global::tryAGI.OpenAI.BetaCustomToolCallOutputResource?>? responseCustomToolCallOutputItem = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaVideoMetadataCall>? videoMetadataCall = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaVideoMetadataCallOutput>? videoMetadataCallOutput = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaVideoReadCall>? videoReadCall = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaVideoReadCallOutput>? videoReadCallOutput = null,
             bool validate = true)
         {
             if (validate)
@@ -2481,85 +2937,109 @@ namespace tryAGI.OpenAI
             {
                 reasoning?.Invoke(__value10);
             }
-            else if (Program is { } __value11)
+            else if (ReasoningDeadline is { } __value11)
             {
-                program?.Invoke(__value11);
+                reasoningDeadline?.Invoke(__value11);
             }
-            else if (ProgramOutput is { } __value12)
+            else if (CurrentTimeReminder is { } __value12)
             {
-                programOutput?.Invoke(__value12);
+                currentTimeReminder?.Invoke(__value12);
             }
-            else if (ToolSearchCall is { } __value13)
+            else if (ClockCall is { } __value13)
             {
-                toolSearchCall?.Invoke(__value13);
+                clockCall?.Invoke(__value13);
             }
-            else if (ToolSearchOutput is { } __value14)
+            else if (ClockCallOutput is { } __value14)
             {
-                toolSearchOutput?.Invoke(__value14);
+                clockCallOutput?.Invoke(__value14);
             }
-            else if (AdditionalTools is { } __value15)
+            else if (Program is { } __value15)
             {
-                additionalTools?.Invoke(__value15);
+                program?.Invoke(__value15);
             }
-            else if (Compaction is { } __value16)
+            else if (ProgramOutput is { } __value16)
             {
-                compaction?.Invoke(__value16);
+                programOutput?.Invoke(__value16);
             }
-            else if (ImageGenerationCall is { } __value17)
+            else if (ToolSearchCall is { } __value17)
             {
-                imageGenerationCall?.Invoke(__value17);
+                toolSearchCall?.Invoke(__value17);
             }
-            else if (CodeInterpreterCall is { } __value18)
+            else if (ToolSearchOutput is { } __value18)
             {
-                codeInterpreterCall?.Invoke(__value18);
+                toolSearchOutput?.Invoke(__value18);
             }
-            else if (LocalShellCall is { } __value19)
+            else if (AdditionalTools is { } __value19)
             {
-                localShellCall?.Invoke(__value19);
+                additionalTools?.Invoke(__value19);
             }
-            else if (LocalShellCallOutput is { } __value20)
+            else if (Compaction is { } __value20)
             {
-                localShellCallOutput?.Invoke(__value20);
+                compaction?.Invoke(__value20);
             }
-            else if (ShellCall is { } __value21)
+            else if (ImageGenerationCall is { } __value21)
             {
-                shellCall?.Invoke(__value21);
+                imageGenerationCall?.Invoke(__value21);
             }
-            else if (ShellCallOutput is { } __value22)
+            else if (CodeInterpreterCall is { } __value22)
             {
-                shellCallOutput?.Invoke(__value22);
+                codeInterpreterCall?.Invoke(__value22);
             }
-            else if (ApplyPatchCall is { } __value23)
+            else if (ShellCall is { } __value23)
             {
-                applyPatchCall?.Invoke(__value23);
+                shellCall?.Invoke(__value23);
             }
-            else if (ApplyPatchCallOutput is { } __value24)
+            else if (ShellCallOutput is { } __value24)
             {
-                applyPatchCallOutput?.Invoke(__value24);
+                shellCallOutput?.Invoke(__value24);
             }
-            else if (McpCall is { } __value25)
+            else if (ApplyPatchCall is { } __value25)
             {
-                mcpCall?.Invoke(__value25);
+                applyPatchCall?.Invoke(__value25);
             }
-            else if (McpListTools is { } __value26)
+            else if (ApplyPatchCallOutput is { } __value26)
             {
-                mcpListTools?.Invoke(__value26);
+                applyPatchCallOutput?.Invoke(__value26);
             }
-            else if (McpApprovalRequest is { } __value27)
+            else if (McpCall is { } __value27)
             {
-                mcpApprovalRequest?.Invoke(__value27);
+                mcpCall?.Invoke(__value27);
             }
-            else if (McpApprovalResponse is { } __value28)
+            else if (McpListTools is { } __value28)
             {
-                mcpApprovalResponse?.Invoke(__value28);
+                mcpListTools?.Invoke(__value28);
             }
-            else if (CustomToolCall is { } __value29)
+            else if (McpApprovalRequest is { } __value29)
             {
-                customToolCall?.Invoke(__value29);
+                mcpApprovalRequest?.Invoke(__value29);
             }
-            else if (ResponseCustomToolCallOutputItem is { } __value30)
+            else if (McpApprovalResponse is { } __value30)
             {
-                responseCustomToolCallOutputItem?.Invoke(__value30);
+                mcpApprovalResponse?.Invoke(__value30);
+            }
+            else if (CustomToolCall is { } __value31)
+            {
+                customToolCall?.Invoke(__value31);
+            }
+            else if (ResponseCustomToolCallOutputItem is { } __value32)
+            {
+                responseCustomToolCallOutputItem?.Invoke(__value32);
+            }
+            else if (VideoMetadataCall is { } __value33)
+            {
+                videoMetadataCall?.Invoke(__value33);
+            }
+            else if (VideoMetadataCallOutput is { } __value34)
+            {
+                videoMetadataCallOutput?.Invoke(__value34);
+            }
+            else if (VideoReadCall is { } __value35)
+            {
+                videoReadCall?.Invoke(__value35);
+            }
+            else if (VideoReadCallOutput is { } __value36)
+            {
+                videoReadCallOutput?.Invoke(__value36);
             }
         }
 
@@ -2592,6 +3072,14 @@ namespace tryAGI.OpenAI
                 typeof(global::tryAGI.OpenAI.BetaComputerToolCallOutputResource),
                 Reasoning,
                 typeof(global::tryAGI.OpenAI.BetaReasoningItem),
+                ReasoningDeadline,
+                typeof(global::tryAGI.OpenAI.BetaReasoningDeadline),
+                CurrentTimeReminder,
+                typeof(global::tryAGI.OpenAI.BetaCurrentTimeReminder),
+                ClockCall,
+                typeof(global::tryAGI.OpenAI.BetaClockCall),
+                ClockCallOutput,
+                typeof(global::tryAGI.OpenAI.BetaClockCallOutput),
                 Program,
                 typeof(global::tryAGI.OpenAI.BetaProgram),
                 ProgramOutput,
@@ -2608,10 +3096,6 @@ namespace tryAGI.OpenAI
                 typeof(global::tryAGI.OpenAI.BetaImageGenToolCall),
                 CodeInterpreterCall,
                 typeof(global::tryAGI.OpenAI.BetaCodeInterpreterToolCall),
-                LocalShellCall,
-                typeof(global::tryAGI.OpenAI.BetaLocalShellToolCall),
-                LocalShellCallOutput,
-                typeof(global::tryAGI.OpenAI.BetaLocalShellToolCallOutput),
                 ShellCall,
                 typeof(global::tryAGI.OpenAI.BetaFunctionShellCall),
                 ShellCallOutput,
@@ -2632,6 +3116,14 @@ namespace tryAGI.OpenAI
                 typeof(global::tryAGI.OpenAI.BetaCustomToolCall),
                 ResponseCustomToolCallOutputItem,
                 typeof(global::tryAGI.OpenAI.BetaCustomToolCallOutputResource),
+                VideoMetadataCall,
+                typeof(global::tryAGI.OpenAI.BetaVideoMetadataCall),
+                VideoMetadataCallOutput,
+                typeof(global::tryAGI.OpenAI.BetaVideoMetadataCallOutput),
+                VideoReadCall,
+                typeof(global::tryAGI.OpenAI.BetaVideoReadCall),
+                VideoReadCallOutput,
+                typeof(global::tryAGI.OpenAI.BetaVideoReadCallOutput),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -2659,6 +3151,10 @@ namespace tryAGI.OpenAI
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaComputerToolCall?>.Default.Equals(ComputerCall, other.ComputerCall) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaComputerToolCallOutputResource?>.Default.Equals(ComputerToolCallResource, other.ComputerToolCallResource) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaReasoningItem?>.Default.Equals(Reasoning, other.Reasoning) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaReasoningDeadline?>.Default.Equals(ReasoningDeadline, other.ReasoningDeadline) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaCurrentTimeReminder?>.Default.Equals(CurrentTimeReminder, other.CurrentTimeReminder) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaClockCall?>.Default.Equals(ClockCall, other.ClockCall) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaClockCallOutput?>.Default.Equals(ClockCallOutput, other.ClockCallOutput) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaProgram?>.Default.Equals(Program, other.Program) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaProgramOutput?>.Default.Equals(ProgramOutput, other.ProgramOutput) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaToolSearchCall?>.Default.Equals(ToolSearchCall, other.ToolSearchCall) &&
@@ -2667,8 +3163,6 @@ namespace tryAGI.OpenAI
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaCompactionBody?>.Default.Equals(Compaction, other.Compaction) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaImageGenToolCall?>.Default.Equals(ImageGenerationCall, other.ImageGenerationCall) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaCodeInterpreterToolCall?>.Default.Equals(CodeInterpreterCall, other.CodeInterpreterCall) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaLocalShellToolCall?>.Default.Equals(LocalShellCall, other.LocalShellCall) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaLocalShellToolCallOutput?>.Default.Equals(LocalShellCallOutput, other.LocalShellCallOutput) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaFunctionShellCall?>.Default.Equals(ShellCall, other.ShellCall) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaFunctionShellCallOutput?>.Default.Equals(ShellCallOutput, other.ShellCallOutput) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaApplyPatchToolCall?>.Default.Equals(ApplyPatchCall, other.ApplyPatchCall) &&
@@ -2678,7 +3172,11 @@ namespace tryAGI.OpenAI
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaMCPApprovalRequest?>.Default.Equals(McpApprovalRequest, other.McpApprovalRequest) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaMCPApprovalResponseResource?>.Default.Equals(McpApprovalResponse, other.McpApprovalResponse) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaCustomToolCall?>.Default.Equals(CustomToolCall, other.CustomToolCall) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaCustomToolCallOutputResource?>.Default.Equals(ResponseCustomToolCallOutputItem, other.ResponseCustomToolCallOutputItem)
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaCustomToolCallOutputResource?>.Default.Equals(ResponseCustomToolCallOutputItem, other.ResponseCustomToolCallOutputItem) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaVideoMetadataCall?>.Default.Equals(VideoMetadataCall, other.VideoMetadataCall) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaVideoMetadataCallOutput?>.Default.Equals(VideoMetadataCallOutput, other.VideoMetadataCallOutput) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaVideoReadCall?>.Default.Equals(VideoReadCall, other.VideoReadCall) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaVideoReadCallOutput?>.Default.Equals(VideoReadCallOutput, other.VideoReadCallOutput)
                 ;
         }
 

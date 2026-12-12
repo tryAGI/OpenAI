@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Update an existing file with the provided diff.<br/>
         /// Default Value: update_file
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ApplyPatchUpdateFileOperationType.UpdateFile</default>
+        /// <default>"update_file"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ApplyPatchUpdateFileOperationTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ApplyPatchUpdateFileOperationType Type { get; set; } = global::tryAGI.OpenAI.ApplyPatchUpdateFileOperationType.UpdateFile;
+        public string Type { get; set; } = "update_file";
 
         /// <summary>
         /// Path of the file to update.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public ApplyPatchUpdateFileOperation(
             string path,
             string diff,
-            global::tryAGI.OpenAI.ApplyPatchUpdateFileOperationType type = global::tryAGI.OpenAI.ApplyPatchUpdateFileOperationType.UpdateFile)
+            string type = "update_file")
         {
             this.Type = type;
             this.Path = path ?? throw new global::System.ArgumentNullException(nameof(path));

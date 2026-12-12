@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `tool_search_call`.<br/>
         /// Default Value: tool_search_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ToolSearchCallType.ToolSearchCall</default>
+        /// <default>"tool_search_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ToolSearchCallTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ToolSearchCallType Type { get; set; } = global::tryAGI.OpenAI.ToolSearchCallType.ToolSearchCall;
+        public string Type { get; set; } = "tool_search_call";
 
         /// <summary>
         /// The unique ID of the tool search call item.
@@ -98,7 +97,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.FunctionCallStatus status,
             string? callId,
             string? createdBy,
-            global::tryAGI.OpenAI.ToolSearchCallType type = global::tryAGI.OpenAI.ToolSearchCallType.ToolSearchCall)
+            string type = "tool_search_call")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

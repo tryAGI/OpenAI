@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: cache_miss
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaPromptCacheMissDiagnosticsBodyType.CacheMiss</default>
+        /// <default>"cache_miss"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaPromptCacheMissDiagnosticsBodyTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaPromptCacheMissDiagnosticsBodyType Type { get; set; } = global::tryAGI.OpenAI.BetaPromptCacheMissDiagnosticsBodyType.CacheMiss;
+        public string Type { get; set; } = "cache_miss";
 
         /// <summary>
         /// The reason prompt cache reuse did not occur.
@@ -65,7 +64,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.BetaCacheMissReasonTypeEnum reason,
             int cacheMissedTokens,
             int? comparisonReusableTokens,
-            global::tryAGI.OpenAI.BetaPromptCacheMissDiagnosticsBodyType type = global::tryAGI.OpenAI.BetaPromptCacheMissDiagnosticsBodyType.CacheMiss)
+            string type = "cache_miss")
         {
             this.Type = type;
             this.Reason = reason;

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `mcp_oauth`.<br/>
         /// Default Value: mcp_oauth
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CreateVaultCredentialAuthParamMcpOauthType.McpOauth</default>
+        /// <default>"mcp_oauth"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CreateVaultCredentialAuthParamMcpOauthTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CreateVaultCredentialAuthParamMcpOauthType Type { get; set; } = global::tryAGI.OpenAI.CreateVaultCredentialAuthParamMcpOauthType.McpOauth;
+        public string Type { get; set; } = "mcp_oauth";
 
         /// <summary>
         /// The HTTPS MCP server URL authorized by this credential.
@@ -76,7 +75,7 @@ namespace tryAGI.OpenAI
             string accessToken,
             string? expiresAt,
             global::tryAGI.OpenAI.CreateMcpOauthRefreshParam? refresh,
-            global::tryAGI.OpenAI.CreateVaultCredentialAuthParamMcpOauthType type = global::tryAGI.OpenAI.CreateVaultCredentialAuthParamMcpOauthType.McpOauth)
+            string type = "mcp_oauth")
         {
             this.Type = type;
             this.McpServerUrl = mcpServerUrl ?? throw new global::System.ArgumentNullException(nameof(mcpServerUrl));

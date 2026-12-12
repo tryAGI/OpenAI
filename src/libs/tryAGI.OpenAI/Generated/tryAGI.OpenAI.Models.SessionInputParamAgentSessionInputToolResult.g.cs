@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.input.tool_result`.<br/>
         /// Default Value: agent.session.input.tool_result
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionInputParamAgentSessionInputToolResultType.AgentSessionInputToolResult</default>
+        /// <default>"agent.session.input.tool_result"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionInputParamAgentSessionInputToolResultTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionInputParamAgentSessionInputToolResultType Type { get; set; } = global::tryAGI.OpenAI.SessionInputParamAgentSessionInputToolResultType.AgentSessionInputToolResult;
+        public string Type { get; set; } = "agent.session.input.tool_result";
 
         /// <summary>
         /// The ID of the turn that requested the function call.
@@ -87,7 +86,7 @@ namespace tryAGI.OpenAI
             bool success,
             global::tryAGI.OpenAI.FunctionCallOutputParam? output,
             string? error,
-            global::tryAGI.OpenAI.SessionInputParamAgentSessionInputToolResultType type = global::tryAGI.OpenAI.SessionInputParamAgentSessionInputToolResultType.AgentSessionInputToolResult)
+            string type = "agent.session.input.tool_result")
         {
             this.Type = type;
             this.TurnId = turnId ?? throw new global::System.ArgumentNullException(nameof(turnId));

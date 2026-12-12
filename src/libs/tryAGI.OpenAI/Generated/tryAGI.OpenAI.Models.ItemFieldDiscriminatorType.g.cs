@@ -59,14 +59,6 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        LocalShellCall,
-        /// <summary>
-        ///
-        /// </summary>
-        LocalShellCallOutput,
-        /// <summary>
-        ///
-        /// </summary>
         McpApprovalRequest,
         /// <summary>
         ///
@@ -142,8 +134,6 @@ namespace tryAGI.OpenAI
                 ItemFieldDiscriminatorType.FunctionCall => "function_call",
                 ItemFieldDiscriminatorType.FunctionCallOutput => "function_call_output",
                 ItemFieldDiscriminatorType.ImageGenerationCall => "image_generation_call",
-                ItemFieldDiscriminatorType.LocalShellCall => "local_shell_call",
-                ItemFieldDiscriminatorType.LocalShellCallOutput => "local_shell_call_output",
                 ItemFieldDiscriminatorType.McpApprovalRequest => "mcp_approval_request",
                 ItemFieldDiscriminatorType.McpApprovalResponse => "mcp_approval_response",
                 ItemFieldDiscriminatorType.McpCall => "mcp_call",
@@ -179,8 +169,6 @@ namespace tryAGI.OpenAI
                 "function_call" => ItemFieldDiscriminatorType.FunctionCall,
                 "function_call_output" => ItemFieldDiscriminatorType.FunctionCallOutput,
                 "image_generation_call" => ItemFieldDiscriminatorType.ImageGenerationCall,
-                "local_shell_call" => ItemFieldDiscriminatorType.LocalShellCall,
-                "local_shell_call_output" => ItemFieldDiscriminatorType.LocalShellCallOutput,
                 "mcp_approval_request" => ItemFieldDiscriminatorType.McpApprovalRequest,
                 "mcp_approval_response" => ItemFieldDiscriminatorType.McpApprovalResponse,
                 "mcp_call" => ItemFieldDiscriminatorType.McpCall,

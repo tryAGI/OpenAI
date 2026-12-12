@@ -64,6 +64,10 @@ namespace tryAGI.OpenAI.JsonConverters
             var __score4 = 0;
             if (__jsonProps.Contains("external_web_access")) __score4++;
             if (__jsonProps.Contains("filters")) __score4++;
+            if (__jsonProps.Contains("image_settings")) __score4++;
+            if (__jsonProps.Contains("image_settings.caption")) __score4++;
+            if (__jsonProps.Contains("image_settings.max_results")) __score4++;
+            if (__jsonProps.Contains("search_content_types")) __score4++;
             if (__jsonProps.Contains("search_context_size")) __score4++;
             if (__jsonProps.Contains("type")) __score4++;
             if (__jsonProps.Contains("user_location")) __score4++;
@@ -87,21 +91,27 @@ namespace tryAGI.OpenAI.JsonConverters
             var __score7 = 0;
             if (__jsonProps.Contains("type")) __score7++;
             var __score8 = 0;
-            if (__jsonProps.Contains("action")) __score8++;
-            if (__jsonProps.Contains("background")) __score8++;
-            if (__jsonProps.Contains("input_fidelity")) __score8++;
-            if (__jsonProps.Contains("input_image_mask")) __score8++;
-            if (__jsonProps.Contains("input_image_mask.file_id")) __score8++;
-            if (__jsonProps.Contains("input_image_mask.image_url")) __score8++;
-            if (__jsonProps.Contains("model")) __score8++;
-            if (__jsonProps.Contains("moderation")) __score8++;
-            if (__jsonProps.Contains("output_compression")) __score8++;
-            if (__jsonProps.Contains("output_format")) __score8++;
-            if (__jsonProps.Contains("partial_images")) __score8++;
-            if (__jsonProps.Contains("quality")) __score8++;
-            if (__jsonProps.Contains("size")) __score8++;
             if (__jsonProps.Contains("type")) __score8++;
             var __score9 = 0;
+            if (__jsonProps.Contains("action")) __score9++;
+            if (__jsonProps.Contains("background")) __score9++;
+            if (__jsonProps.Contains("complexity")) __score9++;
+            if (__jsonProps.Contains("frame_count")) __score9++;
+            if (__jsonProps.Contains("frame_duration_ms")) __score9++;
+            if (__jsonProps.Contains("input_fidelity")) __score9++;
+            if (__jsonProps.Contains("input_image_mask")) __score9++;
+            if (__jsonProps.Contains("input_image_mask.file_id")) __score9++;
+            if (__jsonProps.Contains("input_image_mask.image_url")) __score9++;
+            if (__jsonProps.Contains("model")) __score9++;
+            if (__jsonProps.Contains("moderation")) __score9++;
+            if (__jsonProps.Contains("output_compression")) __score9++;
+            if (__jsonProps.Contains("output_format")) __score9++;
+            if (__jsonProps.Contains("partial_images")) __score9++;
+            if (__jsonProps.Contains("quality")) __score9++;
+            if (__jsonProps.Contains("size")) __score9++;
+            if (__jsonProps.Contains("svg")) __score9++;
+            if (__jsonProps.Contains("svg.model")) __score9++;
+            if (__jsonProps.Contains("svg.reasoning")) __score9++;
             if (__jsonProps.Contains("type")) __score9++;
             var __score10 = 0;
             if (__jsonProps.Contains("allowed_callers")) __score10++;
@@ -133,6 +143,9 @@ namespace tryAGI.OpenAI.JsonConverters
             var __score15 = 0;
             if (__jsonProps.Contains("allowed_callers")) __score15++;
             if (__jsonProps.Contains("type")) __score15++;
+            var __score16 = 0;
+            if (__jsonProps.Contains("execution")) __score16++;
+            if (__jsonProps.Contains("type")) __score16++;
             var __bestScore = 0;
             var __bestIndex = -1;
             if (__score0 > __bestScore) { __bestScore = __score0; __bestIndex = 0; }
@@ -151,6 +164,7 @@ namespace tryAGI.OpenAI.JsonConverters
             if (__score13 > __bestScore) { __bestScore = __score13; __bestIndex = 13; }
             if (__score14 > __bestScore) { __bestScore = __score14; __bestIndex = 14; }
             if (__score15 > __bestScore) { __bestScore = __score15; __bestIndex = 15; }
+            if (__score16 > __bestScore) { __bestScore = __score16; __bestIndex = 16; }
 
             global::tryAGI.OpenAI.FunctionTool? function = default;
             global::tryAGI.OpenAI.FileSearchTool? fileSearch = default;
@@ -159,15 +173,16 @@ namespace tryAGI.OpenAI.JsonConverters
             global::tryAGI.OpenAI.WebSearchTool? webSearch = default;
             global::tryAGI.OpenAI.MCPTool? mcp = default;
             global::tryAGI.OpenAI.CodeInterpreterTool? codeInterpreter = default;
+            global::tryAGI.OpenAI.ClockToolParam? clock = default;
             global::tryAGI.OpenAI.ProgrammaticToolCallingParam? programmaticToolCalling = default;
             global::tryAGI.OpenAI.ImageGenTool? imageGeneration = default;
-            global::tryAGI.OpenAI.LocalShellToolParam? localShell = default;
             global::tryAGI.OpenAI.FunctionShellToolParam? shell = default;
             global::tryAGI.OpenAI.CustomToolParam? custom = default;
             global::tryAGI.OpenAI.NamespaceToolParam? @namespace = default;
             global::tryAGI.OpenAI.ToolSearchToolParam? toolSearch = default;
             global::tryAGI.OpenAI.WebSearchPreviewTool? webSearchPreview = default;
             global::tryAGI.OpenAI.ApplyPatchToolParam? applyPatch = default;
+            global::tryAGI.OpenAI.ResponseVideoReadTool? videoRead = default;
             if (__bestIndex >= 0)
             {
                 if (__bestIndex == 0)
@@ -307,9 +322,9 @@ namespace tryAGI.OpenAI.JsonConverters
                 {
                     try
                     {
-                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ProgrammaticToolCallingParam), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ProgrammaticToolCallingParam> ??
-                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ProgrammaticToolCallingParam).Name}");
-                        programmaticToolCalling = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ClockToolParam), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ClockToolParam> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ClockToolParam).Name}");
+                        clock = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
                     }
                     catch (global::System.Text.Json.JsonException)
                     {
@@ -326,9 +341,9 @@ namespace tryAGI.OpenAI.JsonConverters
                 {
                     try
                     {
-                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ImageGenTool), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ImageGenTool> ??
-                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ImageGenTool).Name}");
-                        imageGeneration = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ProgrammaticToolCallingParam), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ProgrammaticToolCallingParam> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ProgrammaticToolCallingParam).Name}");
+                        programmaticToolCalling = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
                     }
                     catch (global::System.Text.Json.JsonException)
                     {
@@ -345,9 +360,9 @@ namespace tryAGI.OpenAI.JsonConverters
                 {
                     try
                     {
-                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.LocalShellToolParam), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.LocalShellToolParam> ??
-                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.LocalShellToolParam).Name}");
-                        localShell = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ImageGenTool), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ImageGenTool> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ImageGenTool).Name}");
+                        imageGeneration = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
                     }
                     catch (global::System.Text.Json.JsonException)
                     {
@@ -474,9 +489,28 @@ namespace tryAGI.OpenAI.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
+                else if (__bestIndex == 16)
+                {
+                    try
+                    {
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoReadTool), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoReadTool> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoReadTool).Name}");
+                        videoRead = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -497,7 +531,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -518,7 +552,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -539,7 +573,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -560,7 +594,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -581,7 +615,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -602,7 +636,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -623,7 +657,28 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ClockToolParam), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ClockToolParam> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ClockToolParam).Name}");
+                    clock = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -644,7 +699,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -665,28 +720,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
-            {
-                try
-                {
-
-                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.LocalShellToolParam), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.LocalShellToolParam> ??
-                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.LocalShellToolParam).Name}");
-                    localShell = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
-                }
-                catch (global::System.Text.Json.JsonException)
-                {
-                }
-                catch (global::System.InvalidOperationException)
-                {
-                }
-                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
-                {
-                    // Legacy enum converters signal an incompatible JSON token with this exception.
-                }
-            }
-
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -707,7 +741,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -728,7 +762,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -749,7 +783,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -770,7 +804,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -791,7 +825,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && programmaticToolCalling == null && imageGeneration == null && localShell == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null)
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
             {
                 try
                 {
@@ -799,6 +833,27 @@ namespace tryAGI.OpenAI.JsonConverters
                     var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ApplyPatchToolParam), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ApplyPatchToolParam> ??
                                    throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ApplyPatchToolParam).Name}");
                     applyPatch = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (function == null && fileSearch == null && computer == null && computerUsePreview == null && webSearch == null && mcp == null && codeInterpreter == null && clock == null && programmaticToolCalling == null && imageGeneration == null && shell == null && custom == null && @namespace == null && toolSearch == null && webSearchPreview == null && applyPatch == null && videoRead == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoReadTool), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoReadTool> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoReadTool).Name}");
+                    videoRead = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
                 }
                 catch (global::System.Text.Json.JsonException)
                 {
@@ -827,11 +882,11 @@ namespace tryAGI.OpenAI.JsonConverters
 
                 codeInterpreter,
 
+                clock,
+
                 programmaticToolCalling,
 
                 imageGeneration,
-
-                localShell,
 
                 shell,
 
@@ -843,7 +898,9 @@ namespace tryAGI.OpenAI.JsonConverters
 
                 webSearchPreview,
 
-                applyPatch
+                applyPatch,
+
+                videoRead
                 );
 
             return __value;
@@ -901,6 +958,12 @@ namespace tryAGI.OpenAI.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.CodeInterpreterTool).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCodeInterpreter(), typeInfo);
             }
+            else if (value.IsClock)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ClockToolParam), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ClockToolParam?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ClockToolParam).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickClock(), typeInfo);
+            }
             else if (value.IsProgrammaticToolCalling)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ProgrammaticToolCallingParam), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ProgrammaticToolCallingParam?> ??
@@ -912,12 +975,6 @@ namespace tryAGI.OpenAI.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ImageGenTool), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ImageGenTool?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ImageGenTool).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickImageGeneration(), typeInfo);
-            }
-            else if (value.IsLocalShell)
-            {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.LocalShellToolParam), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.LocalShellToolParam?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.LocalShellToolParam).Name}");
-                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickLocalShell(), typeInfo);
             }
             else if (value.IsShell)
             {
@@ -954,6 +1011,12 @@ namespace tryAGI.OpenAI.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ApplyPatchToolParam), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ApplyPatchToolParam?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ApplyPatchToolParam).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickApplyPatch(), typeInfo);
+            }
+            else if (value.IsVideoRead)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoReadTool), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoReadTool?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoReadTool).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickVideoRead(), typeInfo);
             }
         }
     }

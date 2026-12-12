@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the input item. Always `input_file`.<br/>
         /// Default Value: input_file
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.InputFileContentParamType.InputFile</default>
+        /// <default>"input_file"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InputFileContentParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.InputFileContentParamType Type { get; set; } = global::tryAGI.OpenAI.InputFileContentParamType.InputFile;
+        public string Type { get; set; } = "input_file";
 
         /// <summary>
         ///
@@ -85,7 +84,7 @@ namespace tryAGI.OpenAI
             string? fileUrl,
             global::tryAGI.OpenAI.FileDetailEnum? detail,
             global::tryAGI.OpenAI.PromptCacheBreakpointParam? promptCacheBreakpoint,
-            global::tryAGI.OpenAI.InputFileContentParamType type = global::tryAGI.OpenAI.InputFileContentParamType.InputFile)
+            string type = "input_file")
         {
             this.Type = type;
             this.FileId = fileId;

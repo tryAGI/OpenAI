@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `function_call`.<br/>
         /// Default Value: function_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.FunctionCallItemResourceType.FunctionCall</default>
+        /// <default>"function_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.FunctionCallItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.FunctionCallItemResourceType Type { get; set; } = global::tryAGI.OpenAI.FunctionCallItemResourceType.FunctionCall;
+        public string Type { get; set; } = "function_call";
 
         /// <summary>
         /// The ID of the function call item.
@@ -101,7 +100,7 @@ namespace tryAGI.OpenAI
             string name,
             object arguments,
             global::tryAGI.OpenAI.FunctionCallStatusResource status,
-            global::tryAGI.OpenAI.FunctionCallItemResourceType type = global::tryAGI.OpenAI.FunctionCallItemResourceType.FunctionCall)
+            string type = "function_call")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

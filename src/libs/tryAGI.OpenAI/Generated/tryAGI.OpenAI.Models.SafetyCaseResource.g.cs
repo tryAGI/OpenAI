@@ -18,10 +18,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: safety.case
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SafetyCaseResourceObject.SafetyCase</default>
+        /// <default>"safety.case"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SafetyCaseResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.SafetyCaseResourceObject Object { get; set; } = global::tryAGI.OpenAI.SafetyCaseResourceObject.SafetyCase;
+        public string Object { get; set; } = "safety.case";
 
         /// <summary>
         ///
@@ -76,7 +75,7 @@ namespace tryAGI.OpenAI
             string entityIdentifier,
             global::tryAGI.OpenAI.SafetyCaseNotice notice,
             string? reason,
-            global::tryAGI.OpenAI.SafetyCaseResourceObject @object = global::tryAGI.OpenAI.SafetyCaseResourceObject.SafetyCase)
+            string @object = "safety.case")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

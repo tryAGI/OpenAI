@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: response.input_tokens
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.TokenCountsResourceObject.ResponseInputTokens</default>
+        /// <default>"response.input_tokens"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.TokenCountsResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.TokenCountsResourceObject Object { get; set; } = global::tryAGI.OpenAI.TokenCountsResourceObject.ResponseInputTokens;
+        public string Object { get; set; } = "response.input_tokens";
 
         /// <summary>
         ///
@@ -41,7 +40,7 @@ namespace tryAGI.OpenAI
 #endif
         public TokenCountsResource(
             int inputTokens,
-            global::tryAGI.OpenAI.TokenCountsResourceObject @object = global::tryAGI.OpenAI.TokenCountsResourceObject.ResponseInputTokens)
+            string @object = "response.input_tokens")
         {
             this.Object = @object;
             this.InputTokens = inputTokens;

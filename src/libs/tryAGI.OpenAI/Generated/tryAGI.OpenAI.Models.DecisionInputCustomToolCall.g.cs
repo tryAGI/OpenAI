@@ -50,10 +50,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: custom_tool_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DecisionInputCustomToolCallType.CustomToolCall</default>
+        /// <default>"custom_tool_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DecisionInputCustomToolCallTypeJsonConverter))]
-        public global::tryAGI.OpenAI.DecisionInputCustomToolCallType Type { get; set; } = global::tryAGI.OpenAI.DecisionInputCustomToolCallType.CustomToolCall;
+        public string Type { get; set; } = "custom_tool_call";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -83,7 +82,7 @@ namespace tryAGI.OpenAI
             string? id,
             string? @namespace,
             global::tryAGI.OpenAI.FunctionCallStatusParam? status,
-            global::tryAGI.OpenAI.DecisionInputCustomToolCallType type = global::tryAGI.OpenAI.DecisionInputCustomToolCallType.CustomToolCall)
+            string type = "custom_tool_call")
         {
             this.Id = id;
             this.CallId = callId ?? throw new global::System.ArgumentNullException(nameof(callId));

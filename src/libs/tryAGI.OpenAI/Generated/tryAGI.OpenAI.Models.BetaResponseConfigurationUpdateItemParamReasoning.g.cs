@@ -4,10 +4,16 @@
 namespace tryAGI.OpenAI
 {
     /// <summary>
-    /// Updates to reasoning configuration. Only effort is supported.
+    /// Update the reasoning settings.
     /// </summary>
     public sealed partial class BetaResponseConfigurationUpdateItemParamReasoning
     {
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("experimental")]
+        public global::tryAGI.OpenAI.BetaExperimentalReasoningParam? Experimental { get; set; }
+
         /// <summary>
         /// The reasoning effort to use for subsequent responses until another<br/>
         /// configuration update replaces it.
@@ -24,6 +30,7 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Initializes a new instance of the <see cref="BetaResponseConfigurationUpdateItemParamReasoning" /> class.
         /// </summary>
+        /// <param name="experimental"></param>
         /// <param name="effort">
         /// The reasoning effort to use for subsequent responses until another<br/>
         /// configuration update replaces it.
@@ -32,8 +39,10 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaResponseConfigurationUpdateItemParamReasoning(
+            global::tryAGI.OpenAI.BetaExperimentalReasoningParam? experimental,
             global::tryAGI.OpenAI.BetaReasoningEffortEnum? effort)
         {
+            this.Experimental = experimental;
             this.Effort = effort;
         }
 

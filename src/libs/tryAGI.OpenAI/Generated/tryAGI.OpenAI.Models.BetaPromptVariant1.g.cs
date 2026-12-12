@@ -5,7 +5,9 @@ namespace tryAGI.OpenAI
 {
     /// <summary>
     /// Reference to a prompt template and its variables.<br/>
-    /// [Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+    /// This field is deprecated in favor of<br/>
+    /// [prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).<br/>
+    /// OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
     /// </summary>
     public sealed partial class BetaPromptVariant1
     {

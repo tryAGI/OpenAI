@@ -19,10 +19,9 @@ namespace tryAGI.OpenAI
         /// The object type. Always `agent.environment.template.deleted`.<br/>
         /// Default Value: agent.environment.template.deleted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DeletedEnvironmentTemplateResourceObject.AgentEnvironmentTemplateDeleted</default>
+        /// <default>"agent.environment.template.deleted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DeletedEnvironmentTemplateResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.DeletedEnvironmentTemplateResourceObject Object { get; set; } = global::tryAGI.OpenAI.DeletedEnvironmentTemplateResourceObject.AgentEnvironmentTemplateDeleted;
+        public string Object { get; set; } = "agent.environment.template.deleted";
 
         /// <summary>
         /// Whether the environment template was deleted. Always `true`.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public DeletedEnvironmentTemplateResource(
             string id,
             bool deleted,
-            global::tryAGI.OpenAI.DeletedEnvironmentTemplateResourceObject @object = global::tryAGI.OpenAI.DeletedEnvironmentTemplateResourceObject.AgentEnvironmentTemplateDeleted)
+            string @object = "agent.environment.template.deleted")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

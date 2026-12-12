@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `none`.<br/>
         /// Default Value: none
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CreateMcpOauthTokenEndpointAuthParamNoneType.None</default>
+        /// <default>"none"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CreateMcpOauthTokenEndpointAuthParamNoneTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CreateMcpOauthTokenEndpointAuthParamNoneType Type { get; set; } = global::tryAGI.OpenAI.CreateMcpOauthTokenEndpointAuthParamNoneType.None;
+        public string Type { get; set; } = "none";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public CreateMcpOauthTokenEndpointAuthParamNone(
-            global::tryAGI.OpenAI.CreateMcpOauthTokenEndpointAuthParamNoneType type = global::tryAGI.OpenAI.CreateMcpOauthTokenEndpointAuthParamNoneType.None)
+            string type = "none")
         {
             this.Type = type;
         }

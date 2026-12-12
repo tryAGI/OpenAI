@@ -23,6 +23,14 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        ClockCall,
+        /// <summary>
+        ///
+        /// </summary>
+        ClockCallOutput,
+        /// <summary>
+        ///
+        /// </summary>
         CodeInterpreterCall,
         /// <summary>
         ///
@@ -39,19 +47,15 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        CurrentTimeReminder,
+        /// <summary>
+        ///
+        /// </summary>
         FileSearchCall,
         /// <summary>
         ///
         /// </summary>
         ImageGenerationCall,
-        /// <summary>
-        ///
-        /// </summary>
-        LocalShellCall,
-        /// <summary>
-        ///
-        /// </summary>
-        LocalShellCallOutput,
         /// <summary>
         ///
         /// </summary>
@@ -87,6 +91,10 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        ReasoningDeadline,
+        /// <summary>
+        ///
+        /// </summary>
         ShellCall,
         /// <summary>
         ///
@@ -100,6 +108,22 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         ToolSearchOutput,
+        /// <summary>
+        ///
+        /// </summary>
+        VideoMetadataCall,
+        /// <summary>
+        ///
+        /// </summary>
+        VideoMetadataCallOutput,
+        /// <summary>
+        ///
+        /// </summary>
+        VideoReadCall,
+        /// <summary>
+        ///
+        /// </summary>
+        VideoReadCallOutput,
         /// <summary>
         ///
         /// </summary>
@@ -121,14 +145,15 @@ namespace tryAGI.OpenAI
                 ItemResourceDiscriminatorType.AdditionalTools => "additional_tools",
                 ItemResourceDiscriminatorType.ApplyPatchCall => "apply_patch_call",
                 ItemResourceDiscriminatorType.ApplyPatchCallOutput => "apply_patch_call_output",
+                ItemResourceDiscriminatorType.ClockCall => "clock_call",
+                ItemResourceDiscriminatorType.ClockCallOutput => "clock_call_output",
                 ItemResourceDiscriminatorType.CodeInterpreterCall => "code_interpreter_call",
                 ItemResourceDiscriminatorType.Compaction => "compaction",
                 ItemResourceDiscriminatorType.ComputerCall => "computer_call",
                 ItemResourceDiscriminatorType.ConfigurationUpdate => "configuration_update",
+                ItemResourceDiscriminatorType.CurrentTimeReminder => "current_time_reminder",
                 ItemResourceDiscriminatorType.FileSearchCall => "file_search_call",
                 ItemResourceDiscriminatorType.ImageGenerationCall => "image_generation_call",
-                ItemResourceDiscriminatorType.LocalShellCall => "local_shell_call",
-                ItemResourceDiscriminatorType.LocalShellCallOutput => "local_shell_call_output",
                 ItemResourceDiscriminatorType.McpApprovalRequest => "mcp_approval_request",
                 ItemResourceDiscriminatorType.McpApprovalResponse => "mcp_approval_response",
                 ItemResourceDiscriminatorType.McpCall => "mcp_call",
@@ -137,10 +162,15 @@ namespace tryAGI.OpenAI
                 ItemResourceDiscriminatorType.Program => "program",
                 ItemResourceDiscriminatorType.ProgramOutput => "program_output",
                 ItemResourceDiscriminatorType.Reasoning => "reasoning",
+                ItemResourceDiscriminatorType.ReasoningDeadline => "reasoning_deadline",
                 ItemResourceDiscriminatorType.ShellCall => "shell_call",
                 ItemResourceDiscriminatorType.ShellCallOutput => "shell_call_output",
                 ItemResourceDiscriminatorType.ToolSearchCall => "tool_search_call",
                 ItemResourceDiscriminatorType.ToolSearchOutput => "tool_search_output",
+                ItemResourceDiscriminatorType.VideoMetadataCall => "video_metadata_call",
+                ItemResourceDiscriminatorType.VideoMetadataCallOutput => "video_metadata_call_output",
+                ItemResourceDiscriminatorType.VideoReadCall => "video_read_call",
+                ItemResourceDiscriminatorType.VideoReadCallOutput => "video_read_call_output",
                 ItemResourceDiscriminatorType.WebSearchCall => "web_search_call",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -155,14 +185,15 @@ namespace tryAGI.OpenAI
                 "additional_tools" => ItemResourceDiscriminatorType.AdditionalTools,
                 "apply_patch_call" => ItemResourceDiscriminatorType.ApplyPatchCall,
                 "apply_patch_call_output" => ItemResourceDiscriminatorType.ApplyPatchCallOutput,
+                "clock_call" => ItemResourceDiscriminatorType.ClockCall,
+                "clock_call_output" => ItemResourceDiscriminatorType.ClockCallOutput,
                 "code_interpreter_call" => ItemResourceDiscriminatorType.CodeInterpreterCall,
                 "compaction" => ItemResourceDiscriminatorType.Compaction,
                 "computer_call" => ItemResourceDiscriminatorType.ComputerCall,
                 "configuration_update" => ItemResourceDiscriminatorType.ConfigurationUpdate,
+                "current_time_reminder" => ItemResourceDiscriminatorType.CurrentTimeReminder,
                 "file_search_call" => ItemResourceDiscriminatorType.FileSearchCall,
                 "image_generation_call" => ItemResourceDiscriminatorType.ImageGenerationCall,
-                "local_shell_call" => ItemResourceDiscriminatorType.LocalShellCall,
-                "local_shell_call_output" => ItemResourceDiscriminatorType.LocalShellCallOutput,
                 "mcp_approval_request" => ItemResourceDiscriminatorType.McpApprovalRequest,
                 "mcp_approval_response" => ItemResourceDiscriminatorType.McpApprovalResponse,
                 "mcp_call" => ItemResourceDiscriminatorType.McpCall,
@@ -171,10 +202,15 @@ namespace tryAGI.OpenAI
                 "program" => ItemResourceDiscriminatorType.Program,
                 "program_output" => ItemResourceDiscriminatorType.ProgramOutput,
                 "reasoning" => ItemResourceDiscriminatorType.Reasoning,
+                "reasoning_deadline" => ItemResourceDiscriminatorType.ReasoningDeadline,
                 "shell_call" => ItemResourceDiscriminatorType.ShellCall,
                 "shell_call_output" => ItemResourceDiscriminatorType.ShellCallOutput,
                 "tool_search_call" => ItemResourceDiscriminatorType.ToolSearchCall,
                 "tool_search_output" => ItemResourceDiscriminatorType.ToolSearchOutput,
+                "video_metadata_call" => ItemResourceDiscriminatorType.VideoMetadataCall,
+                "video_metadata_call_output" => ItemResourceDiscriminatorType.VideoMetadataCallOutput,
+                "video_read_call" => ItemResourceDiscriminatorType.VideoReadCall,
+                "video_read_call_output" => ItemResourceDiscriminatorType.VideoReadCallOutput,
                 "web_search_call" => ItemResourceDiscriminatorType.WebSearchCall,
                 _ => null,
             };

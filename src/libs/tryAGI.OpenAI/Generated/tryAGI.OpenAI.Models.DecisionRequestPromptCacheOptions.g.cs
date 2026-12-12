@@ -13,8 +13,7 @@ namespace tryAGI.OpenAI
         /// Default Value: 30m
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("ttl")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DecisionRequestPromptCacheOptionsTtlJsonConverter))]
-        public global::tryAGI.OpenAI.DecisionRequestPromptCacheOptionsTtl? Ttl { get; set; }
+        public string? Ttl { get; set; }
 
         /// <summary>
         /// Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to `implicit`. With `implicit`, OpenAI creates one implicit breakpoint and writes up to the latest three explicit breakpoints in the request. With `explicit`, OpenAI does not create an implicit breakpoint and writes up to the latest four explicit breakpoints. If there are no explicit breakpoints, the request does not use prompt caching.
@@ -43,7 +42,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public DecisionRequestPromptCacheOptions(
-            global::tryAGI.OpenAI.DecisionRequestPromptCacheOptionsTtl? ttl,
+            string? ttl,
             global::tryAGI.OpenAI.DecisionRequestPromptCacheOptionsMode? mode)
         {
             this.Ttl = ttl;

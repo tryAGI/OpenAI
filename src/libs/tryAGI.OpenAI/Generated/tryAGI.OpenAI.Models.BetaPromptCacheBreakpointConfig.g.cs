@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The breakpoint mode. Always `explicit`.<br/>
         /// Default Value: explicit
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaPromptCacheBreakpointConfigMode.Explicit</default>
+        /// <default>"explicit"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("mode")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaPromptCacheBreakpointConfigModeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaPromptCacheBreakpointConfigMode Mode { get; set; } = global::tryAGI.OpenAI.BetaPromptCacheBreakpointConfigMode.Explicit;
+        public string Mode { get; set; } = "explicit";
 
         /// <summary>
         /// The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public BetaPromptCacheBreakpointConfig(
             global::tryAGI.OpenAI.BetaPromptCacheBreakpointConfigTtl? ttl,
-            global::tryAGI.OpenAI.BetaPromptCacheBreakpointConfigMode mode = global::tryAGI.OpenAI.BetaPromptCacheBreakpointConfigMode.Explicit)
+            string mode = "explicit")
         {
             this.Mode = mode;
             this.Ttl = ttl;

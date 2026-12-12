@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `summary_text`.<br/>
         /// Default Value: summary_text
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SummaryTextContentType.SummaryText</default>
+        /// <default>"summary_text"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SummaryTextContentTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SummaryTextContentType Type { get; set; } = global::tryAGI.OpenAI.SummaryTextContentType.SummaryText;
+        public string Type { get; set; } = "summary_text";
 
         /// <summary>
         /// A summary of the reasoning output from the model so far.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public SummaryTextContent(
             string text,
-            global::tryAGI.OpenAI.SummaryTextContentType type = global::tryAGI.OpenAI.SummaryTextContentType.SummaryText)
+            string type = "summary_text")
         {
             this.Type = type;
             this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));

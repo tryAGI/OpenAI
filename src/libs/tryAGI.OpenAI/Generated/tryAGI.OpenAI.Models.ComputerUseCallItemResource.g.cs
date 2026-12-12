@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `computer_use_call`.<br/>
         /// Default Value: computer_use_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerUseCallItemResourceType.ComputerUseCall</default>
+        /// <default>"computer_use_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerUseCallItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerUseCallItemResourceType Type { get; set; } = global::tryAGI.OpenAI.ComputerUseCallItemResourceType.ComputerUseCall;
+        public string Type { get; set; } = "computer_use_call";
 
         /// <summary>
         /// The ID of the activity item.
@@ -88,7 +87,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.FunctionCallStatusResource status,
             string? title,
             global::tryAGI.OpenAI.ComputerScreenshotResource? output,
-            global::tryAGI.OpenAI.ComputerUseCallItemResourceType type = global::tryAGI.OpenAI.ComputerUseCallItemResourceType.ComputerUseCall)
+            string type = "computer_use_call")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

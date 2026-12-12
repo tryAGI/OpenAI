@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the tool. Always `tool_search`.<br/>
         /// Default Value: tool_search
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ToolSearchToolParamType.ToolSearch</default>
+        /// <default>"tool_search"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ToolSearchToolParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ToolSearchToolParamType Type { get; set; } = global::tryAGI.OpenAI.ToolSearchToolParamType.ToolSearch;
+        public string Type { get; set; } = "tool_search";
 
         /// <summary>
         /// Whether tool search is executed by the server or by the client.
@@ -61,7 +60,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.ToolSearchExecutionType? execution,
             string? description,
             global::tryAGI.OpenAI.EmptyModelParam? parameters,
-            global::tryAGI.OpenAI.ToolSearchToolParamType type = global::tryAGI.OpenAI.ToolSearchToolParamType.ToolSearch)
+            string type = "tool_search")
         {
             this.Type = type;
             this.Execution = execution;

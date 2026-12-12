@@ -13,46 +13,9 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.CreateModelResponseProperties? ModelProperties { get; init; }
+        public global::tryAGI.OpenAI.CreateResponseProperties? Properties { get; init; }
 #else
-        public global::tryAGI.OpenAI.CreateModelResponseProperties? ModelProperties { get; }
-#endif
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ModelProperties))]
-#endif
-        public bool IsModelProperties => ModelProperties != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickModelProperties(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::tryAGI.OpenAI.CreateModelResponseProperties? value)
-        {
-            value = ModelProperties;
-            return IsModelProperties;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public global::tryAGI.OpenAI.CreateModelResponseProperties PickModelProperties() => ModelProperties is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'ModelProperties' but the value was {ToString()}.");
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.ResponseProperties? Properties { get; init; }
-#else
-        public global::tryAGI.OpenAI.ResponseProperties? Properties { get; }
+        public global::tryAGI.OpenAI.CreateResponseProperties? Properties { get; }
 #endif
 
         /// <summary>
@@ -70,7 +33,7 @@ namespace tryAGI.OpenAI
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::tryAGI.OpenAI.ResponseProperties? value)
+            out global::tryAGI.OpenAI.CreateResponseProperties? value)
         {
             value = Properties;
             return IsProperties;
@@ -79,7 +42,7 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public global::tryAGI.OpenAI.ResponseProperties PickProperties() => Properties is { } value
+        public global::tryAGI.OpenAI.CreateResponseProperties PickProperties() => Properties is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Properties' but the value was {ToString()}.");
 
@@ -87,75 +50,52 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.CreateResponseVariant3? CreateResponseVariant3 { get; init; }
+        public global::tryAGI.OpenAI.CreateResponseVariant2? CreateResponseVariant2 { get; init; }
 #else
-        public global::tryAGI.OpenAI.CreateResponseVariant3? CreateResponseVariant3 { get; }
+        public global::tryAGI.OpenAI.CreateResponseVariant2? CreateResponseVariant2 { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(CreateResponseVariant3))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(CreateResponseVariant2))]
 #endif
-        public bool IsCreateResponseVariant3 => CreateResponseVariant3 != null;
+        public bool IsCreateResponseVariant2 => CreateResponseVariant2 != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickCreateResponseVariant3(
+        public bool TryPickCreateResponseVariant2(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::tryAGI.OpenAI.CreateResponseVariant3? value)
+            out global::tryAGI.OpenAI.CreateResponseVariant2? value)
         {
-            value = CreateResponseVariant3;
-            return IsCreateResponseVariant3;
+            value = CreateResponseVariant2;
+            return IsCreateResponseVariant2;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::tryAGI.OpenAI.CreateResponseVariant3 PickCreateResponseVariant3() => CreateResponseVariant3 is { } value
+        public global::tryAGI.OpenAI.CreateResponseVariant2 PickCreateResponseVariant2() => CreateResponseVariant2 is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'CreateResponseVariant3' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'CreateResponseVariant2' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator CreateResponse(global::tryAGI.OpenAI.CreateModelResponseProperties value) => new CreateResponse((global::tryAGI.OpenAI.CreateModelResponseProperties?)value);
+        public static implicit operator CreateResponse(global::tryAGI.OpenAI.CreateResponseProperties value) => new CreateResponse((global::tryAGI.OpenAI.CreateResponseProperties?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.CreateModelResponseProperties?(CreateResponse @this) => @this.ModelProperties;
+        public static implicit operator global::tryAGI.OpenAI.CreateResponseProperties?(CreateResponse @this) => @this.Properties;
 
         /// <summary>
         ///
         /// </summary>
-        public CreateResponse(global::tryAGI.OpenAI.CreateModelResponseProperties? value)
-        {
-            ModelProperties = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static CreateResponse FromModelProperties(global::tryAGI.OpenAI.CreateModelResponseProperties? value) => new CreateResponse(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator CreateResponse(global::tryAGI.OpenAI.ResponseProperties value) => new CreateResponse((global::tryAGI.OpenAI.ResponseProperties?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.ResponseProperties?(CreateResponse @this) => @this.Properties;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public CreateResponse(global::tryAGI.OpenAI.ResponseProperties? value)
+        public CreateResponse(global::tryAGI.OpenAI.CreateResponseProperties? value)
         {
             Properties = value;
         }
@@ -163,61 +103,57 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public static CreateResponse FromProperties(global::tryAGI.OpenAI.ResponseProperties? value) => new CreateResponse(value);
+        public static CreateResponse FromProperties(global::tryAGI.OpenAI.CreateResponseProperties? value) => new CreateResponse(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator CreateResponse(global::tryAGI.OpenAI.CreateResponseVariant3 value) => new CreateResponse((global::tryAGI.OpenAI.CreateResponseVariant3?)value);
+        public static implicit operator CreateResponse(global::tryAGI.OpenAI.CreateResponseVariant2 value) => new CreateResponse((global::tryAGI.OpenAI.CreateResponseVariant2?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.CreateResponseVariant3?(CreateResponse @this) => @this.CreateResponseVariant3;
+        public static implicit operator global::tryAGI.OpenAI.CreateResponseVariant2?(CreateResponse @this) => @this.CreateResponseVariant2;
 
         /// <summary>
         ///
         /// </summary>
-        public CreateResponse(global::tryAGI.OpenAI.CreateResponseVariant3? value)
+        public CreateResponse(global::tryAGI.OpenAI.CreateResponseVariant2? value)
         {
-            CreateResponseVariant3 = value;
+            CreateResponseVariant2 = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public static CreateResponse FromCreateResponseVariant3(global::tryAGI.OpenAI.CreateResponseVariant3? value) => new CreateResponse(value);
+        public static CreateResponse FromCreateResponseVariant2(global::tryAGI.OpenAI.CreateResponseVariant2? value) => new CreateResponse(value);
 
         /// <summary>
         ///
         /// </summary>
         public CreateResponse(
-            global::tryAGI.OpenAI.CreateModelResponseProperties? modelProperties,
-            global::tryAGI.OpenAI.ResponseProperties? properties,
-            global::tryAGI.OpenAI.CreateResponseVariant3? createResponseVariant3
+            global::tryAGI.OpenAI.CreateResponseProperties? properties,
+            global::tryAGI.OpenAI.CreateResponseVariant2? createResponseVariant2
             )
         {
-            ModelProperties = modelProperties;
             Properties = properties;
-            CreateResponseVariant3 = createResponseVariant3;
+            CreateResponseVariant2 = createResponseVariant2;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
-            CreateResponseVariant3 as object ??
-            Properties as object ??
-            ModelProperties as object
+            CreateResponseVariant2 as object ??
+            Properties as object
             ;
 
         /// <summary>
         ///
         /// </summary>
         public override string? ToString() =>
-            ModelProperties?.ToString() ??
             Properties?.ToString() ??
-            CreateResponseVariant3?.ToString()
+            CreateResponseVariant2?.ToString()
             ;
 
         /// <summary>
@@ -225,16 +161,15 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsModelProperties && IsProperties && IsCreateResponseVariant3;
+            return IsProperties && IsCreateResponseVariant2;
         }
 
         /// <summary>
         ///
         /// </summary>
         public TResult? Match<TResult>(
-            global::System.Func<global::tryAGI.OpenAI.CreateModelResponseProperties?, TResult>? modelProperties = null,
-            global::System.Func<global::tryAGI.OpenAI.ResponseProperties, TResult>? properties = null,
-            global::System.Func<global::tryAGI.OpenAI.CreateResponseVariant3, TResult>? createResponseVariant3 = null,
+            global::System.Func<global::tryAGI.OpenAI.CreateResponseProperties?, TResult>? properties = null,
+            global::System.Func<global::tryAGI.OpenAI.CreateResponseVariant2, TResult>? createResponseVariant2 = null,
             bool validate = true)
         {
             if (validate)
@@ -242,17 +177,13 @@ namespace tryAGI.OpenAI
                 Validate();
             }
 
-            if (ModelProperties is { } __value0 && modelProperties != null)
+            if (Properties is { } __value0 && properties != null)
             {
-                return modelProperties(__value0);
+                return properties(__value0);
             }
-            else if (Properties is { } __value1 && properties != null)
+            else if (CreateResponseVariant2 is { } __value1 && createResponseVariant2 != null)
             {
-                return properties(__value1);
-            }
-            else if (CreateResponseVariant3 is { } __value2 && createResponseVariant3 != null)
-            {
-                return createResponseVariant3(__value2);
+                return createResponseVariant2(__value1);
             }
 
             return default(TResult);
@@ -262,11 +193,9 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         public void Match(
-            global::System.Action<global::tryAGI.OpenAI.CreateModelResponseProperties?>? modelProperties = null,
+            global::System.Action<global::tryAGI.OpenAI.CreateResponseProperties?>? properties = null,
 
-            global::System.Action<global::tryAGI.OpenAI.ResponseProperties>? properties = null,
-
-            global::System.Action<global::tryAGI.OpenAI.CreateResponseVariant3>? createResponseVariant3 = null,
+            global::System.Action<global::tryAGI.OpenAI.CreateResponseVariant2>? createResponseVariant2 = null,
             bool validate = true)
         {
             if (validate)
@@ -274,17 +203,13 @@ namespace tryAGI.OpenAI
                 Validate();
             }
 
-            if (ModelProperties is { } __value0)
+            if (Properties is { } __value0)
             {
-                modelProperties?.Invoke(__value0);
+                properties?.Invoke(__value0);
             }
-            else if (Properties is { } __value1)
+            else if (CreateResponseVariant2 is { } __value1)
             {
-                properties?.Invoke(__value1);
-            }
-            else if (CreateResponseVariant3 is { } __value2)
-            {
-                createResponseVariant3?.Invoke(__value2);
+                createResponseVariant2?.Invoke(__value1);
             }
         }
 
@@ -292,9 +217,8 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         public void Switch(
-            global::System.Action<global::tryAGI.OpenAI.CreateModelResponseProperties?>? modelProperties = null,
-            global::System.Action<global::tryAGI.OpenAI.ResponseProperties>? properties = null,
-            global::System.Action<global::tryAGI.OpenAI.CreateResponseVariant3>? createResponseVariant3 = null,
+            global::System.Action<global::tryAGI.OpenAI.CreateResponseProperties?>? properties = null,
+            global::System.Action<global::tryAGI.OpenAI.CreateResponseVariant2>? createResponseVariant2 = null,
             bool validate = true)
         {
             if (validate)
@@ -302,17 +226,13 @@ namespace tryAGI.OpenAI
                 Validate();
             }
 
-            if (ModelProperties is { } __value0)
+            if (Properties is { } __value0)
             {
-                modelProperties?.Invoke(__value0);
+                properties?.Invoke(__value0);
             }
-            else if (Properties is { } __value1)
+            else if (CreateResponseVariant2 is { } __value1)
             {
-                properties?.Invoke(__value1);
-            }
-            else if (CreateResponseVariant3 is { } __value2)
-            {
-                createResponseVariant3?.Invoke(__value2);
+                createResponseVariant2?.Invoke(__value1);
             }
         }
 
@@ -323,12 +243,10 @@ namespace tryAGI.OpenAI
         {
             var fields = new object?[]
             {
-                ModelProperties,
-                typeof(global::tryAGI.OpenAI.CreateModelResponseProperties),
                 Properties,
-                typeof(global::tryAGI.OpenAI.ResponseProperties),
-                CreateResponseVariant3,
-                typeof(global::tryAGI.OpenAI.CreateResponseVariant3),
+                typeof(global::tryAGI.OpenAI.CreateResponseProperties),
+                CreateResponseVariant2,
+                typeof(global::tryAGI.OpenAI.CreateResponseVariant2),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -345,9 +263,8 @@ namespace tryAGI.OpenAI
         public bool Equals(CreateResponse other)
         {
             return
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.CreateModelResponseProperties?>.Default.Equals(ModelProperties, other.ModelProperties) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ResponseProperties?>.Default.Equals(Properties, other.Properties) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.CreateResponseVariant3?>.Default.Equals(CreateResponseVariant3, other.CreateResponseVariant3)
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.CreateResponseProperties?>.Default.Equals(Properties, other.Properties) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.CreateResponseVariant2?>.Default.Equals(CreateResponseVariant2, other.CreateResponseVariant2)
                 ;
         }
 

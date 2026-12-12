@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Defines an inline skill for this request.<br/>
         /// Default Value: inline
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaInlineSkillParamType.Inline</default>
+        /// <default>"inline"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaInlineSkillParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaInlineSkillParamType Type { get; set; } = global::tryAGI.OpenAI.BetaInlineSkillParamType.Inline;
+        public string Type { get; set; } = "inline";
 
         /// <summary>
         /// The name of the skill.
@@ -67,7 +66,7 @@ namespace tryAGI.OpenAI
             string name,
             string description,
             global::tryAGI.OpenAI.BetaInlineSkillSourceParam source,
-            global::tryAGI.OpenAI.BetaInlineSkillParamType type = global::tryAGI.OpenAI.BetaInlineSkillParamType.Inline)
+            string type = "inline")
         {
             this.Type = type;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));

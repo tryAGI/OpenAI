@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the container file citation. Always `container_file_citation`.<br/>
         /// Default Value: container_file_citation
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ContainerFileCitationBodyType.ContainerFileCitation</default>
+        /// <default>"container_file_citation"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ContainerFileCitationBodyTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ContainerFileCitationBodyType Type { get; set; } = global::tryAGI.OpenAI.ContainerFileCitationBodyType.ContainerFileCitation;
+        public string Type { get; set; } = "container_file_citation";
 
         /// <summary>
         /// The ID of the container file.
@@ -89,7 +88,7 @@ namespace tryAGI.OpenAI
             int startIndex,
             int endIndex,
             string filename,
-            global::tryAGI.OpenAI.ContainerFileCitationBodyType type = global::tryAGI.OpenAI.ContainerFileCitationBodyType.ContainerFileCitation)
+            string type = "container_file_citation")
         {
             this.Type = type;
             this.ContainerId = containerId ?? throw new global::System.ArgumentNullException(nameof(containerId));

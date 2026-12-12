@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `open_page`.<br/>
         /// Default Value: open_page
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.WebSearchActionResourceOpenPageType.OpenPage</default>
+        /// <default>"open_page"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.WebSearchActionResourceOpenPageTypeJsonConverter))]
-        public global::tryAGI.OpenAI.WebSearchActionResourceOpenPageType Type { get; set; } = global::tryAGI.OpenAI.WebSearchActionResourceOpenPageType.OpenPage;
+        public string Type { get; set; } = "open_page";
 
         /// <summary>
         /// The URL of the page that was opened.
@@ -44,7 +43,7 @@ namespace tryAGI.OpenAI
 #endif
         public WebSearchActionResourceOpenPage(
             string? url,
-            global::tryAGI.OpenAI.WebSearchActionResourceOpenPageType type = global::tryAGI.OpenAI.WebSearchActionResourceOpenPageType.OpenPage)
+            string type = "open_page")
         {
             this.Type = type;
             this.Url = url;

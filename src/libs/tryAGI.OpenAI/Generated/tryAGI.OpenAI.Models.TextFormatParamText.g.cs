@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `text`.<br/>
         /// Default Value: text
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.TextFormatParamTextType.Text</default>
+        /// <default>"text"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.TextFormatParamTextTypeJsonConverter))]
-        public global::tryAGI.OpenAI.TextFormatParamTextType Type { get; set; } = global::tryAGI.OpenAI.TextFormatParamTextType.Text;
+        public string Type { get; set; } = "text";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public TextFormatParamText(
-            global::tryAGI.OpenAI.TextFormatParamTextType type = global::tryAGI.OpenAI.TextFormatParamTextType.Text)
+            string type = "text")
         {
             this.Type = type;
         }

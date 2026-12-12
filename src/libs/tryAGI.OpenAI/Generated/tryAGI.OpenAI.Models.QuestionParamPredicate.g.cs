@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `predicate`.<br/>
         /// Default Value: predicate
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.QuestionParamPredicateType.Predicate</default>
+        /// <default>"predicate"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.QuestionParamPredicateTypeJsonConverter))]
-        public global::tryAGI.OpenAI.QuestionParamPredicateType Type { get; set; } = global::tryAGI.OpenAI.QuestionParamPredicateType.Predicate;
+        public string Type { get; set; } = "predicate";
 
         /// <summary>
         ///
@@ -52,7 +51,7 @@ namespace tryAGI.OpenAI
         public QuestionParamPredicate(
             global::tryAGI.OpenAI.OneOf<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.DecisionQuestionInputPart>> instructions,
             string? name,
-            global::tryAGI.OpenAI.QuestionParamPredicateType type = global::tryAGI.OpenAI.QuestionParamPredicateType.Predicate)
+            string type = "predicate")
         {
             this.Type = type;
             this.Name = name;

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Use a local computer environment.<br/>
         /// Default Value: local
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaLocalEnvironmentParamType.Local</default>
+        /// <default>"local"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaLocalEnvironmentParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaLocalEnvironmentParamType Type { get; set; } = global::tryAGI.OpenAI.BetaLocalEnvironmentParamType.Local;
+        public string Type { get; set; } = "local";
 
         /// <summary>
         /// An optional list of skills.
@@ -44,7 +43,7 @@ namespace tryAGI.OpenAI
 #endif
         public BetaLocalEnvironmentParam(
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaLocalSkillParam>? skills,
-            global::tryAGI.OpenAI.BetaLocalEnvironmentParamType type = global::tryAGI.OpenAI.BetaLocalEnvironmentParamType.Local)
+            string type = "local")
         {
             this.Type = type;
             this.Skills = skills;

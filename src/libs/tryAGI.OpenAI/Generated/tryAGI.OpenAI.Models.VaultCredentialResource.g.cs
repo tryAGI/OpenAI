@@ -19,10 +19,9 @@ namespace tryAGI.OpenAI
         /// The object type. Always `vault.credential`.<br/>
         /// Default Value: vault.credential
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.VaultCredentialResourceObject.VaultCredential</default>
+        /// <default>"vault.credential"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.VaultCredentialResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.VaultCredentialResourceObject Object { get; set; } = global::tryAGI.OpenAI.VaultCredentialResourceObject.VaultCredential;
+        public string Object { get; set; } = "vault.credential";
 
         /// <summary>
         /// The ID of the vault containing this credential.
@@ -114,7 +113,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.Dictionary<string, string> metadata,
             global::System.DateTimeOffset createdAt,
             global::System.DateTimeOffset updatedAt,
-            global::tryAGI.OpenAI.VaultCredentialResourceObject @object = global::tryAGI.OpenAI.VaultCredentialResourceObject.VaultCredential)
+            string @object = "vault.credential")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

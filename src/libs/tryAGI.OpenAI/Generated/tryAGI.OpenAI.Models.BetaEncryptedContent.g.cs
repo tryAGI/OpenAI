@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the input item. Always `encrypted_content`.<br/>
         /// Default Value: encrypted_content
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaEncryptedContentType.EncryptedContent</default>
+        /// <default>"encrypted_content"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaEncryptedContentTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaEncryptedContentType Type { get; set; } = global::tryAGI.OpenAI.BetaEncryptedContentType.EncryptedContent;
+        public string Type { get; set; } = "encrypted_content";
 
         /// <summary>
         /// Opaque encrypted content.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public BetaEncryptedContent(
             string encryptedContent,
-            global::tryAGI.OpenAI.BetaEncryptedContentType type = global::tryAGI.OpenAI.BetaEncryptedContentType.EncryptedContent)
+            string type = "encrypted_content")
         {
             this.Type = type;
             this.EncryptedContent = encryptedContent ?? throw new global::System.ArgumentNullException(nameof(encryptedContent));

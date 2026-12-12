@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `unrestricted`.<br/>
         /// Default Value: unrestricted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.VaultCredentialNetworkingParamUnrestrictedType.Unrestricted</default>
+        /// <default>"unrestricted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.VaultCredentialNetworkingParamUnrestrictedTypeJsonConverter))]
-        public global::tryAGI.OpenAI.VaultCredentialNetworkingParamUnrestrictedType Type { get; set; } = global::tryAGI.OpenAI.VaultCredentialNetworkingParamUnrestrictedType.Unrestricted;
+        public string Type { get; set; } = "unrestricted";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public VaultCredentialNetworkingParamUnrestricted(
-            global::tryAGI.OpenAI.VaultCredentialNetworkingParamUnrestrictedType type = global::tryAGI.OpenAI.VaultCredentialNetworkingParamUnrestrictedType.Unrestricted)
+            string type = "unrestricted")
         {
             this.Type = type;
         }

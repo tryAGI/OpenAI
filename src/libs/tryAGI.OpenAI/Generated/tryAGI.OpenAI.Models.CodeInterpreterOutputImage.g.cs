@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the output. Always `image`.<br/>
         /// Default Value: image
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CodeInterpreterOutputImageType.Image</default>
+        /// <default>"image"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CodeInterpreterOutputImageTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CodeInterpreterOutputImageType Type { get; set; } = global::tryAGI.OpenAI.CodeInterpreterOutputImageType.Image;
+        public string Type { get; set; } = "image";
 
         /// <summary>
         /// The URL of the image output from the code interpreter.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public CodeInterpreterOutputImage(
             string url,
-            global::tryAGI.OpenAI.CodeInterpreterOutputImageType type = global::tryAGI.OpenAI.CodeInterpreterOutputImageType.Image)
+            string type = "image")
         {
             this.Type = type;
             this.Url = url ?? throw new global::System.ArgumentNullException(nameof(url));

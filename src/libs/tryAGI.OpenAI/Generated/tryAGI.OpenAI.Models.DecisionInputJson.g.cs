@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: input_json
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DecisionInputJsonType.InputJson</default>
+        /// <default>"input_json"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DecisionInputJsonTypeJsonConverter))]
-        public global::tryAGI.OpenAI.DecisionInputJsonType Type { get; set; } = global::tryAGI.OpenAI.DecisionInputJsonType.InputJson;
+        public string Type { get; set; } = "input_json";
 
         /// <summary>
         ///
@@ -42,7 +41,7 @@ namespace tryAGI.OpenAI
 #endif
         public DecisionInputJson(
             global::tryAGI.OpenAI.OneOf<object, global::System.Collections.Generic.IList<object>> data,
-            global::tryAGI.OpenAI.DecisionInputJsonType type = global::tryAGI.OpenAI.DecisionInputJsonType.InputJson)
+            string type = "input_json")
         {
             this.Type = type;
             this.Data = data;

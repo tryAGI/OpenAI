@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the URL citation. Always `url_citation`.<br/>
         /// Default Value: url_citation
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.UrlCitationBodyType.UrlCitation</default>
+        /// <default>"url_citation"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.UrlCitationBodyTypeJsonConverter))]
-        public global::tryAGI.OpenAI.UrlCitationBodyType Type { get; set; } = global::tryAGI.OpenAI.UrlCitationBodyType.UrlCitation;
+        public string Type { get; set; } = "url_citation";
 
         /// <summary>
         /// The URL of the web resource.
@@ -78,7 +77,7 @@ namespace tryAGI.OpenAI
             int startIndex,
             int endIndex,
             string title,
-            global::tryAGI.OpenAI.UrlCitationBodyType type = global::tryAGI.OpenAI.UrlCitationBodyType.UrlCitation)
+            string type = "url_citation")
         {
             this.Type = type;
             this.Url = url ?? throw new global::System.ArgumentNullException(nameof(url));

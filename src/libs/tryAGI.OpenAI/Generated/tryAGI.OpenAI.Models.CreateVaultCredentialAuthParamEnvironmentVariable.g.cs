@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `environment_variable`.<br/>
         /// Default Value: environment_variable
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CreateVaultCredentialAuthParamEnvironmentVariableType.EnvironmentVariable</default>
+        /// <default>"environment_variable"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CreateVaultCredentialAuthParamEnvironmentVariableTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CreateVaultCredentialAuthParamEnvironmentVariableType Type { get; set; } = global::tryAGI.OpenAI.CreateVaultCredentialAuthParamEnvironmentVariableType.EnvironmentVariable;
+        public string Type { get; set; } = "environment_variable";
 
         /// <summary>
         /// The environment variable name that receives the placeholder, such as `SERVICE_API_KEY`. Use ASCII letters, digits, and underscores, starting with a letter or underscore. Names starting with `CODEX_` and managed proxy or certificate variable names are reserved.
@@ -68,7 +67,7 @@ namespace tryAGI.OpenAI
             string secretName,
             string secretValue,
             global::tryAGI.OpenAI.VaultCredentialNetworkingParam networking,
-            global::tryAGI.OpenAI.CreateVaultCredentialAuthParamEnvironmentVariableType type = global::tryAGI.OpenAI.CreateVaultCredentialAuthParamEnvironmentVariableType.EnvironmentVariable)
+            string type = "environment_variable")
         {
             this.Type = type;
             this.SecretName = secretName ?? throw new global::System.ArgumentNullException(nameof(secretName));

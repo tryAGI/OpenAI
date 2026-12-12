@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The breakpoint mode. Always `explicit`.<br/>
         /// Default Value: explicit
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DecisionInputImagePromptCacheBreakpointMode.Explicit</default>
+        /// <default>"explicit"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("mode")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DecisionInputImagePromptCacheBreakpointModeJsonConverter))]
-        public global::tryAGI.OpenAI.DecisionInputImagePromptCacheBreakpointMode Mode { get; set; } = global::tryAGI.OpenAI.DecisionInputImagePromptCacheBreakpointMode.Explicit;
+        public string Mode { get; set; } = "explicit";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public DecisionInputImagePromptCacheBreakpoint(
-            global::tryAGI.OpenAI.DecisionInputImagePromptCacheBreakpointMode mode = global::tryAGI.OpenAI.DecisionInputImagePromptCacheBreakpointMode.Explicit)
+            string mode = "explicit")
         {
             this.Mode = mode;
         }

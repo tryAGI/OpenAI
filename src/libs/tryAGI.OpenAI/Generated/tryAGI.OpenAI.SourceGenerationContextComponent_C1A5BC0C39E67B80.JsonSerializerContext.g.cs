@@ -9,7 +9,7 @@ namespace tryAGI.OpenAI
         internal static readonly global::tryAGI.OpenAI.SourceGenerationContextMetadataScope MetadataScope = new(
                 new SharedMetadataResolver(),
                 new global::System.Func<global::tryAGI.OpenAI.SourceGenerationContextMetadataScope>[] {
-                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_11B537076849D74B.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_D107E17DBC668266.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_D75BF9C2BCB1855E.MetadataScope,
+                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_0BCAA4EBC2FF5D18.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_11B537076849D74B.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_47D223920214B97C.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_AC69353907341B8B.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_D107E17DBC668266.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_D75BF9C2BCB1855E.MetadataScope,
                 }, ContributeConverters);
         internal static global::System.Text.Json.Serialization.JsonSerializerContext Default => MetadataScope.Default;
 
@@ -32,11 +32,11 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.ResponsesClientEvent))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0438.Create_ResponsesClientEvent2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0338.Create_ResponsesClientEvent2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.ResponsesClientEvent?))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0344.Create_NullableResponsesClientEvent2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0269.Create_NullableResponsesClientEvent2(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

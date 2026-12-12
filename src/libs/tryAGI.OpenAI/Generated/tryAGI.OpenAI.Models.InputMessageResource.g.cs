@@ -1,297 +1,98 @@
-#pragma warning disable CS0618 // Type or member is obsolete
 
 #nullable enable
 
 namespace tryAGI.OpenAI
 {
     /// <summary>
-    ///
+    /// A message input to the model with a role indicating instruction following<br/>
+    /// hierarchy. Instructions given with the `developer` or `system` role take<br/>
+    /// precedence over instructions given with the `user` role.
     /// </summary>
-    public readonly partial struct InputMessageResource : global::System.IEquatable<InputMessageResource>
+    public sealed partial class InputMessageResource
     {
         /// <summary>
-        /// A message input to the model with a role indicating instruction following<br/>
-        /// hierarchy. Instructions given with the `developer` or `system` role take<br/>
-        /// precedence over instructions given with the `user` role.
+        /// The unique ID of the message input.
         /// </summary>
-#if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.InputMessage? InputMessage { get; init; }
-#else
-        public global::tryAGI.OpenAI.InputMessage? InputMessage { get; }
+        [global::System.Text.Json.Serialization.JsonPropertyName("id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string Id { get; set; }
+
+        /// <summary>
+        /// The type of the message input. Always set to `message`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("type")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InputMessageResourceTypeJsonConverter))]
+        public global::tryAGI.OpenAI.InputMessageResourceType Type { get; set; }
+
+        /// <summary>
+        /// The role of the message input. One of `user`, `system`, or `developer`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("role")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InputMessageResourceRoleJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::tryAGI.OpenAI.InputMessageResourceRole Role { get; set; }
+
+        /// <summary>
+        /// The status of item. One of `in_progress`, `completed`, or<br/>
+        /// `incomplete`. Populated when items are returned via API.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("status")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InputMessageResourceStatusJsonConverter))]
+        public global::tryAGI.OpenAI.InputMessageResourceStatus? Status { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("content")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ReturnedInputContent> Content { get; set; }
+
+        /// <summary>
+        /// Additional properties that are not explicitly defined in the schema
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonExtensionData]
+        public global::System.Collections.Generic.IDictionary<string, object> AdditionalProperties { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="InputMessageResource" /> class.
+        /// </summary>
+        /// <param name="id">
+        /// The unique ID of the message input.
+        /// </param>
+        /// <param name="role">
+        /// The role of the message input. One of `user`, `system`, or `developer`.
+        /// </param>
+        /// <param name="content"></param>
+        /// <param name="type">
+        /// The type of the message input. Always set to `message`.
+        /// </param>
+        /// <param name="status">
+        /// The status of item. One of `in_progress`, `completed`, or<br/>
+        /// `incomplete`. Populated when items are returned via API.
+        /// </param>
+#if NET7_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(InputMessage))]
-#endif
-        public bool IsInputMessage => InputMessage != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickInputMessage(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::tryAGI.OpenAI.InputMessage? value)
-        {
-            value = InputMessage;
-            return IsInputMessage;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public global::tryAGI.OpenAI.InputMessage PickInputMessage() => InputMessage is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'InputMessage' but the value was {ToString()}.");
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.InputMessageResourceVariant2? InputMessageResourceVariant2 { get; init; }
-#else
-        public global::tryAGI.OpenAI.InputMessageResourceVariant2? InputMessageResourceVariant2 { get; }
-#endif
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(InputMessageResourceVariant2))]
-#endif
-        public bool IsInputMessageResourceVariant2 => InputMessageResourceVariant2 != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickInputMessageResourceVariant2(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::tryAGI.OpenAI.InputMessageResourceVariant2? value)
-        {
-            value = InputMessageResourceVariant2;
-            return IsInputMessageResourceVariant2;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public global::tryAGI.OpenAI.InputMessageResourceVariant2 PickInputMessageResourceVariant2() => InputMessageResourceVariant2 is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'InputMessageResourceVariant2' but the value was {ToString()}.");
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator InputMessageResource(global::tryAGI.OpenAI.InputMessage value) => new InputMessageResource((global::tryAGI.OpenAI.InputMessage?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.InputMessage?(InputMessageResource @this) => @this.InputMessage;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public InputMessageResource(global::tryAGI.OpenAI.InputMessage? value)
-        {
-            InputMessage = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static InputMessageResource FromInputMessage(global::tryAGI.OpenAI.InputMessage? value) => new InputMessageResource(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator InputMessageResource(global::tryAGI.OpenAI.InputMessageResourceVariant2 value) => new InputMessageResource((global::tryAGI.OpenAI.InputMessageResourceVariant2?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.InputMessageResourceVariant2?(InputMessageResource @this) => @this.InputMessageResourceVariant2;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public InputMessageResource(global::tryAGI.OpenAI.InputMessageResourceVariant2? value)
-        {
-            InputMessageResourceVariant2 = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static InputMessageResource FromInputMessageResourceVariant2(global::tryAGI.OpenAI.InputMessageResourceVariant2? value) => new InputMessageResource(value);
-
-        /// <summary>
-        ///
-        /// </summary>
         public InputMessageResource(
-            global::tryAGI.OpenAI.InputMessage? inputMessage,
-            global::tryAGI.OpenAI.InputMessageResourceVariant2? inputMessageResourceVariant2
-            )
+            string id,
+            global::tryAGI.OpenAI.InputMessageResourceRole role,
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ReturnedInputContent> content,
+            global::tryAGI.OpenAI.InputMessageResourceType type,
+            global::tryAGI.OpenAI.InputMessageResourceStatus? status)
         {
-            InputMessage = inputMessage;
-            InputMessageResourceVariant2 = inputMessageResourceVariant2;
+            this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.Type = type;
+            this.Role = role;
+            this.Status = status;
+            this.Content = content ?? throw new global::System.ArgumentNullException(nameof(content));
         }
 
         /// <summary>
-        ///
+        /// Initializes a new instance of the <see cref="InputMessageResource" /> class.
         /// </summary>
-        public object? Object =>
-            InputMessageResourceVariant2 as object ??
-            InputMessage as object
-            ;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public override string? ToString() =>
-            InputMessage?.ToString() ??
-            InputMessageResourceVariant2?.ToString()
-            ;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool Validate()
+        public InputMessageResource()
         {
-            return IsInputMessage && IsInputMessageResourceVariant2;
         }
 
-        /// <summary>
-        ///
-        /// </summary>
-        public TResult? Match<TResult>(
-            global::System.Func<global::tryAGI.OpenAI.InputMessage, TResult>? inputMessage = null,
-            global::System.Func<global::tryAGI.OpenAI.InputMessageResourceVariant2, TResult>? inputMessageResourceVariant2 = null,
-            bool validate = true)
-        {
-            if (validate)
-            {
-                Validate();
-            }
-
-            if (InputMessage is { } __value0 && inputMessage != null)
-            {
-                return inputMessage(__value0);
-            }
-            else if (InputMessageResourceVariant2 is { } __value1 && inputMessageResourceVariant2 != null)
-            {
-                return inputMessageResourceVariant2(__value1);
-            }
-
-            return default(TResult);
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public void Match(
-            global::System.Action<global::tryAGI.OpenAI.InputMessage>? inputMessage = null,
-
-            global::System.Action<global::tryAGI.OpenAI.InputMessageResourceVariant2>? inputMessageResourceVariant2 = null,
-            bool validate = true)
-        {
-            if (validate)
-            {
-                Validate();
-            }
-
-            if (InputMessage is { } __value0)
-            {
-                inputMessage?.Invoke(__value0);
-            }
-            else if (InputMessageResourceVariant2 is { } __value1)
-            {
-                inputMessageResourceVariant2?.Invoke(__value1);
-            }
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public void Switch(
-            global::System.Action<global::tryAGI.OpenAI.InputMessage>? inputMessage = null,
-            global::System.Action<global::tryAGI.OpenAI.InputMessageResourceVariant2>? inputMessageResourceVariant2 = null,
-            bool validate = true)
-        {
-            if (validate)
-            {
-                Validate();
-            }
-
-            if (InputMessage is { } __value0)
-            {
-                inputMessage?.Invoke(__value0);
-            }
-            else if (InputMessageResourceVariant2 is { } __value1)
-            {
-                inputMessageResourceVariant2?.Invoke(__value1);
-            }
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public override int GetHashCode()
-        {
-            var fields = new object?[]
-            {
-                InputMessage,
-                typeof(global::tryAGI.OpenAI.InputMessage),
-                InputMessageResourceVariant2,
-                typeof(global::tryAGI.OpenAI.InputMessageResourceVariant2),
-            };
-            const int offset = unchecked((int)2166136261);
-            const int prime = 16777619;
-            static int HashCodeAggregator(int hashCode, object? value) => value == null
-                ? (hashCode ^ 0) * prime
-                : (hashCode ^ value.GetHashCode()) * prime;
-
-            return global::System.Linq.Enumerable.Aggregate(fields, offset, HashCodeAggregator);
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool Equals(InputMessageResource other)
-        {
-            return
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.InputMessage?>.Default.Equals(InputMessage, other.InputMessage) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.InputMessageResourceVariant2?>.Default.Equals(InputMessageResourceVariant2, other.InputMessageResourceVariant2)
-                ;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static bool operator ==(InputMessageResource obj1, InputMessageResource obj2)
-        {
-            return global::System.Collections.Generic.EqualityComparer<InputMessageResource>.Default.Equals(obj1, obj2);
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static bool operator !=(InputMessageResource obj1, InputMessageResource obj2)
-        {
-            return !(obj1 == obj2);
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public override bool Equals(object? obj)
-        {
-            return obj is InputMessageResource o && Equals(o);
-        }
     }
 }

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `http`.<br/>
         /// Default Value: http
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.PersistedMcpTransportConfigParamHttpType.Http</default>
+        /// <default>"http"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.PersistedMcpTransportConfigParamHttpTypeJsonConverter))]
-        public global::tryAGI.OpenAI.PersistedMcpTransportConfigParamHttpType Type { get; set; } = global::tryAGI.OpenAI.PersistedMcpTransportConfigParamHttpType.Http;
+        public string Type { get; set; } = "http";
 
         /// <summary>
         /// The URL of the MCP server.
@@ -55,7 +54,7 @@ namespace tryAGI.OpenAI
         public PersistedMcpTransportConfigParamHttp(
             string serverUrl,
             global::System.Collections.Generic.Dictionary<string, string>? headers,
-            global::tryAGI.OpenAI.PersistedMcpTransportConfigParamHttpType type = global::tryAGI.OpenAI.PersistedMcpTransportConfigParamHttpType.Http)
+            string type = "http")
         {
             this.Type = type;
             this.ServerUrl = serverUrl ?? throw new global::System.ArgumentNullException(nameof(serverUrl));

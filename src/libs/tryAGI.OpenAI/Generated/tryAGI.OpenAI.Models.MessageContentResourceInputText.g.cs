@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `input_text`.<br/>
         /// Default Value: input_text
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.MessageContentResourceInputTextType.InputText</default>
+        /// <default>"input_text"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.MessageContentResourceInputTextTypeJsonConverter))]
-        public global::tryAGI.OpenAI.MessageContentResourceInputTextType Type { get; set; } = global::tryAGI.OpenAI.MessageContentResourceInputTextType.InputText;
+        public string Type { get; set; } = "input_text";
 
         /// <summary>
         /// The text supplied by the user.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public MessageContentResourceInputText(
             string text,
-            global::tryAGI.OpenAI.MessageContentResourceInputTextType type = global::tryAGI.OpenAI.MessageContentResourceInputTextType.InputText)
+            string type = "input_text")
         {
             this.Type = type;
             this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));

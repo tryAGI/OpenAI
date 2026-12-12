@@ -9,7 +9,7 @@ namespace tryAGI.OpenAI
         internal static readonly global::tryAGI.OpenAI.SourceGenerationContextMetadataScope MetadataScope = new(
                 new SharedMetadataResolver(),
                 new global::System.Func<global::tryAGI.OpenAI.SourceGenerationContextMetadataScope>[] {
-                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_1E2CF9981ED45381.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_2D38A17838B3A6AA.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_35153BC742C70D83.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_3A4845214B4505E4.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_473287F8298DBA71.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_7B2BC4E2491329E1.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_FD87951FB4C7FF61.MetadataScope,
+                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_1E2CF9981ED45381.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_35153BC742C70D83.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_3A4845214B4505E4.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_473287F8298DBA71.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_7B2BC4E2491329E1.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_FD87951FB4C7FF61.MetadataScope,
                 }, ContributeConverters);
         internal static global::System.Text.Json.Serialization.JsonSerializerContext Default => MetadataScope.Default;
 
@@ -31,7 +31,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.PublicEnvironmentResource))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0390.Create_PublicEnvironmentResource(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0300.Create_PublicEnvironmentResource(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

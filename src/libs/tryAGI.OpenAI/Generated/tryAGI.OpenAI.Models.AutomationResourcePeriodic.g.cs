@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `periodic`.<br/>
         /// Default Value: periodic
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AutomationResourcePeriodicType.Periodic</default>
+        /// <default>"periodic"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationResourcePeriodicTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AutomationResourcePeriodicType Type { get; set; } = global::tryAGI.OpenAI.AutomationResourcePeriodicType.Periodic;
+        public string Type { get; set; } = "periodic";
 
         /// <summary>
         /// The automation ID.
@@ -28,10 +27,9 @@ namespace tryAGI.OpenAI
         /// Always `agent.automation`.<br/>
         /// Default Value: agent.automation
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AutomationResourcePeriodicObject.AgentAutomation</default>
+        /// <default>"agent.automation"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationResourcePeriodicObjectJsonConverter))]
-        public global::tryAGI.OpenAI.AutomationResourcePeriodicObject Object { get; set; } = global::tryAGI.OpenAI.AutomationResourcePeriodicObject.AgentAutomation;
+        public string Object { get; set; } = "agent.automation";
 
         /// <summary>
         /// The creation time as a Unix timestamp in seconds.
@@ -70,6 +68,12 @@ namespace tryAGI.OpenAI
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationCreatedByResourceJsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::tryAGI.OpenAI.AutomationCreatedByResource CreatedBy { get; set; }
+
+        /// <summary>
+        /// Why the service paused this schedule, or null for other schedules.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("pause_reason")]
+        public string? PauseReason { get; set; }
 
         /// <summary>
         /// The cron expression determining scheduled occurrences.
@@ -129,6 +133,9 @@ namespace tryAGI.OpenAI
         /// <param name="status">
         /// Whether scheduled delivery is active or paused.
         /// </param>
+        /// <param name="pauseReason">
+        /// Why the service paused this schedule, or null for other schedules.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `periodic`.<br/>
         /// Default Value: periodic
@@ -150,8 +157,9 @@ namespace tryAGI.OpenAI
             string expression,
             string timezone,
             global::tryAGI.OpenAI.PeriodicAutomationStatusResource status,
-            global::tryAGI.OpenAI.AutomationResourcePeriodicType type = global::tryAGI.OpenAI.AutomationResourcePeriodicType.Periodic,
-            global::tryAGI.OpenAI.AutomationResourcePeriodicObject @object = global::tryAGI.OpenAI.AutomationResourcePeriodicObject.AgentAutomation)
+            string? pauseReason,
+            string type = "periodic",
+            string @object = "agent.automation")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
@@ -161,6 +169,7 @@ namespace tryAGI.OpenAI
             this.Target = target;
             this.Metadata = metadata ?? throw new global::System.ArgumentNullException(nameof(metadata));
             this.CreatedBy = createdBy;
+            this.PauseReason = pauseReason;
             this.Expression = expression ?? throw new global::System.ArgumentNullException(nameof(expression));
             this.Timezone = timezone ?? throw new global::System.ArgumentNullException(nameof(timezone));
             this.Status = status;

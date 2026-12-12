@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the output. Always `logs`.<br/>
         /// Default Value: logs
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CodeInterpreterOutputLogsType.Logs</default>
+        /// <default>"logs"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CodeInterpreterOutputLogsTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CodeInterpreterOutputLogsType Type { get; set; } = global::tryAGI.OpenAI.CodeInterpreterOutputLogsType.Logs;
+        public string Type { get; set; } = "logs";
 
         /// <summary>
         /// The logs output from the code interpreter.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public CodeInterpreterOutputLogs(
             string logs,
-            global::tryAGI.OpenAI.CodeInterpreterOutputLogsType type = global::tryAGI.OpenAI.CodeInterpreterOutputLogsType.Logs)
+            string type = "logs")
         {
             this.Type = type;
             this.Logs = logs ?? throw new global::System.ArgumentNullException(nameof(logs));

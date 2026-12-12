@@ -19,10 +19,9 @@ namespace tryAGI.OpenAI
         /// Always `agent.automation.invocation`.<br/>
         /// Default Value: agent.automation.invocation
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AutomationInvocationResourceObject.AgentAutomationInvocation</default>
+        /// <default>"agent.automation.invocation"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationInvocationResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.AutomationInvocationResourceObject Object { get; set; } = global::tryAGI.OpenAI.AutomationInvocationResourceObject.AgentAutomationInvocation;
+        public string Object { get; set; } = "agent.automation.invocation";
 
         /// <summary>
         /// The automation that owns the invocation.
@@ -69,12 +68,10 @@ namespace tryAGI.OpenAI
         public required global::tryAGI.OpenAI.AutomationInvocationStatusResource Status { get; set; }
 
         /// <summary>
-        /// Why an occurrence was skipped, or null when it was not skipped.<br/>
-        /// Default Value: pending_delivery
+        /// Why an occurrence was skipped, or null when it was not skipped.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("skip_reason")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationInvocationResourceSkipReasonJsonConverter))]
-        public global::tryAGI.OpenAI.AutomationInvocationResourceSkipReason? SkipReason { get; set; }
+        public string? SkipReason { get; set; }
 
         /// <summary>
         /// The permanent delivery failure, or null when no failure occurred.
@@ -113,8 +110,7 @@ namespace tryAGI.OpenAI
         /// The target or newly created session ID, or null before one is available.
         /// </param>
         /// <param name="skipReason">
-        /// Why an occurrence was skipped, or null when it was not skipped.<br/>
-        /// Default Value: pending_delivery
+        /// Why an occurrence was skipped, or null when it was not skipped.
         /// </param>
         /// <param name="error">
         /// The permanent delivery failure, or null when no failure occurred.
@@ -134,9 +130,9 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.AutomationInvocationStatusResource status,
             global::System.DateTimeOffset? scheduledAt,
             string? sessionId,
-            global::tryAGI.OpenAI.AutomationInvocationResourceSkipReason? skipReason,
+            string? skipReason,
             global::tryAGI.OpenAI.AutomationInvocationErrorResource? error,
-            global::tryAGI.OpenAI.AutomationInvocationResourceObject @object = global::tryAGI.OpenAI.AutomationInvocationResourceObject.AgentAutomationInvocation)
+            string @object = "agent.automation.invocation")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

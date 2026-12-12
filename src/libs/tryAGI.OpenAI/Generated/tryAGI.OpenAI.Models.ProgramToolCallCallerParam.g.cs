@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The caller type. Always `program`.<br/>
         /// Default Value: program
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ProgramToolCallCallerParamType.Program</default>
+        /// <default>"program"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ProgramToolCallCallerParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ProgramToolCallCallerParamType Type { get; set; } = global::tryAGI.OpenAI.ProgramToolCallCallerParamType.Program;
+        public string Type { get; set; } = "program";
 
         /// <summary>
         /// The call ID of the program item that produced this tool call.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public ProgramToolCallCallerParam(
             string callerId,
-            global::tryAGI.OpenAI.ProgramToolCallCallerParamType type = global::tryAGI.OpenAI.ProgramToolCallCallerParamType.Program)
+            string type = "program")
         {
             this.Type = type;
             this.CallerId = callerId ?? throw new global::System.ArgumentNullException(nameof(callerId));

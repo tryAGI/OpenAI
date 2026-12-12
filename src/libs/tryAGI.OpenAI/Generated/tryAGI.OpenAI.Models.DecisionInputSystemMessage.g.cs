@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: system
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DecisionInputSystemMessageRole.System</default>
+        /// <default>"system"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("role")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DecisionInputSystemMessageRoleJsonConverter))]
-        public global::tryAGI.OpenAI.DecisionInputSystemMessageRole Role { get; set; } = global::tryAGI.OpenAI.DecisionInputSystemMessageRole.System;
+        public string Role { get; set; } = "system";
 
         /// <summary>
         /// A text string or an ordered list of input text parts.
@@ -28,8 +27,7 @@ namespace tryAGI.OpenAI
         /// Default Value: message
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DecisionInputSystemMessageTypeJsonConverter))]
-        public global::tryAGI.OpenAI.DecisionInputSystemMessageType? Type { get; set; }
+        public string? Type { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -54,8 +52,8 @@ namespace tryAGI.OpenAI
 #endif
         public DecisionInputSystemMessage(
             global::tryAGI.OpenAI.DecisionInputDeveloperContent content,
-            global::tryAGI.OpenAI.DecisionInputSystemMessageType? type,
-            global::tryAGI.OpenAI.DecisionInputSystemMessageRole role = global::tryAGI.OpenAI.DecisionInputSystemMessageRole.System)
+            string? type,
+            string role = "system")
         {
             this.Role = role;
             this.Content = content;

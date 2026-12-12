@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.turn.created`.<br/>
         /// Default Value: agent.session.turn.created
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionEventAgentSessionTurnCreatedType.AgentSessionTurnCreated</default>
+        /// <default>"agent.session.turn.created"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionEventAgentSessionTurnCreatedTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionEventAgentSessionTurnCreatedType Type { get; set; } = global::tryAGI.OpenAI.SessionEventAgentSessionTurnCreatedType.AgentSessionTurnCreated;
+        public string Type { get; set; } = "agent.session.turn.created";
 
         /// <summary>
         /// The unique ID of the event.
@@ -46,6 +45,12 @@ namespace tryAGI.OpenAI
         public required global::tryAGI.OpenAI.TurnResource Turn { get; set; }
 
         /// <summary>
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("obfuscation")]
+        public string? Obfuscation { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -66,6 +71,9 @@ namespace tryAGI.OpenAI
         /// <param name="turn">
         /// The turn at the time it was created.
         /// </param>
+        /// <param name="obfuscation">
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `agent.session.turn.created`.<br/>
         /// Default Value: agent.session.turn.created
@@ -78,13 +86,15 @@ namespace tryAGI.OpenAI
             string sessionId,
             string turnId,
             global::tryAGI.OpenAI.TurnResource turn,
-            global::tryAGI.OpenAI.SessionEventAgentSessionTurnCreatedType type = global::tryAGI.OpenAI.SessionEventAgentSessionTurnCreatedType.AgentSessionTurnCreated)
+            string? obfuscation,
+            string type = "agent.session.turn.created")
         {
             this.Type = type;
             this.EventId = eventId ?? throw new global::System.ArgumentNullException(nameof(eventId));
             this.SessionId = sessionId ?? throw new global::System.ArgumentNullException(nameof(sessionId));
             this.TurnId = turnId ?? throw new global::System.ArgumentNullException(nameof(turnId));
             this.Turn = turn ?? throw new global::System.ArgumentNullException(nameof(turn));
+            this.Obfuscation = obfuscation;
         }
 
         /// <summary>

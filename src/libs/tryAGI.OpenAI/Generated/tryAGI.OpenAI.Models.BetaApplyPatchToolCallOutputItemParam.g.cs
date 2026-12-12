@@ -18,10 +18,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `apply_patch_call_output`.<br/>
         /// Default Value: apply_patch_call_output
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaApplyPatchToolCallOutputItemParamType.ApplyPatchCallOutput</default>
+        /// <default>"apply_patch_call_output"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaApplyPatchToolCallOutputItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaApplyPatchToolCallOutputItemParamType Type { get; set; } = global::tryAGI.OpenAI.BetaApplyPatchToolCallOutputItemParamType.ApplyPatchCallOutput;
+        public string Type { get; set; } = "apply_patch_call_output";
 
         /// <summary>
         ///
@@ -89,7 +88,7 @@ namespace tryAGI.OpenAI
             string? id,
             global::tryAGI.OpenAI.BetaToolCallCallerParam? caller,
             string? output,
-            global::tryAGI.OpenAI.BetaApplyPatchToolCallOutputItemParamType type = global::tryAGI.OpenAI.BetaApplyPatchToolCallOutputItemParamType.ApplyPatchCallOutput)
+            string type = "apply_patch_call_output")
         {
             this.Agent = agent;
             this.Type = type;

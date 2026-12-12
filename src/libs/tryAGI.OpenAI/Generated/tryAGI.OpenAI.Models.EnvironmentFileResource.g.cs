@@ -4,7 +4,7 @@
 namespace tryAGI.OpenAI
 {
     /// <summary>
-    /// A live file in an execution environment.
+    /// A file accepted for or present in an execution environment.
     /// </summary>
     public sealed partial class EnvironmentFileResource
     {
@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The object type. Always `agent.environment.file`.<br/>
         /// Default Value: agent.environment.file
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.EnvironmentFileResourceObject.AgentEnvironmentFile</default>
+        /// <default>"agent.environment.file"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.EnvironmentFileResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.EnvironmentFileResourceObject Object { get; set; } = global::tryAGI.OpenAI.EnvironmentFileResourceObject.AgentEnvironmentFile;
+        public string Object { get; set; } = "agent.environment.file";
 
         /// <summary>
         /// The ID of the environment containing this file.
@@ -67,7 +66,7 @@ namespace tryAGI.OpenAI
             string environmentId,
             string path,
             long sizeBytes,
-            global::tryAGI.OpenAI.EnvironmentFileResourceObject @object = global::tryAGI.OpenAI.EnvironmentFileResourceObject.AgentEnvironmentFile)
+            string @object = "agent.environment.file")
         {
             this.Object = @object;
             this.EnvironmentId = environmentId ?? throw new global::System.ArgumentNullException(nameof(environmentId));

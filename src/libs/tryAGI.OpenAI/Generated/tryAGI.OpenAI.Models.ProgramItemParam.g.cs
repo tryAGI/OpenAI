@@ -21,10 +21,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `program`.<br/>
         /// Default Value: program
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ProgramItemParamType.Program</default>
+        /// <default>"program"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ProgramItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ProgramItemParamType Type { get; set; } = global::tryAGI.OpenAI.ProgramItemParamType.Program;
+        public string Type { get; set; } = "program";
 
         /// <summary>
         /// The stable call ID of the program item.
@@ -81,7 +80,7 @@ namespace tryAGI.OpenAI
             string callId,
             string code,
             string fingerprint,
-            global::tryAGI.OpenAI.ProgramItemParamType type = global::tryAGI.OpenAI.ProgramItemParamType.Program)
+            string type = "program")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Type = type;

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the tool. Always `namespace`.<br/>
         /// Default Value: namespace
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaToolSearchOutputNamespaceToolParamType.Namespace</default>
+        /// <default>"namespace"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaToolSearchOutputNamespaceToolParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaToolSearchOutputNamespaceToolParamType Type { get; set; } = global::tryAGI.OpenAI.BetaToolSearchOutputNamespaceToolParamType.Namespace;
+        public string Type { get; set; } = "namespace";
 
         /// <summary>
         /// The namespace name used in tool calls (for example, `crm`).
@@ -36,7 +35,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ToolsItem19> Tools { get; set; }
+        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ToolsItem16> Tools { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -66,8 +65,8 @@ namespace tryAGI.OpenAI
         public BetaToolSearchOutputNamespaceToolParam(
             string name,
             string description,
-            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ToolsItem19> tools,
-            global::tryAGI.OpenAI.BetaToolSearchOutputNamespaceToolParamType type = global::tryAGI.OpenAI.BetaToolSearchOutputNamespaceToolParamType.Namespace)
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ToolsItem16> tools,
+            string type = "namespace")
         {
             this.Type = type;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));

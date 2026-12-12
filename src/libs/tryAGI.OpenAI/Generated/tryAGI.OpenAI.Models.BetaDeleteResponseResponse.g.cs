@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: response.deleted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaDeleteResponseResponseObject.ResponseDeleted</default>
+        /// <default>"response.deleted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaDeleteResponseResponseObjectJsonConverter))]
-        public global::tryAGI.OpenAI.BetaDeleteResponseResponseObject Object { get; set; } = global::tryAGI.OpenAI.BetaDeleteResponseResponseObject.ResponseDeleted;
+        public string Object { get; set; } = "response.deleted";
 
         /// <summary>
         ///
@@ -50,7 +49,7 @@ namespace tryAGI.OpenAI
         public BetaDeleteResponseResponse(
             bool deleted,
             string id,
-            global::tryAGI.OpenAI.BetaDeleteResponseResponseObject @object = global::tryAGI.OpenAI.BetaDeleteResponseResponseObject.ResponseDeleted)
+            string @object = "response.deleted")
         {
             this.Object = @object;
             this.Deleted = deleted;

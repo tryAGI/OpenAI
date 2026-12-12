@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the reasoning text. Always `reasoning_text`.<br/>
         /// Default Value: reasoning_text
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ReasoningTextContentType.ReasoningText</default>
+        /// <default>"reasoning_text"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ReasoningTextContentTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ReasoningTextContentType Type { get; set; } = global::tryAGI.OpenAI.ReasoningTextContentType.ReasoningText;
+        public string Type { get; set; } = "reasoning_text";
 
         /// <summary>
         /// The reasoning text from the model.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public ReasoningTextContent(
             string text,
-            global::tryAGI.OpenAI.ReasoningTextContentType type = global::tryAGI.OpenAI.ReasoningTextContentType.ReasoningText)
+            string type = "reasoning_text")
         {
             this.Type = type;
             this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));

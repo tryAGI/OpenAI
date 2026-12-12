@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The citation type. Always `container_file_citation`.<br/>
         /// Default Value: container_file_citation
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ContainerFileCitationParamType.ContainerFileCitation</default>
+        /// <default>"container_file_citation"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ContainerFileCitationParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ContainerFileCitationParamType Type { get; set; } = global::tryAGI.OpenAI.ContainerFileCitationParamType.ContainerFileCitation;
+        public string Type { get; set; } = "container_file_citation";
 
         /// <summary>
         /// The index of the first character of the citation in the message.
@@ -95,7 +94,7 @@ namespace tryAGI.OpenAI
             string containerId,
             string fileId,
             string filename,
-            global::tryAGI.OpenAI.ContainerFileCitationParamType type = global::tryAGI.OpenAI.ContainerFileCitationParamType.ContainerFileCitation)
+            string type = "container_file_citation")
         {
             this.Type = type;
             this.StartIndex = startIndex;

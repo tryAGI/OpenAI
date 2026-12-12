@@ -15,7 +15,8 @@ namespace tryAGI.OpenAI
         /// <default>global::tryAGI.OpenAI.WebSearchPreviewToolType.WebSearchPreview</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.WebSearchPreviewToolTypeJsonConverter))]
-        public global::tryAGI.OpenAI.WebSearchPreviewToolType Type { get; set; } = global::tryAGI.OpenAI.WebSearchPreviewToolType.WebSearchPreview;
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::tryAGI.OpenAI.WebSearchPreviewToolType Type { get; set; } = global::tryAGI.OpenAI.WebSearchPreviewToolType.WebSearchPreview;
 
         /// <summary>
         ///
@@ -31,7 +32,8 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.SearchContextSize? SearchContextSize { get; set; }
 
         /// <summary>
-        ///
+        /// Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.<br/>
+        /// Included only in responses
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("search_content_types")]
         public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.SearchContentType>? SearchContentTypes { get; set; }
@@ -45,23 +47,26 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Initializes a new instance of the <see cref="WebSearchPreviewTool" /> class.
         /// </summary>
+        /// <param name="type">
+        /// The type of the web search tool. One of `web_search_preview` or `web_search_preview_2025_03_11`.<br/>
+        /// Default Value: web_search_preview
+        /// </param>
         /// <param name="userLocation"></param>
         /// <param name="searchContextSize">
         /// High level guidance for the amount of context window space to use for the search. One of `low`, `medium`, or `high`. `medium` is the default.
         /// </param>
-        /// <param name="searchContentTypes"></param>
-        /// <param name="type">
-        /// The type of the web search tool. One of `web_search_preview` or `web_search_preview_2025_03_11`.<br/>
-        /// Default Value: web_search_preview
+        /// <param name="searchContentTypes">
+        /// Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.<br/>
+        /// Included only in responses
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public WebSearchPreviewTool(
+            global::tryAGI.OpenAI.WebSearchPreviewToolType type,
             global::tryAGI.OpenAI.ApproximateLocation? userLocation,
             global::tryAGI.OpenAI.SearchContextSize? searchContextSize,
-            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.SearchContentType>? searchContentTypes,
-            global::tryAGI.OpenAI.WebSearchPreviewToolType type = global::tryAGI.OpenAI.WebSearchPreviewToolType.WebSearchPreview)
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.SearchContentType>? searchContentTypes)
         {
             this.Type = type;
             this.UserLocation = userLocation;

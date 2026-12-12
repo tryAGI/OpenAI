@@ -24,6 +24,12 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.BetaReasoningEffortEnum? Effort { get; set; }
 
         /// <summary>
+        /// Experimental reasoning capabilities.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("experimental")]
+        public global::tryAGI.OpenAI.BetaExperimentalReasoningParam? Experimental { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("summary")]
@@ -55,6 +61,9 @@ namespace tryAGI.OpenAI
         /// When returned on a response, this is the effective execution mode.
         /// </param>
         /// <param name="effort"></param>
+        /// <param name="experimental">
+        /// Experimental reasoning capabilities.
+        /// </param>
         /// <param name="summary"></param>
         /// <param name="context"></param>
         /// <param name="generateSummary"></param>
@@ -64,12 +73,14 @@ namespace tryAGI.OpenAI
         public BetaReasoning(
             global::tryAGI.OpenAI.BetaReasoningModeEnum? mode,
             global::tryAGI.OpenAI.BetaReasoningEffortEnum? effort,
+            global::tryAGI.OpenAI.BetaExperimentalReasoningParam? experimental,
             global::tryAGI.OpenAI.BetaReasoningSummary? summary,
             global::tryAGI.OpenAI.BetaReasoningContext? context,
             global::tryAGI.OpenAI.BetaReasoningGenerateSummary? generateSummary)
         {
             this.Mode = mode;
             this.Effort = effort;
+            this.Experimental = experimental;
             this.Summary = summary;
             this.Context = context;
             this.GenerateSummary = generateSummary;

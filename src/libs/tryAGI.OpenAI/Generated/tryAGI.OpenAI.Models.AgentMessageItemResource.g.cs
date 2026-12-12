@@ -26,10 +26,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `agent_message`.<br/>
         /// Default Value: agent_message
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AgentMessageItemResourceType.AgentMessage</default>
+        /// <default>"agent_message"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AgentMessageItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AgentMessageItemResourceType Type { get; set; } = global::tryAGI.OpenAI.AgentMessageItemResourceType.AgentMessage;
+        public string Type { get; set; } = "agent_message";
 
         /// <summary>
         /// The ID or name of the sending agent.
@@ -89,7 +88,7 @@ namespace tryAGI.OpenAI
             string senderAgentId,
             string recipientAgentId,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.AgentContentResource> content,
-            global::tryAGI.OpenAI.AgentMessageItemResourceType type = global::tryAGI.OpenAI.AgentMessageItemResourceType.AgentMessage)
+            string type = "agent_message")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.TurnId = turnId ?? throw new global::System.ArgumentNullException(nameof(turnId));

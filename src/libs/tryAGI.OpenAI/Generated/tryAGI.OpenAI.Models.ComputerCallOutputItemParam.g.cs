@@ -25,10 +25,9 @@ namespace tryAGI.OpenAI
         /// The type of the computer tool call output. Always `computer_call_output`.<br/>
         /// Default Value: computer_call_output
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerCallOutputItemParamType.ComputerCallOutput</default>
+        /// <default>"computer_call_output"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerCallOutputItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerCallOutputItemParamType Type { get; set; } = global::tryAGI.OpenAI.ComputerCallOutputItemParamType.ComputerCallOutput;
+        public string Type { get; set; } = "computer_call_output";
 
         /// <summary>
         /// A computer screenshot image used with the computer use tool.
@@ -80,7 +79,7 @@ namespace tryAGI.OpenAI
             string? id,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ComputerCallSafetyCheckParam>? acknowledgedSafetyChecks,
             global::tryAGI.OpenAI.FunctionCallItemStatus? status,
-            global::tryAGI.OpenAI.ComputerCallOutputItemParamType type = global::tryAGI.OpenAI.ComputerCallOutputItemParamType.ComputerCallOutput)
+            string type = "computer_call_output")
         {
             this.Id = id;
             this.CallId = callId ?? throw new global::System.ArgumentNullException(nameof(callId));

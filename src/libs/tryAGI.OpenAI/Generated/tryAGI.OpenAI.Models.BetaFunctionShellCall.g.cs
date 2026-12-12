@@ -18,10 +18,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `shell_call`.<br/>
         /// Default Value: shell_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaFunctionShellCallType.ShellCall</default>
+        /// <default>"shell_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaFunctionShellCallTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaFunctionShellCallType Type { get; set; } = global::tryAGI.OpenAI.BetaFunctionShellCallType.ShellCall;
+        public string Type { get; set; } = "shell_call";
 
         /// <summary>
         /// The unique ID of the shell tool call. Populated when this item is returned via API.
@@ -62,7 +61,7 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("environment")]
-        public global::tryAGI.OpenAI.EnvironmentVariant17? Environment { get; set; }
+        public global::tryAGI.OpenAI.EnvironmentVariant12? Environment { get; set; }
 
         /// <summary>
         /// The ID of the entity that created this tool call.
@@ -113,9 +112,9 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.BetaFunctionShellCallStatus status,
             global::tryAGI.OpenAI.BetaAgentTag? agent,
             global::tryAGI.OpenAI.BetaToolCallCaller? caller,
-            global::tryAGI.OpenAI.EnvironmentVariant17? environment,
+            global::tryAGI.OpenAI.EnvironmentVariant12? environment,
             string? createdBy,
-            global::tryAGI.OpenAI.BetaFunctionShellCallType type = global::tryAGI.OpenAI.BetaFunctionShellCallType.ShellCall)
+            string type = "shell_call")
         {
             this.Agent = agent;
             this.Type = type;

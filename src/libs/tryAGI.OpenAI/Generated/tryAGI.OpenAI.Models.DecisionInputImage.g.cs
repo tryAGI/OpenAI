@@ -31,10 +31,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: input_image
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DecisionInputImageType.InputImage</default>
+        /// <default>"input_image"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DecisionInputImageTypeJsonConverter))]
-        public global::tryAGI.OpenAI.DecisionInputImageType Type { get; set; } = global::tryAGI.OpenAI.DecisionInputImageType.InputImage;
+        public string Type { get; set; } = "input_image";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -65,7 +64,7 @@ namespace tryAGI.OpenAI
             string imageUrl,
             global::tryAGI.OpenAI.ImageDetailParam? detail,
             global::tryAGI.OpenAI.DecisionInputImagePromptCacheBreakpoint? promptCacheBreakpoint,
-            global::tryAGI.OpenAI.DecisionInputImageType type = global::tryAGI.OpenAI.DecisionInputImageType.InputImage)
+            string type = "input_image")
         {
             this.ImageUrl = imageUrl ?? throw new global::System.ArgumentNullException(nameof(imageUrl));
             this.Detail = detail;

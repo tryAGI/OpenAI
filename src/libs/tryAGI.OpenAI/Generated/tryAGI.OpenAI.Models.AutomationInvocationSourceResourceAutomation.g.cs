@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `automation`.<br/>
         /// Default Value: automation
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AutomationInvocationSourceResourceAutomationType.Automation</default>
+        /// <default>"automation"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationInvocationSourceResourceAutomationTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AutomationInvocationSourceResourceAutomationType Type { get; set; } = global::tryAGI.OpenAI.AutomationInvocationSourceResourceAutomationType.Automation;
+        public string Type { get; set; } = "automation";
 
         /// <summary>
         /// The automation snapshot for this occurrence, excluding confidential values.
@@ -46,7 +45,7 @@ namespace tryAGI.OpenAI
 #endif
         public AutomationInvocationSourceResourceAutomation(
             global::tryAGI.OpenAI.AutomationResource automation,
-            global::tryAGI.OpenAI.AutomationInvocationSourceResourceAutomationType type = global::tryAGI.OpenAI.AutomationInvocationSourceResourceAutomationType.Automation)
+            string type = "automation")
         {
             this.Type = type;
             this.Automation = automation;

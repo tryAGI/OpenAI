@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `inline`.<br/>
         /// Default Value: inline
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.HostedPluginResourceInlineType.Inline</default>
+        /// <default>"inline"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.HostedPluginResourceInlineTypeJsonConverter))]
-        public global::tryAGI.OpenAI.HostedPluginResourceInlineType Type { get; set; } = global::tryAGI.OpenAI.HostedPluginResourceInlineType.Inline;
+        public string Type { get; set; } = "inline";
 
         /// <summary>
         /// The installed plugin name.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public HostedPluginResourceInline(
             string name,
             string description,
-            global::tryAGI.OpenAI.HostedPluginResourceInlineType type = global::tryAGI.OpenAI.HostedPluginResourceInlineType.Inline)
+            string type = "inline")
         {
             this.Type = type;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));

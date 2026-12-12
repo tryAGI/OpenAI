@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent`.<br/>
         /// Default Value: agent
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AutomationCreatedByResourceAgentType.Agent</default>
+        /// <default>"agent"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationCreatedByResourceAgentTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AutomationCreatedByResourceAgentType Type { get; set; } = global::tryAGI.OpenAI.AutomationCreatedByResourceAgentType.Agent;
+        public string Type { get; set; } = "agent";
 
         /// <summary>
         /// The creator session, which is also the automation's target.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public AutomationCreatedByResourceAgent(
             string sessionId,
             string toolCallId,
-            global::tryAGI.OpenAI.AutomationCreatedByResourceAgentType type = global::tryAGI.OpenAI.AutomationCreatedByResourceAgentType.Agent)
+            string type = "agent")
         {
             this.Type = type;
             this.SessionId = sessionId ?? throw new global::System.ArgumentNullException(nameof(sessionId));

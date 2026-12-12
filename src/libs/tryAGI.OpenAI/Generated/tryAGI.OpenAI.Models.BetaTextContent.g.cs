@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: text
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaTextContentType.Text</default>
+        /// <default>"text"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaTextContentTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaTextContentType Type { get; set; } = global::tryAGI.OpenAI.BetaTextContentType.Text;
+        public string Type { get; set; } = "text";
 
         /// <summary>
         ///
@@ -41,7 +40,7 @@ namespace tryAGI.OpenAI
 #endif
         public BetaTextContent(
             string text,
-            global::tryAGI.OpenAI.BetaTextContentType type = global::tryAGI.OpenAI.BetaTextContentType.Text)
+            string type = "text")
         {
             this.Type = type;
             this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));

@@ -15,6 +15,10 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        AgentSessionBudgetReached,
+        /// <summary>
+        ///
+        /// </summary>
         AgentSessionCreated,
         /// <summary>
         ///
@@ -48,6 +52,10 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         AgentSessionEnvironmentSuspended,
+        /// <summary>
+        ///
+        /// </summary>
+        AgentSessionExpired,
         /// <summary>
         ///
         /// </summary>
@@ -155,6 +163,7 @@ namespace tryAGI.OpenAI
             return value switch
             {
                 SessionEventDiscriminatorType.AgentOutputCommandExecutionOutputDelta => "agent.output.command_execution_output.delta",
+                SessionEventDiscriminatorType.AgentSessionBudgetReached => "agent.session.budget_reached",
                 SessionEventDiscriminatorType.AgentSessionCreated => "agent.session.created",
                 SessionEventDiscriminatorType.AgentSessionEnvironmentConnected => "agent.session.environment.connected",
                 SessionEventDiscriminatorType.AgentSessionEnvironmentDisconnected => "agent.session.environment.disconnected",
@@ -164,6 +173,7 @@ namespace tryAGI.OpenAI
                 SessionEventDiscriminatorType.AgentSessionEnvironmentReady => "agent.session.environment.ready",
                 SessionEventDiscriminatorType.AgentSessionEnvironmentReset => "agent.session.environment.reset",
                 SessionEventDiscriminatorType.AgentSessionEnvironmentSuspended => "agent.session.environment.suspended",
+                SessionEventDiscriminatorType.AgentSessionExpired => "agent.session.expired",
                 SessionEventDiscriminatorType.AgentSessionFailed => "agent.session.failed",
                 SessionEventDiscriminatorType.AgentSessionIdle => "agent.session.idle",
                 SessionEventDiscriminatorType.AgentSessionInProgress => "agent.session.in_progress",
@@ -198,6 +208,7 @@ namespace tryAGI.OpenAI
             return value switch
             {
                 "agent.output.command_execution_output.delta" => SessionEventDiscriminatorType.AgentOutputCommandExecutionOutputDelta,
+                "agent.session.budget_reached" => SessionEventDiscriminatorType.AgentSessionBudgetReached,
                 "agent.session.created" => SessionEventDiscriminatorType.AgentSessionCreated,
                 "agent.session.environment.connected" => SessionEventDiscriminatorType.AgentSessionEnvironmentConnected,
                 "agent.session.environment.disconnected" => SessionEventDiscriminatorType.AgentSessionEnvironmentDisconnected,
@@ -207,6 +218,7 @@ namespace tryAGI.OpenAI
                 "agent.session.environment.ready" => SessionEventDiscriminatorType.AgentSessionEnvironmentReady,
                 "agent.session.environment.reset" => SessionEventDiscriminatorType.AgentSessionEnvironmentReset,
                 "agent.session.environment.suspended" => SessionEventDiscriminatorType.AgentSessionEnvironmentSuspended,
+                "agent.session.expired" => SessionEventDiscriminatorType.AgentSessionExpired,
                 "agent.session.failed" => SessionEventDiscriminatorType.AgentSessionFailed,
                 "agent.session.idle" => SessionEventDiscriminatorType.AgentSessionIdle,
                 "agent.session.in_progress" => SessionEventDiscriminatorType.AgentSessionInProgress,

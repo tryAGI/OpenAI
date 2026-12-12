@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.turn.completed`.<br/>
         /// Default Value: agent.session.turn.completed
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionEventAgentSessionTurnCompletedType.AgentSessionTurnCompleted</default>
+        /// <default>"agent.session.turn.completed"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionEventAgentSessionTurnCompletedTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionEventAgentSessionTurnCompletedType Type { get; set; } = global::tryAGI.OpenAI.SessionEventAgentSessionTurnCompletedType.AgentSessionTurnCompleted;
+        public string Type { get; set; } = "agent.session.turn.completed";
 
         /// <summary>
         /// The unique ID of the event.
@@ -52,6 +51,12 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.TokenUsageResource? Usage { get; set; }
 
         /// <summary>
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("obfuscation")]
+        public string? Obfuscation { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -75,6 +80,9 @@ namespace tryAGI.OpenAI
         /// <param name="usage">
         /// Token usage by the root agent during the turn, when available.
         /// </param>
+        /// <param name="obfuscation">
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `agent.session.turn.completed`.<br/>
         /// Default Value: agent.session.turn.completed
@@ -88,7 +96,8 @@ namespace tryAGI.OpenAI
             string turnId,
             global::tryAGI.OpenAI.TurnResource turn,
             global::tryAGI.OpenAI.TokenUsageResource? usage,
-            global::tryAGI.OpenAI.SessionEventAgentSessionTurnCompletedType type = global::tryAGI.OpenAI.SessionEventAgentSessionTurnCompletedType.AgentSessionTurnCompleted)
+            string? obfuscation,
+            string type = "agent.session.turn.completed")
         {
             this.Type = type;
             this.EventId = eventId ?? throw new global::System.ArgumentNullException(nameof(eventId));
@@ -96,6 +105,7 @@ namespace tryAGI.OpenAI
             this.TurnId = turnId ?? throw new global::System.ArgumentNullException(nameof(turnId));
             this.Turn = turn ?? throw new global::System.ArgumentNullException(nameof(turn));
             this.Usage = usage;
+            this.Obfuscation = obfuscation;
         }
 
         /// <summary>

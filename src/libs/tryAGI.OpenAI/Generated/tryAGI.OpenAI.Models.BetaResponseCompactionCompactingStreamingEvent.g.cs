@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the event, always `response.compaction.compacting`.<br/>
         /// Default Value: response.compaction.compacting
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaResponseCompactionCompactingStreamingEventType.ResponseCompactionCompacting</default>
+        /// <default>"response.compaction.compacting"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaResponseCompactionCompactingStreamingEventTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaResponseCompactionCompactingStreamingEventType Type { get; set; } = global::tryAGI.OpenAI.BetaResponseCompactionCompactingStreamingEventType.ResponseCompactionCompacting;
+        public string Type { get; set; } = "response.compaction.compacting";
 
         /// <summary>
         /// The sequence number of the event that was emitted.
@@ -77,7 +76,7 @@ namespace tryAGI.OpenAI
             int outputIndex,
             string itemId,
             global::tryAGI.OpenAI.BetaAgentTag? agent,
-            global::tryAGI.OpenAI.BetaResponseCompactionCompactingStreamingEventType type = global::tryAGI.OpenAI.BetaResponseCompactionCompactingStreamingEventType.ResponseCompactionCompacting)
+            string type = "response.compaction.compacting")
         {
             this.Type = type;
             this.SequenceNumber = sequenceNumber;

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `choice`.<br/>
         /// Default Value: choice
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.QuestionParamChoiceType.Choice</default>
+        /// <default>"choice"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.QuestionParamChoiceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.QuestionParamChoiceType Type { get; set; } = global::tryAGI.OpenAI.QuestionParamChoiceType.Choice;
+        public string Type { get; set; } = "choice";
 
         /// <summary>
         ///
@@ -63,7 +62,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.OneOf<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.DecisionQuestionInputPart>> instructions,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ChoiceOptionParam> choices,
             string? name,
-            global::tryAGI.OpenAI.QuestionParamChoiceType type = global::tryAGI.OpenAI.QuestionParamChoiceType.Choice)
+            string type = "choice")
         {
             this.Type = type;
             this.Name = name;

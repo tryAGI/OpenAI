@@ -2,7 +2,7 @@
 
 namespace tryAGI.OpenAI
 {
-    public readonly partial struct InputMessageResource
+    public sealed partial class InputMessageResource
     {
         /// <summary>
         /// Serializes the current instance to a JSON string using the provided JsonSerializerContext.
@@ -52,7 +52,7 @@ namespace tryAGI.OpenAI
         {
             return global::System.Text.Json.JsonSerializer.Deserialize(
                 json,
-                jsonSerializerContext.Options.GetTypeInfo(typeof(global::tryAGI.OpenAI.InputMessageResource))) as global::tryAGI.OpenAI.InputMessageResource?;
+                jsonSerializerContext.Options.GetTypeInfo(typeof(global::tryAGI.OpenAI.InputMessageResource))) as global::tryAGI.OpenAI.InputMessageResource;
         }
 
         /// <summary>
@@ -98,7 +98,7 @@ namespace tryAGI.OpenAI
         {
             return (await global::System.Text.Json.JsonSerializer.DeserializeAsync(
                 jsonStream,
-                jsonSerializerContext.Options.GetTypeInfo(typeof(global::tryAGI.OpenAI.InputMessageResource))).ConfigureAwait(false)) as global::tryAGI.OpenAI.InputMessageResource?;
+                jsonSerializerContext.Options.GetTypeInfo(typeof(global::tryAGI.OpenAI.InputMessageResource))).ConfigureAwait(false)) as global::tryAGI.OpenAI.InputMessageResource;
         }
 
         /// <summary>

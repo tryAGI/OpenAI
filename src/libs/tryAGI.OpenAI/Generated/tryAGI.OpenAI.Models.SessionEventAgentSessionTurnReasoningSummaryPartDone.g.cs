@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.turn.reasoning_summary_part.done`.<br/>
         /// Default Value: agent.session.turn.reasoning_summary_part.done
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartDoneType.AgentSessionTurnReasoningSummaryPartDone</default>
+        /// <default>"agent.session.turn.reasoning_summary_part.done"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionEventAgentSessionTurnReasoningSummaryPartDoneTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartDoneType Type { get; set; } = global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartDoneType.AgentSessionTurnReasoningSummaryPartDone;
+        public string Type { get; set; } = "agent.session.turn.reasoning_summary_part.done";
 
         /// <summary>
         /// The unique ID of the event.
@@ -69,8 +68,13 @@ namespace tryAGI.OpenAI
         /// Present as `incomplete` when summary generation was interrupted.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("status")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionEventAgentSessionTurnReasoningSummaryPartDoneStatusJsonConverter))]
-        public global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartDoneStatus? Status { get; set; }
+        public string? Status { get; set; }
+
+        /// <summary>
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("obfuscation")]
+        public string? Obfuscation { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -105,6 +109,9 @@ namespace tryAGI.OpenAI
         /// <param name="status">
         /// Present as `incomplete` when summary generation was interrupted.
         /// </param>
+        /// <param name="obfuscation">
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `agent.session.turn.reasoning_summary_part.done`.<br/>
         /// Default Value: agent.session.turn.reasoning_summary_part.done
@@ -120,8 +127,9 @@ namespace tryAGI.OpenAI
             long summaryIndex,
             global::tryAGI.OpenAI.SummaryTextResource part,
             string? turnId,
-            global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartDoneStatus? status,
-            global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartDoneType type = global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartDoneType.AgentSessionTurnReasoningSummaryPartDone)
+            string? status,
+            string? obfuscation,
+            string type = "agent.session.turn.reasoning_summary_part.done")
         {
             this.Type = type;
             this.EventId = eventId ?? throw new global::System.ArgumentNullException(nameof(eventId));
@@ -132,6 +140,7 @@ namespace tryAGI.OpenAI
             this.SummaryIndex = summaryIndex;
             this.Part = part ?? throw new global::System.ArgumentNullException(nameof(part));
             this.Status = status;
+            this.Obfuscation = obfuscation;
         }
 
         /// <summary>

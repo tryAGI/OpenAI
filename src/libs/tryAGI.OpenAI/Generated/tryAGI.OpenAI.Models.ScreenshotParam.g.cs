@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Specifies the event type. For a screenshot action, this property is always set to `screenshot`.<br/>
         /// Default Value: screenshot
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ScreenshotParamType.Screenshot</default>
+        /// <default>"screenshot"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ScreenshotParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ScreenshotParamType Type { get; set; } = global::tryAGI.OpenAI.ScreenshotParamType.Screenshot;
+        public string Type { get; set; } = "screenshot";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ScreenshotParam(
-            global::tryAGI.OpenAI.ScreenshotParamType type = global::tryAGI.OpenAI.ScreenshotParamType.Screenshot)
+            string type = "screenshot")
         {
             this.Type = type;
         }

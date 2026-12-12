@@ -18,10 +18,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `agent_message`.<br/>
         /// Default Value: agent_message
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaAgentMessageType.AgentMessage</default>
+        /// <default>"agent_message"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaAgentMessageTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaAgentMessageType Type { get; set; } = global::tryAGI.OpenAI.BetaAgentMessageType.AgentMessage;
+        public string Type { get; set; } = "agent_message";
 
         /// <summary>
         /// The unique ID of the agent message.
@@ -49,7 +48,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("content")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ContentItem7> Content { get; set; }
+        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ContentItem4> Content { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -86,9 +85,9 @@ namespace tryAGI.OpenAI
             string id,
             string author,
             string recipient,
-            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ContentItem7> content,
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ContentItem4> content,
             global::tryAGI.OpenAI.BetaAgentTag? agent,
-            global::tryAGI.OpenAI.BetaAgentMessageType type = global::tryAGI.OpenAI.BetaAgentMessageType.AgentMessage)
+            string type = "agent_message")
         {
             this.Agent = agent;
             this.Type = type;

@@ -24,10 +24,9 @@ namespace tryAGI.OpenAI
         /// The type of the function tool call output. Always `function_call_output`.<br/>
         /// Default Value: function_call_output
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.FunctionCallOutputItemParamType.FunctionCallOutput</default>
+        /// <default>"function_call_output"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.FunctionCallOutputItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.FunctionCallOutputItemParamType Type { get; set; } = global::tryAGI.OpenAI.FunctionCallOutputItemParamType.FunctionCallOutput;
+        public string Type { get; set; } = "function_call_output";
 
         /// <summary>
         /// Text, image, or file output of the function tool call.
@@ -94,7 +93,7 @@ namespace tryAGI.OpenAI
             string? @namespace,
             global::tryAGI.OpenAI.ToolCallCallerParam? caller,
             global::tryAGI.OpenAI.FunctionCallItemStatus? status,
-            global::tryAGI.OpenAI.FunctionCallOutputItemParamType type = global::tryAGI.OpenAI.FunctionCallOutputItemParamType.FunctionCallOutput)
+            string type = "function_call_output")
         {
             this.Id = id;
             this.CallId = callId;

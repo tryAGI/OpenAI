@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `programmatic_tool_calling`.<br/>
         /// Default Value: programmatic_tool_calling
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.PersistedAgentToolResourceProgrammaticToolCallingType.ProgrammaticToolCalling</default>
+        /// <default>"programmatic_tool_calling"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.PersistedAgentToolResourceProgrammaticToolCallingTypeJsonConverter))]
-        public global::tryAGI.OpenAI.PersistedAgentToolResourceProgrammaticToolCallingType Type { get; set; } = global::tryAGI.OpenAI.PersistedAgentToolResourceProgrammaticToolCallingType.ProgrammaticToolCalling;
+        public string Type { get; set; } = "programmatic_tool_calling";
 
         /// <summary>
         /// Whether tools can be called from model-generated code.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public PersistedAgentToolResourceProgrammaticToolCalling(
             bool enabled,
-            global::tryAGI.OpenAI.PersistedAgentToolResourceProgrammaticToolCallingType type = global::tryAGI.OpenAI.PersistedAgentToolResourceProgrammaticToolCallingType.ProgrammaticToolCalling)
+            string type = "programmatic_tool_calling")
         {
             this.Type = type;
             this.Enabled = enabled;

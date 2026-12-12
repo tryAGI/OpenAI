@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `close_subagent_call`.<br/>
         /// Default Value: close_subagent_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CloseSubagentCallItemResourceType.CloseSubagentCall</default>
+        /// <default>"close_subagent_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CloseSubagentCallItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CloseSubagentCallItemResourceType Type { get; set; } = global::tryAGI.OpenAI.CloseSubagentCallItemResourceType.CloseSubagentCall;
+        public string Type { get; set; } = "close_subagent_call";
 
         /// <summary>
         /// The ID of the tool call item.
@@ -90,7 +89,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.FunctionCallStatusResource status,
             string senderAgentId,
             string recipientAgentId,
-            global::tryAGI.OpenAI.CloseSubagentCallItemResourceType type = global::tryAGI.OpenAI.CloseSubagentCallItemResourceType.CloseSubagentCall)
+            string type = "close_subagent_call")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

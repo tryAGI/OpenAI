@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the event, always `response.shell_call_command.added`.<br/>
         /// Default Value: response.shell_call_command.added
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaResponseShellCallCommandAddedStreamingEventType.ResponseShellCallCommandAdded</default>
+        /// <default>"response.shell_call_command.added"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaResponseShellCallCommandAddedStreamingEventTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaResponseShellCallCommandAddedStreamingEventType Type { get; set; } = global::tryAGI.OpenAI.BetaResponseShellCallCommandAddedStreamingEventType.ResponseShellCallCommandAdded;
+        public string Type { get; set; } = "response.shell_call_command.added";
 
         /// <summary>
         /// The sequence number of the event that was emitted.
@@ -88,7 +87,7 @@ namespace tryAGI.OpenAI
             int commandIndex,
             string command,
             global::tryAGI.OpenAI.BetaAgentTag? agent,
-            global::tryAGI.OpenAI.BetaResponseShellCallCommandAddedStreamingEventType type = global::tryAGI.OpenAI.BetaResponseShellCallCommandAddedStreamingEventType.ResponseShellCallCommandAdded)
+            string type = "response.shell_call_command.added")
         {
             this.Type = type;
             this.SequenceNumber = sequenceNumber;

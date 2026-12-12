@@ -13,9 +13,9 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.BetaInputContent? InputContentTypes { get; init; }
+        public global::tryAGI.OpenAI.BetaReturnedInputContent? InputContentTypes { get; init; }
 #else
-        public global::tryAGI.OpenAI.BetaInputContent? InputContentTypes { get; }
+        public global::tryAGI.OpenAI.BetaReturnedInputContent? InputContentTypes { get; }
 #endif
 
         /// <summary>
@@ -33,7 +33,7 @@ namespace tryAGI.OpenAI
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::tryAGI.OpenAI.BetaInputContent? value)
+            out global::tryAGI.OpenAI.BetaReturnedInputContent? value)
         {
             value = InputContentTypes;
             return IsInputContentTypes;
@@ -42,7 +42,7 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public global::tryAGI.OpenAI.BetaInputContent PickInputContentTypes() => InputContentTypes is { } value
+        public global::tryAGI.OpenAI.BetaReturnedInputContent PickInputContentTypes() => InputContentTypes is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'InputContentTypes' but the value was {ToString()}.");
 
@@ -85,17 +85,17 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator BetaContent(global::tryAGI.OpenAI.BetaInputContent value) => new BetaContent((global::tryAGI.OpenAI.BetaInputContent?)value);
+        public static implicit operator BetaContent(global::tryAGI.OpenAI.BetaReturnedInputContent value) => new BetaContent((global::tryAGI.OpenAI.BetaReturnedInputContent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.BetaInputContent?(BetaContent @this) => @this.InputContentTypes;
+        public static implicit operator global::tryAGI.OpenAI.BetaReturnedInputContent?(BetaContent @this) => @this.InputContentTypes;
 
         /// <summary>
         ///
         /// </summary>
-        public BetaContent(global::tryAGI.OpenAI.BetaInputContent? value)
+        public BetaContent(global::tryAGI.OpenAI.BetaReturnedInputContent? value)
         {
             InputContentTypes = value;
         }
@@ -103,7 +103,7 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public static BetaContent FromInputContentTypes(global::tryAGI.OpenAI.BetaInputContent? value) => new BetaContent(value);
+        public static BetaContent FromInputContentTypes(global::tryAGI.OpenAI.BetaReturnedInputContent? value) => new BetaContent(value);
 
         /// <summary>
         ///
@@ -132,7 +132,7 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         public BetaContent(
-            global::tryAGI.OpenAI.BetaInputContent? inputContentTypes,
+            global::tryAGI.OpenAI.BetaReturnedInputContent? inputContentTypes,
             global::tryAGI.OpenAI.BetaOutputContent? outputContentTypes
             )
         {
@@ -168,7 +168,7 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         public TResult? Match<TResult>(
-            global::System.Func<global::tryAGI.OpenAI.BetaInputContent?, TResult>? inputContentTypes = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaReturnedInputContent?, TResult>? inputContentTypes = null,
             global::System.Func<global::tryAGI.OpenAI.BetaOutputContent?, TResult>? outputContentTypes = null,
             bool validate = true)
         {
@@ -193,7 +193,7 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         public void Match(
-            global::System.Action<global::tryAGI.OpenAI.BetaInputContent?>? inputContentTypes = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaReturnedInputContent?>? inputContentTypes = null,
 
             global::System.Action<global::tryAGI.OpenAI.BetaOutputContent?>? outputContentTypes = null,
             bool validate = true)
@@ -217,7 +217,7 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         public void Switch(
-            global::System.Action<global::tryAGI.OpenAI.BetaInputContent?>? inputContentTypes = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaReturnedInputContent?>? inputContentTypes = null,
             global::System.Action<global::tryAGI.OpenAI.BetaOutputContent?>? outputContentTypes = null,
             bool validate = true)
         {
@@ -244,7 +244,7 @@ namespace tryAGI.OpenAI
             var fields = new object?[]
             {
                 InputContentTypes,
-                typeof(global::tryAGI.OpenAI.BetaInputContent),
+                typeof(global::tryAGI.OpenAI.BetaReturnedInputContent),
                 OutputContentTypes,
                 typeof(global::tryAGI.OpenAI.BetaOutputContent),
             };
@@ -263,7 +263,7 @@ namespace tryAGI.OpenAI
         public bool Equals(BetaContent other)
         {
             return
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaInputContent?>.Default.Equals(InputContentTypes, other.InputContentTypes) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaReturnedInputContent?>.Default.Equals(InputContentTypes, other.InputContentTypes) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaOutputContent?>.Default.Equals(OutputContentTypes, other.OutputContentTypes)
                 ;
         }

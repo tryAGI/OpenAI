@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `refusal`.<br/>
         /// Default Value: refusal
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AnswerResourceRefusalType.Refusal</default>
+        /// <default>"refusal"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AnswerResourceRefusalTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AnswerResourceRefusalType Type { get; set; } = global::tryAGI.OpenAI.AnswerResourceRefusalType.Refusal;
+        public string Type { get; set; } = "refusal";
 
         /// <summary>
         ///
@@ -42,7 +41,7 @@ namespace tryAGI.OpenAI
 #endif
         public AnswerResourceRefusal(
             string? name,
-            global::tryAGI.OpenAI.AnswerResourceRefusalType type = global::tryAGI.OpenAI.AnswerResourceRefusalType.Refusal)
+            string type = "refusal")
         {
             this.Type = type;
             this.Name = name;

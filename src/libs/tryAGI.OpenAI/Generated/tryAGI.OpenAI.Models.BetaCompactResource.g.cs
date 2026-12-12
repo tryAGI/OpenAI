@@ -4,10 +4,16 @@
 namespace tryAGI.OpenAI
 {
     /// <summary>
-    /// Example: {"id":"resp_001","object":"response.compaction","output":[{"id":"msg_001","status":"completed","type":"message","role":"user","content":[{"type":"input_text","text":"Summarize our launch checklist from last week."}]},{"id":"msg_002","status":"completed","type":"message","role":"user","content":[{"type":"input_text","text":"You are performing a CONTEXT CHECKPOINT COMPACTION..."}]},{"type":"compaction","id":"cmp_001","encrypted_content":"encrypted-summary"}],"created_at":1731459200,"usage":{"input_tokens":42897,"input_tokens_details":{"cached_tokens":0,"cache_write_tokens":0},"output_tokens":12000,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":54897}}
+    /// Example: {"id":"resp_001","object":"response.compaction","safety_identifier":"compact-review-example-001","image":{"context_compression":"disabled"},"output":[{"id":"msg_001","status":"completed","type":"message","role":"user","content":[{"type":"input_text","text":"Summarize our launch checklist from last week."}]},{"id":"msg_002","status":"completed","type":"message","role":"user","content":[{"type":"input_text","text":"You are performing a CONTEXT CHECKPOINT COMPACTION..."}]},{"type":"compaction","id":"cmp_001","encrypted_content":"encrypted-summary"}],"created_at":1731459200,"usage":{"input_tokens":42897,"input_tokens_details":{"cached_tokens":0,"cache_write_tokens":0},"output_tokens":12000,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":54897}}
     /// </summary>
     public sealed partial class BetaCompactResource
     {
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("image")]
+        public global::tryAGI.OpenAI.BetaResolvedImageOptions? Image { get; set; }
+
         /// <summary>
         /// The unique identifier for the compacted response.
         /// </summary>
@@ -19,10 +25,15 @@ namespace tryAGI.OpenAI
         /// The object type. Always `response.compaction`.<br/>
         /// Default Value: response.compaction
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaCompactResourceObject.ResponseCompaction</default>
+        /// <default>"response.compaction"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaCompactResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.BetaCompactResourceObject Object { get; set; } = global::tryAGI.OpenAI.BetaCompactResourceObject.ResponseCompaction;
+        public string Object { get; set; } = "response.compaction";
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("safety_identifier")]
+        public string? SafetyIdentifier { get; set; }
 
         /// <summary>
         /// The compacted list of output items.
@@ -37,6 +48,12 @@ namespace tryAGI.OpenAI
         [global::System.Text.Json.Serialization.JsonPropertyName("created_at")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required int CreatedAt { get; set; }
+
+        /// <summary>
+        /// The service tier used for compaction, when reported.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("service_tier")]
+        public string? ServiceTier { get; set; }
 
         /// <summary>
         /// Token accounting for the compaction pass, including cached, reasoning, and total tokens.
@@ -66,6 +83,11 @@ namespace tryAGI.OpenAI
         /// <param name="usage">
         /// Token accounting for the compaction pass, including cached, reasoning, and total tokens.
         /// </param>
+        /// <param name="image"></param>
+        /// <param name="safetyIdentifier"></param>
+        /// <param name="serviceTier">
+        /// The service tier used for compaction, when reported.
+        /// </param>
         /// <param name="object">
         /// The object type. Always `response.compaction`.<br/>
         /// Default Value: response.compaction
@@ -78,12 +100,18 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaItemField> output,
             int createdAt,
             global::tryAGI.OpenAI.BetaResponseUsage usage,
-            global::tryAGI.OpenAI.BetaCompactResourceObject @object = global::tryAGI.OpenAI.BetaCompactResourceObject.ResponseCompaction)
+            global::tryAGI.OpenAI.BetaResolvedImageOptions? image,
+            string? safetyIdentifier,
+            string? serviceTier,
+            string @object = "response.compaction")
         {
+            this.Image = image;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;
+            this.SafetyIdentifier = safetyIdentifier;
             this.Output = output ?? throw new global::System.ArgumentNullException(nameof(output));
             this.CreatedAt = createdAt;
+            this.ServiceTier = serviceTier;
             this.Usage = usage ?? throw new global::System.ArgumentNullException(nameof(usage));
         }
 

@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: input_text
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DecisionInputTextType.InputText</default>
+        /// <default>"input_text"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DecisionInputTextTypeJsonConverter))]
-        public global::tryAGI.OpenAI.DecisionInputTextType Type { get; set; } = global::tryAGI.OpenAI.DecisionInputTextType.InputText;
+        public string Type { get; set; } = "input_text";
 
         /// <summary>
         ///
@@ -51,7 +50,7 @@ namespace tryAGI.OpenAI
         public DecisionInputText(
             string text,
             global::tryAGI.OpenAI.DecisionInputTextPromptCacheBreakpoint? promptCacheBreakpoint,
-            global::tryAGI.OpenAI.DecisionInputTextType type = global::tryAGI.OpenAI.DecisionInputTextType.InputText)
+            string type = "input_text")
         {
             this.Type = type;
             this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));

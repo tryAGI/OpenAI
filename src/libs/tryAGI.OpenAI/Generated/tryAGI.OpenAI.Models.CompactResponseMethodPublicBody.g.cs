@@ -9,7 +9,7 @@ namespace tryAGI.OpenAI
     public sealed partial class CompactResponseMethodPublicBody
     {
         /// <summary>
-        /// Model ID used to generate the response, like `gpt-6-astra`. OpenAI offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models) to browse and compare available models.
+        /// Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models) to browse and compare available models.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("model")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ModelIdsCompactionJsonConverter))]
@@ -19,7 +19,7 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("input")]
-        public global::tryAGI.OpenAI.OneOf<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputItem>>? Input { get; set; }
+        public global::tryAGI.OpenAI.InputParam? Input { get; set; }
 
         /// <summary>
         ///
@@ -32,6 +32,30 @@ namespace tryAGI.OpenAI
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("instructions")]
         public string? Instructions { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("safety_identifier")]
+        public string? SafetyIdentifier { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
+        public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.Tool>? Tools { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("reasoning")]
+        public global::tryAGI.OpenAI.Reasoning? Reasoning { get; set; }
+
+        /// <summary>
+        /// Request level image options.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("image")]
+        public global::tryAGI.OpenAI.ImageOptionsParam? Image { get; set; }
 
         /// <summary>
         ///
@@ -55,7 +79,7 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("service_tier")]
-        public global::tryAGI.OpenAI.ServiceTierEnum2? ServiceTier { get; set; }
+        public global::tryAGI.OpenAI.ServiceTierEnum? ServiceTier { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -67,11 +91,17 @@ namespace tryAGI.OpenAI
         /// Initializes a new instance of the <see cref="CompactResponseMethodPublicBody" /> class.
         /// </summary>
         /// <param name="model">
-        /// Model ID used to generate the response, like `gpt-6-astra`. OpenAI offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models) to browse and compare available models.
+        /// Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models) to browse and compare available models.
         /// </param>
         /// <param name="input"></param>
         /// <param name="previousResponseId"></param>
         /// <param name="instructions"></param>
+        /// <param name="safetyIdentifier"></param>
+        /// <param name="tools"></param>
+        /// <param name="reasoning"></param>
+        /// <param name="image">
+        /// Request level image options.
+        /// </param>
         /// <param name="promptCacheKey"></param>
         /// <param name="promptCacheRetention"></param>
         /// <param name="promptCacheOptions"></param>
@@ -81,18 +111,26 @@ namespace tryAGI.OpenAI
 #endif
         public CompactResponseMethodPublicBody(
             global::tryAGI.OpenAI.ModelIdsCompaction? model,
-            global::tryAGI.OpenAI.OneOf<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputItem>>? input,
+            global::tryAGI.OpenAI.InputParam? input,
             string? previousResponseId,
             string? instructions,
+            string? safetyIdentifier,
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.Tool>? tools,
+            global::tryAGI.OpenAI.Reasoning? reasoning,
+            global::tryAGI.OpenAI.ImageOptionsParam? image,
             string? promptCacheKey,
             global::tryAGI.OpenAI.PromptCacheRetentionEnum? promptCacheRetention,
             global::tryAGI.OpenAI.PromptCacheOptionsParam? promptCacheOptions,
-            global::tryAGI.OpenAI.ServiceTierEnum2? serviceTier)
+            global::tryAGI.OpenAI.ServiceTierEnum? serviceTier)
         {
             this.Model = model;
             this.Input = input;
             this.PreviousResponseId = previousResponseId;
             this.Instructions = instructions;
+            this.SafetyIdentifier = safetyIdentifier;
+            this.Tools = tools;
+            this.Reasoning = reasoning;
+            this.Image = image;
             this.PromptCacheKey = promptCacheKey;
             this.PromptCacheRetention = promptCacheRetention;
             this.PromptCacheOptions = promptCacheOptions;

@@ -7,7 +7,11 @@ namespace tryAGI.OpenAI
     /// <summary>
     /// Client event for creating a response over a persistent WebSocket connection.<br/>
     /// This payload uses the same top-level fields as `POST /v1/responses`, plus<br/>
-    /// WebSocket-only envelope metadata.<br/>
+    /// WebSocket-only envelope metadata and content buffer references in user messages.<br/>
+    /// A referenced buffer must belong to this connection and lane. The server consumes<br/>
+    /// it once when accepting the request; no separate commit event is needed.<br/>
+    /// Do not automatically resend a request after an error or connection loss when<br/>
+    /// acceptance is uncertain.<br/>
     /// Notes:<br/>
     /// - `stream` is implicit over WebSocket and should not be sent.<br/>
     /// - `background` is not supported over WebSocket.<br/>
@@ -56,38 +60,75 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.BetaCreateResponse? BetaCreateResponse { get; init; }
+        public global::tryAGI.OpenAI.BetaCreateResponseProperties? Properties { get; init; }
 #else
-        public global::tryAGI.OpenAI.BetaCreateResponse? BetaCreateResponse { get; }
+        public global::tryAGI.OpenAI.BetaCreateResponseProperties? Properties { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(BetaCreateResponse))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Properties))]
 #endif
-        public bool IsBetaCreateResponse => BetaCreateResponse != null;
+        public bool IsProperties => Properties != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickBetaCreateResponse(
+        public bool TryPickProperties(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::tryAGI.OpenAI.BetaCreateResponse? value)
+            out global::tryAGI.OpenAI.BetaCreateResponseProperties? value)
         {
-            value = BetaCreateResponse;
-            return IsBetaCreateResponse;
+            value = Properties;
+            return IsProperties;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::tryAGI.OpenAI.BetaCreateResponse PickBetaCreateResponse() => BetaCreateResponse is { } value
+        public global::tryAGI.OpenAI.BetaCreateResponseProperties PickProperties() => Properties is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'BetaCreateResponse' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Properties' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3? BetaResponsesClientEventResponseCreateVariant3 { get; init; }
+#else
+        public global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3? BetaResponsesClientEventResponseCreateVariant3 { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(BetaResponsesClientEventResponseCreateVariant3))]
+#endif
+        public bool IsBetaResponsesClientEventResponseCreateVariant3 => BetaResponsesClientEventResponseCreateVariant3 != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickBetaResponsesClientEventResponseCreateVariant3(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3? value)
+        {
+            value = BetaResponsesClientEventResponseCreateVariant3;
+            return IsBetaResponsesClientEventResponseCreateVariant3;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3 PickBetaResponsesClientEventResponseCreateVariant3() => BetaResponsesClientEventResponseCreateVariant3 is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'BetaResponsesClientEventResponseCreateVariant3' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -114,43 +155,69 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator BetaResponsesClientEventResponseCreate(global::tryAGI.OpenAI.BetaCreateResponse value) => new BetaResponsesClientEventResponseCreate((global::tryAGI.OpenAI.BetaCreateResponse?)value);
+        public static implicit operator BetaResponsesClientEventResponseCreate(global::tryAGI.OpenAI.BetaCreateResponseProperties value) => new BetaResponsesClientEventResponseCreate((global::tryAGI.OpenAI.BetaCreateResponseProperties?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.BetaCreateResponse?(BetaResponsesClientEventResponseCreate @this) => @this.BetaCreateResponse;
+        public static implicit operator global::tryAGI.OpenAI.BetaCreateResponseProperties?(BetaResponsesClientEventResponseCreate @this) => @this.Properties;
 
         /// <summary>
         ///
         /// </summary>
-        public BetaResponsesClientEventResponseCreate(global::tryAGI.OpenAI.BetaCreateResponse? value)
+        public BetaResponsesClientEventResponseCreate(global::tryAGI.OpenAI.BetaCreateResponseProperties? value)
         {
-            BetaCreateResponse = value;
+            Properties = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public static BetaResponsesClientEventResponseCreate FromBetaCreateResponse(global::tryAGI.OpenAI.BetaCreateResponse? value) => new BetaResponsesClientEventResponseCreate(value);
+        public static BetaResponsesClientEventResponseCreate FromProperties(global::tryAGI.OpenAI.BetaCreateResponseProperties? value) => new BetaResponsesClientEventResponseCreate(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator BetaResponsesClientEventResponseCreate(global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3 value) => new BetaResponsesClientEventResponseCreate((global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3?(BetaResponsesClientEventResponseCreate @this) => @this.BetaResponsesClientEventResponseCreateVariant3;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaResponsesClientEventResponseCreate(global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3? value)
+        {
+            BetaResponsesClientEventResponseCreateVariant3 = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaResponsesClientEventResponseCreate FromBetaResponsesClientEventResponseCreateVariant3(global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3? value) => new BetaResponsesClientEventResponseCreate(value);
 
         /// <summary>
         ///
         /// </summary>
         public BetaResponsesClientEventResponseCreate(
             global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant1? betaResponsesClientEventResponseCreateVariant1,
-            global::tryAGI.OpenAI.BetaCreateResponse? betaCreateResponse
+            global::tryAGI.OpenAI.BetaCreateResponseProperties? properties,
+            global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3? betaResponsesClientEventResponseCreateVariant3
             )
         {
             BetaResponsesClientEventResponseCreateVariant1 = betaResponsesClientEventResponseCreateVariant1;
-            BetaCreateResponse = betaCreateResponse;
+            Properties = properties;
+            BetaResponsesClientEventResponseCreateVariant3 = betaResponsesClientEventResponseCreateVariant3;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
-            BetaCreateResponse as object ??
+            BetaResponsesClientEventResponseCreateVariant3 as object ??
+            Properties as object ??
             BetaResponsesClientEventResponseCreateVariant1 as object
             ;
 
@@ -159,7 +226,8 @@ namespace tryAGI.OpenAI
         /// </summary>
         public override string? ToString() =>
             BetaResponsesClientEventResponseCreateVariant1?.ToString() ??
-            BetaCreateResponse?.ToString()
+            Properties?.ToString() ??
+            BetaResponsesClientEventResponseCreateVariant3?.ToString()
             ;
 
         /// <summary>
@@ -167,7 +235,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsBetaResponsesClientEventResponseCreateVariant1 && IsBetaCreateResponse;
+            return IsBetaResponsesClientEventResponseCreateVariant1 && IsProperties && IsBetaResponsesClientEventResponseCreateVariant3;
         }
 
         /// <summary>
@@ -175,7 +243,8 @@ namespace tryAGI.OpenAI
         /// </summary>
         public TResult? Match<TResult>(
             global::System.Func<global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant1, TResult>? betaResponsesClientEventResponseCreateVariant1 = null,
-            global::System.Func<global::tryAGI.OpenAI.BetaCreateResponse?, TResult>? betaCreateResponse = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaCreateResponseProperties?, TResult>? properties = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3, TResult>? betaResponsesClientEventResponseCreateVariant3 = null,
             bool validate = true)
         {
             if (validate)
@@ -187,9 +256,13 @@ namespace tryAGI.OpenAI
             {
                 return betaResponsesClientEventResponseCreateVariant1(__value0);
             }
-            else if (BetaCreateResponse is { } __value1 && betaCreateResponse != null)
+            else if (Properties is { } __value1 && properties != null)
             {
-                return betaCreateResponse(__value1);
+                return properties(__value1);
+            }
+            else if (BetaResponsesClientEventResponseCreateVariant3 is { } __value2 && betaResponsesClientEventResponseCreateVariant3 != null)
+            {
+                return betaResponsesClientEventResponseCreateVariant3(__value2);
             }
 
             return default(TResult);
@@ -201,7 +274,9 @@ namespace tryAGI.OpenAI
         public void Match(
             global::System.Action<global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant1>? betaResponsesClientEventResponseCreateVariant1 = null,
 
-            global::System.Action<global::tryAGI.OpenAI.BetaCreateResponse?>? betaCreateResponse = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaCreateResponseProperties?>? properties = null,
+
+            global::System.Action<global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3>? betaResponsesClientEventResponseCreateVariant3 = null,
             bool validate = true)
         {
             if (validate)
@@ -213,9 +288,13 @@ namespace tryAGI.OpenAI
             {
                 betaResponsesClientEventResponseCreateVariant1?.Invoke(__value0);
             }
-            else if (BetaCreateResponse is { } __value1)
+            else if (Properties is { } __value1)
             {
-                betaCreateResponse?.Invoke(__value1);
+                properties?.Invoke(__value1);
+            }
+            else if (BetaResponsesClientEventResponseCreateVariant3 is { } __value2)
+            {
+                betaResponsesClientEventResponseCreateVariant3?.Invoke(__value2);
             }
         }
 
@@ -224,7 +303,8 @@ namespace tryAGI.OpenAI
         /// </summary>
         public void Switch(
             global::System.Action<global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant1>? betaResponsesClientEventResponseCreateVariant1 = null,
-            global::System.Action<global::tryAGI.OpenAI.BetaCreateResponse?>? betaCreateResponse = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaCreateResponseProperties?>? properties = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3>? betaResponsesClientEventResponseCreateVariant3 = null,
             bool validate = true)
         {
             if (validate)
@@ -236,9 +316,13 @@ namespace tryAGI.OpenAI
             {
                 betaResponsesClientEventResponseCreateVariant1?.Invoke(__value0);
             }
-            else if (BetaCreateResponse is { } __value1)
+            else if (Properties is { } __value1)
             {
-                betaCreateResponse?.Invoke(__value1);
+                properties?.Invoke(__value1);
+            }
+            else if (BetaResponsesClientEventResponseCreateVariant3 is { } __value2)
+            {
+                betaResponsesClientEventResponseCreateVariant3?.Invoke(__value2);
             }
         }
 
@@ -251,8 +335,10 @@ namespace tryAGI.OpenAI
             {
                 BetaResponsesClientEventResponseCreateVariant1,
                 typeof(global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant1),
-                BetaCreateResponse,
-                typeof(global::tryAGI.OpenAI.BetaCreateResponse),
+                Properties,
+                typeof(global::tryAGI.OpenAI.BetaCreateResponseProperties),
+                BetaResponsesClientEventResponseCreateVariant3,
+                typeof(global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -270,7 +356,8 @@ namespace tryAGI.OpenAI
         {
             return
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant1?>.Default.Equals(BetaResponsesClientEventResponseCreateVariant1, other.BetaResponsesClientEventResponseCreateVariant1) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaCreateResponse?>.Default.Equals(BetaCreateResponse, other.BetaCreateResponse)
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaCreateResponseProperties?>.Default.Equals(Properties, other.Properties) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreateVariant3?>.Default.Equals(BetaResponsesClientEventResponseCreateVariant3, other.BetaResponsesClientEventResponseCreateVariant3)
                 ;
         }
 

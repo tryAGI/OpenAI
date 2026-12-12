@@ -76,7 +76,7 @@ in between model turns, not while a response is in progress.
 ",
     };
 
-    private static Option<global::tryAGI.OpenAI.OneOf<global::tryAGI.OpenAI.RealtimeSessionCreateRequestTracingEnum?, global::tryAGI.OpenAI.RealtimeSessionCreateRequestTracingEnum2>?> Tracing { get; } = new(
+    private static Option<global::tryAGI.OpenAI.OneOf<string, global::tryAGI.OpenAI.RealtimeSessionCreateRequestTracing>?> Tracing { get; } = new(
         name: @"--tracing")
     {
         Description = @"Configuration options for tracing. Set to null to disable tracing. Once
@@ -117,7 +117,7 @@ specify a function.
 ",
     };
 
-    private static Option<global::tryAGI.OpenAI.OneOf<int?, global::tryAGI.OpenAI.RealtimeSessionCreateRequestMaxResponseOutputTokens?>?> MaxResponseOutputTokens { get; } = new(
+    private static Option<global::tryAGI.OpenAI.OneOf<int?, string>?> MaxResponseOutputTokens { get; } = new(
         name: @"--max-response-output-tokens")
     {
         Description = @"Maximum number of output tokens for a single assistant response,
@@ -139,7 +139,6 @@ Truncation will reduce the number of cached tokens on the next turn (busting the
 Truncation can be disabled entirely, which means the server will never truncate but would instead return an error if the conversation exceeds the model's input token limit.
 ",
     };
-    private static readonly PromptVariant1OptionSet PromptOptions = PromptVariant1OptionSet.Create(@"prompt");
       private static Option<string?> Input { get; } = new(@"--input")
       {
           Description = "Load request JSON from a file path, '-' for stdin, or an inline JSON object/array string.",
@@ -206,8 +205,7 @@ Returns the created Realtime session object, plus an ephemeral key.
                         command.Options.Add(ToolChoice);
                         command.Options.Add(Temperature);
                         command.Options.Add(MaxResponseOutputTokens);
-                        command.Options.Add(Truncation);                        command.Options.Add(PromptOptions.Id);
-                        command.Options.Add(PromptOptions.Version);
+                        command.Options.Add(Truncation);
           command.Options.Add(Input);
           command.Options.Add(RequestJson);
           command.Options.Add(RequestFile);
@@ -248,19 +246,6 @@ Returns the created Realtime session object, plus an ephemeral key.
                         var temperature = CliRuntime.WasSpecified(parseResult, Temperature) ? parseResult.GetValue(Temperature) : (__requestBase is { } __TemperatureBaseValue ? __TemperatureBaseValue.Temperature : default);
                         var maxResponseOutputTokens = CliRuntime.WasSpecified(parseResult, MaxResponseOutputTokens) ? parseResult.GetValue(MaxResponseOutputTokens) : (__requestBase is { } __MaxResponseOutputTokensBaseValue ? __MaxResponseOutputTokensBaseValue.MaxResponseOutputTokens : default);
                         var truncation = CliRuntime.WasSpecified(parseResult, Truncation) ? parseResult.GetValue(Truncation) : (__requestBase is { } __TruncationBaseValue ? __TruncationBaseValue.Truncation : default);
-
-                        var __PromptBase = __requestBase is { } __PromptBaseValue ? __PromptBaseValue.Prompt : default;                        var promptId = parseResult.GetValue(PromptOptions.Id);
-                        var promptVersion = CliRuntime.WasSpecified(parseResult, PromptOptions.Version) ? parseResult.GetValue(PromptOptions.Version) : (__PromptBase is { } __PromptversionBaseValue ? __PromptversionBaseValue.Version : default);
-                        var __PromptSpecified = CliRuntime.WasSpecified(parseResult, PromptOptions.Id) || CliRuntime.WasSpecified(parseResult, PromptOptions.Version);
-                        var prompt =
-                            __PromptSpecified || __PromptBase is not null
-                                ? new global::tryAGI.OpenAI.PromptVariant1
-                                {
-	                                Id = promptId!,
-                                Version = promptVersion,
-
-                                }
-                                : __PromptBase;
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
 
 
@@ -280,7 +265,6 @@ Returns the created Realtime session object, plus an ephemeral key.
                                     temperature: temperature,
                                     maxResponseOutputTokens: maxResponseOutputTokens,
                                     truncation: truncation,
-                                    prompt: prompt,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
 
 

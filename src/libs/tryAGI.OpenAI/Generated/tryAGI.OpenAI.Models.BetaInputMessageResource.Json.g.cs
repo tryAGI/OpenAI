@@ -2,7 +2,7 @@
 
 namespace tryAGI.OpenAI
 {
-    public readonly partial struct BetaInputMessageResource
+    public sealed partial class BetaInputMessageResource
     {
         /// <summary>
         /// Serializes the current instance to a JSON string using the provided JsonSerializerContext.
@@ -52,7 +52,7 @@ namespace tryAGI.OpenAI
         {
             return global::System.Text.Json.JsonSerializer.Deserialize(
                 json,
-                jsonSerializerContext.Options.GetTypeInfo(typeof(global::tryAGI.OpenAI.BetaInputMessageResource))) as global::tryAGI.OpenAI.BetaInputMessageResource?;
+                jsonSerializerContext.Options.GetTypeInfo(typeof(global::tryAGI.OpenAI.BetaInputMessageResource))) as global::tryAGI.OpenAI.BetaInputMessageResource;
         }
 
         /// <summary>
@@ -98,7 +98,7 @@ namespace tryAGI.OpenAI
         {
             return (await global::System.Text.Json.JsonSerializer.DeserializeAsync(
                 jsonStream,
-                jsonSerializerContext.Options.GetTypeInfo(typeof(global::tryAGI.OpenAI.BetaInputMessageResource))).ConfigureAwait(false)) as global::tryAGI.OpenAI.BetaInputMessageResource?;
+                jsonSerializerContext.Options.GetTypeInfo(typeof(global::tryAGI.OpenAI.BetaInputMessageResource))).ConfigureAwait(false)) as global::tryAGI.OpenAI.BetaInputMessageResource;
         }
 
         /// <summary>

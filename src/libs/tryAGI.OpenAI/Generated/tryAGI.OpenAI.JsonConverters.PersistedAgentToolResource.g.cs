@@ -71,6 +71,20 @@ namespace tryAGI.OpenAI.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.PersistedAgentToolResourceAutomations)}");
                 automations = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::tryAGI.OpenAI.PersistedAgentToolResourceMemory? memory = default;
+            if (discriminator?.Type == global::tryAGI.OpenAI.PersistedAgentToolResourceDiscriminatorType.Memory)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.PersistedAgentToolResourceMemory), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.PersistedAgentToolResourceMemory> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.PersistedAgentToolResourceMemory)}");
+                memory = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::tryAGI.OpenAI.PersistedAgentToolResourceHistory? history = default;
+            if (discriminator?.Type == global::tryAGI.OpenAI.PersistedAgentToolResourceDiscriminatorType.History)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.PersistedAgentToolResourceHistory), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.PersistedAgentToolResourceHistory> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.PersistedAgentToolResourceHistory)}");
+                history = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
 
             var __value = new global::tryAGI.OpenAI.PersistedAgentToolResource(
                 discriminator?.Type,
@@ -86,7 +100,11 @@ namespace tryAGI.OpenAI.JsonConverters
 
                 computerUse,
 
-                automations
+                automations,
+
+                memory,
+
+                history
                 );
 
             return __value;
@@ -143,6 +161,18 @@ namespace tryAGI.OpenAI.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.PersistedAgentToolResourceAutomations), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.PersistedAgentToolResourceAutomations?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.PersistedAgentToolResourceAutomations).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickAutomations(), typeInfo);
+            }
+            else if (value.IsMemory)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.PersistedAgentToolResourceMemory), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.PersistedAgentToolResourceMemory?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.PersistedAgentToolResourceMemory).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMemory(), typeInfo);
+            }
+            else if (value.IsHistory)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.PersistedAgentToolResourceHistory), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.PersistedAgentToolResourceHistory?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.PersistedAgentToolResourceHistory).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickHistory(), typeInfo);
             }
         }
     }

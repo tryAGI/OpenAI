@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the computer tool. Always `computer`.<br/>
         /// Default Value: computer
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaComputerToolType.Computer</default>
+        /// <default>"computer"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaComputerToolTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaComputerToolType Type { get; set; } = global::tryAGI.OpenAI.BetaComputerToolType.Computer;
+        public string Type { get; set; } = "computer";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaComputerTool(
-            global::tryAGI.OpenAI.BetaComputerToolType type = global::tryAGI.OpenAI.BetaComputerToolType.Computer)
+            string type = "computer")
         {
             this.Type = type;
         }

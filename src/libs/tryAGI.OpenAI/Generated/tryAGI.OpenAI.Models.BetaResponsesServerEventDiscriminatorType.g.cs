@@ -11,6 +11,18 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        ContentPartBufferAppended,
+        /// <summary>
+        ///
+        /// </summary>
+        ContentPartBufferCreated,
+        /// <summary>
+        ///
+        /// </summary>
+        ContentPartBufferDeleted,
+        /// <summary>
+        ///
+        /// </summary>
         Error,
         /// <summary>
         ///
@@ -46,6 +58,9 @@ namespace tryAGI.OpenAI
         {
             return value switch
             {
+                BetaResponsesServerEventDiscriminatorType.ContentPartBufferAppended => "content_part_buffer.appended",
+                BetaResponsesServerEventDiscriminatorType.ContentPartBufferCreated => "content_part_buffer.created",
+                BetaResponsesServerEventDiscriminatorType.ContentPartBufferDeleted => "content_part_buffer.deleted",
                 BetaResponsesServerEventDiscriminatorType.Error => "error",
                 BetaResponsesServerEventDiscriminatorType.ResponseInjectCreated => "response.inject.created",
                 BetaResponsesServerEventDiscriminatorType.ResponseInjectFailed => "response.inject.failed",
@@ -62,6 +77,9 @@ namespace tryAGI.OpenAI
         {
             return value switch
             {
+                "content_part_buffer.appended" => BetaResponsesServerEventDiscriminatorType.ContentPartBufferAppended,
+                "content_part_buffer.created" => BetaResponsesServerEventDiscriminatorType.ContentPartBufferCreated,
+                "content_part_buffer.deleted" => BetaResponsesServerEventDiscriminatorType.ContentPartBufferDeleted,
                 "error" => BetaResponsesServerEventDiscriminatorType.Error,
                 "response.inject.created" => BetaResponsesServerEventDiscriminatorType.ResponseInjectCreated,
                 "response.inject.failed" => BetaResponsesServerEventDiscriminatorType.ResponseInjectFailed,

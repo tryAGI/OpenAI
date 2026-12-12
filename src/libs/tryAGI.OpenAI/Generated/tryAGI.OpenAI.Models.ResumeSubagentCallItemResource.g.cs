@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `resume_subagent_call`.<br/>
         /// Default Value: resume_subagent_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ResumeSubagentCallItemResourceType.ResumeSubagentCall</default>
+        /// <default>"resume_subagent_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ResumeSubagentCallItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ResumeSubagentCallItemResourceType Type { get; set; } = global::tryAGI.OpenAI.ResumeSubagentCallItemResourceType.ResumeSubagentCall;
+        public string Type { get; set; } = "resume_subagent_call";
 
         /// <summary>
         /// The ID of the tool call item.
@@ -90,7 +89,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.FunctionCallStatusResource status,
             string senderAgentId,
             string recipientAgentId,
-            global::tryAGI.OpenAI.ResumeSubagentCallItemResourceType type = global::tryAGI.OpenAI.ResumeSubagentCallItemResourceType.ResumeSubagentCall)
+            string type = "resume_subagent_call")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

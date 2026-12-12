@@ -21,10 +21,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `program_output`.<br/>
         /// Default Value: program_output
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ProgramOutputItemParamType.ProgramOutput</default>
+        /// <default>"program_output"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ProgramOutputItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ProgramOutputItemParamType Type { get; set; } = global::tryAGI.OpenAI.ProgramOutputItemParamType.ProgramOutput;
+        public string Type { get; set; } = "program_output";
 
         /// <summary>
         /// The call ID of the program item.
@@ -82,7 +81,7 @@ namespace tryAGI.OpenAI
             string callId,
             string result,
             global::tryAGI.OpenAI.ProgramOutputItemStatus status,
-            global::tryAGI.OpenAI.ProgramOutputItemParamType type = global::tryAGI.OpenAI.ProgramOutputItemParamType.ProgramOutput)
+            string type = "program_output")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Type = type;

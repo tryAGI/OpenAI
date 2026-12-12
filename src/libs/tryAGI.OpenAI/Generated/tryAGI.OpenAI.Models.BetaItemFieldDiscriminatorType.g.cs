@@ -63,14 +63,6 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        LocalShellCall,
-        /// <summary>
-        ///
-        /// </summary>
-        LocalShellCallOutput,
-        /// <summary>
-        ///
-        /// </summary>
         McpApprovalRequest,
         /// <summary>
         ///
@@ -155,8 +147,6 @@ namespace tryAGI.OpenAI
                 BetaItemFieldDiscriminatorType.FunctionCall => "function_call",
                 BetaItemFieldDiscriminatorType.FunctionCallOutput => "function_call_output",
                 BetaItemFieldDiscriminatorType.ImageGenerationCall => "image_generation_call",
-                BetaItemFieldDiscriminatorType.LocalShellCall => "local_shell_call",
-                BetaItemFieldDiscriminatorType.LocalShellCallOutput => "local_shell_call_output",
                 BetaItemFieldDiscriminatorType.McpApprovalRequest => "mcp_approval_request",
                 BetaItemFieldDiscriminatorType.McpApprovalResponse => "mcp_approval_response",
                 BetaItemFieldDiscriminatorType.McpCall => "mcp_call",
@@ -195,8 +185,6 @@ namespace tryAGI.OpenAI
                 "function_call" => BetaItemFieldDiscriminatorType.FunctionCall,
                 "function_call_output" => BetaItemFieldDiscriminatorType.FunctionCallOutput,
                 "image_generation_call" => BetaItemFieldDiscriminatorType.ImageGenerationCall,
-                "local_shell_call" => BetaItemFieldDiscriminatorType.LocalShellCall,
-                "local_shell_call_output" => BetaItemFieldDiscriminatorType.LocalShellCallOutput,
                 "mcp_approval_request" => BetaItemFieldDiscriminatorType.McpApprovalRequest,
                 "mcp_approval_response" => BetaItemFieldDiscriminatorType.McpApprovalResponse,
                 "mcp_call" => BetaItemFieldDiscriminatorType.McpCall,

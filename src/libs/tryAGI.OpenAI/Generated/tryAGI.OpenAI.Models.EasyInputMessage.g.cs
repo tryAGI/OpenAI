@@ -22,7 +22,7 @@ namespace tryAGI.OpenAI
         public required global::tryAGI.OpenAI.EasyInputMessageRole Role { get; set; }
 
         /// <summary>
-        /// Text, image, or audio input to the model, used to generate a response.<br/>
+        /// Text, image, or file input to the model, used to generate a response.<br/>
         /// Can also contain previous assistant responses.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("content")]
@@ -40,8 +40,7 @@ namespace tryAGI.OpenAI
         /// The type of the message input. Always `message`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.EasyInputMessageTypeJsonConverter))]
-        public global::tryAGI.OpenAI.EasyInputMessageType? Type { get; set; }
+        public string? Type { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -57,7 +56,7 @@ namespace tryAGI.OpenAI
         /// `developer`.
         /// </param>
         /// <param name="content">
-        /// Text, image, or audio input to the model, used to generate a response.<br/>
+        /// Text, image, or file input to the model, used to generate a response.<br/>
         /// Can also contain previous assistant responses.
         /// </param>
         /// <param name="phase"></param>
@@ -71,7 +70,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.EasyInputMessageRole role,
             global::tryAGI.OpenAI.OneOf<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputContent>> content,
             global::tryAGI.OpenAI.MessagePhase? phase,
-            global::tryAGI.OpenAI.EasyInputMessageType? type)
+            string? type)
         {
             this.Role = role;
             this.Content = content;

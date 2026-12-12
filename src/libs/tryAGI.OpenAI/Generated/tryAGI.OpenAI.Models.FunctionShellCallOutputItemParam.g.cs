@@ -31,10 +31,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `shell_call_output`.<br/>
         /// Default Value: shell_call_output
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.FunctionShellCallOutputItemParamType.ShellCallOutput</default>
+        /// <default>"shell_call_output"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.FunctionShellCallOutputItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.FunctionShellCallOutputItemParamType Type { get; set; } = global::tryAGI.OpenAI.FunctionShellCallOutputItemParamType.ShellCallOutput;
+        public string Type { get; set; } = "shell_call_output";
 
         /// <summary>
         /// Captured chunks of stdout and stderr output, along with their associated outcomes.
@@ -88,7 +87,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.ToolCallCallerParam? caller,
             global::tryAGI.OpenAI.FunctionShellCallItemStatus? status,
             int? maxOutputLength,
-            global::tryAGI.OpenAI.FunctionShellCallOutputItemParamType type = global::tryAGI.OpenAI.FunctionShellCallOutputItemParamType.ShellCallOutput)
+            string type = "shell_call_output")
         {
             this.Id = id;
             this.CallId = callId ?? throw new global::System.ArgumentNullException(nameof(callId));

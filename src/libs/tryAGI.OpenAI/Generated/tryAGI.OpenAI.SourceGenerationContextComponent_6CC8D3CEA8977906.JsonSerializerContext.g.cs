@@ -9,7 +9,7 @@ namespace tryAGI.OpenAI
         internal static readonly global::tryAGI.OpenAI.SourceGenerationContextMetadataScope MetadataScope = new(
                 new SharedMetadataResolver(),
                 new global::System.Func<global::tryAGI.OpenAI.SourceGenerationContextMetadataScope>[] {
-                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_05BF36C073875770.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_2116D34E9EA24764.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_2CB339B04725752E.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_35153BC742C70D83.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_3A4845214B4505E4.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_473287F8298DBA71.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_7D8B9A0A99AACDD2.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_8CE4F6454CE3AB07.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_A5F67AE7ACA6C11B.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_FD87951FB4C7FF61.MetadataScope,
+                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_05BF36C073875770.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_2CB339B04725752E.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_35153BC742C70D83.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_3A4845214B4505E4.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_473287F8298DBA71.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_7D8B9A0A99AACDD2.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_8CE4F6454CE3AB07.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_A5F67AE7ACA6C11B.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_FD87951FB4C7FF61.MetadataScope,
                 }, ContributeConverters);
         internal static global::System.Text.Json.Serialization.JsonSerializerContext Default => MetadataScope.Default;
 
@@ -31,7 +31,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.EnvironmentResourceOpenaiHosted))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0131.Create_EnvironmentResourceOpenaiHosted(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0114.Create_EnvironmentResourceOpenaiHosted(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

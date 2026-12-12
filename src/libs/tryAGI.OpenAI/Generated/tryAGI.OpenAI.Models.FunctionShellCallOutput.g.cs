@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the shell call output. Always `shell_call_output`.<br/>
         /// Default Value: shell_call_output
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.FunctionShellCallOutputType.ShellCallOutput</default>
+        /// <default>"shell_call_output"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.FunctionShellCallOutputTypeJsonConverter))]
-        public global::tryAGI.OpenAI.FunctionShellCallOutputType Type { get; set; } = global::tryAGI.OpenAI.FunctionShellCallOutputType.ShellCallOutput;
+        public string Type { get; set; } = "shell_call_output";
 
         /// <summary>
         /// The unique ID of the shell call output. Populated when this item is returned via API.
@@ -105,7 +104,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.ToolCallCaller? caller,
             int? maxOutputLength,
             string? createdBy,
-            global::tryAGI.OpenAI.FunctionShellCallOutputType type = global::tryAGI.OpenAI.FunctionShellCallOutputType.ShellCallOutput)
+            string type = "shell_call_output")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
