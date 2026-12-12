@@ -18,10 +18,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: computer_use_approval_request_result
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerUseApprovalRequestResultItemResourceType.ComputerUseApprovalRequestResult</default>
+        /// <default>"computer_use_approval_request_result"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerUseApprovalRequestResultItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerUseApprovalRequestResultItemResourceType Type { get; set; } = global::tryAGI.OpenAI.ComputerUseApprovalRequestResultItemResourceType.ComputerUseApprovalRequestResult;
+        public string Type { get; set; } = "computer_use_approval_request_result";
 
         /// <summary>
         /// The ID of the turn that contains this item.
@@ -77,7 +76,7 @@ namespace tryAGI.OpenAI
             string turnId,
             string requestId,
             global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResource response,
-            global::tryAGI.OpenAI.ComputerUseApprovalRequestResultItemResourceType type = global::tryAGI.OpenAI.ComputerUseApprovalRequestResultItemResourceType.ComputerUseApprovalRequestResult)
+            string type = "computer_use_approval_request_result")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Type = type;

@@ -12,19 +12,17 @@ namespace tryAGI.OpenAI
         /// The type of the input item. Always `message`.<br/>
         /// Default Value: message
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.InputMessageResource2Type.Message</default>
+        /// <default>"message"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InputMessageResource2TypeJsonConverter))]
-        public global::tryAGI.OpenAI.InputMessageResource2Type Type { get; set; } = global::tryAGI.OpenAI.InputMessageResource2Type.Message;
+        public string Type { get; set; } = "message";
 
         /// <summary>
         /// The role of the message author. Always `user`.<br/>
         /// Default Value: user
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.InputMessageResource2Role.User</default>
+        /// <default>"user"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("role")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InputMessageResource2RoleJsonConverter))]
-        public global::tryAGI.OpenAI.InputMessageResource2Role Role { get; set; } = global::tryAGI.OpenAI.InputMessageResource2Role.User;
+        public string Role { get; set; } = "user";
 
         /// <summary>
         /// The content of the message.
@@ -58,8 +56,8 @@ namespace tryAGI.OpenAI
 #endif
         public InputMessageResource2(
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputContentResource> content,
-            global::tryAGI.OpenAI.InputMessageResource2Type type = global::tryAGI.OpenAI.InputMessageResource2Type.Message,
-            global::tryAGI.OpenAI.InputMessageResource2Role role = global::tryAGI.OpenAI.InputMessageResource2Role.User)
+            string type = "message",
+            string role = "user")
         {
             this.Type = type;
             this.Role = role;

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `create_subagent_call`.<br/>
         /// Default Value: create_subagent_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CreateSubagentCallItemResourceType.CreateSubagentCall</default>
+        /// <default>"create_subagent_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CreateSubagentCallItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CreateSubagentCallItemResourceType Type { get; set; } = global::tryAGI.OpenAI.CreateSubagentCallItemResourceType.CreateSubagentCall;
+        public string Type { get; set; } = "create_subagent_call";
 
         /// <summary>
         /// The ID of the tool call item.
@@ -110,7 +109,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.AgentContentResource> content,
             string? model,
             string? reasoningEffort,
-            global::tryAGI.OpenAI.CreateSubagentCallItemResourceType type = global::tryAGI.OpenAI.CreateSubagentCallItemResourceType.CreateSubagentCall)
+            string type = "create_subagent_call")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `developer`.<br/>
         /// Default Value: developer
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AutomationCreatedByResourceDeveloperType.Developer</default>
+        /// <default>"developer"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationCreatedByResourceDeveloperTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AutomationCreatedByResourceDeveloperType Type { get; set; } = global::tryAGI.OpenAI.AutomationCreatedByResourceDeveloperType.Developer;
+        public string Type { get; set; } = "developer";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public AutomationCreatedByResourceDeveloper(
-            global::tryAGI.OpenAI.AutomationCreatedByResourceDeveloperType type = global::tryAGI.OpenAI.AutomationCreatedByResourceDeveloperType.Developer)
+            string type = "developer")
         {
             this.Type = type;
         }

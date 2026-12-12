@@ -19,10 +19,9 @@ namespace tryAGI.OpenAI
         /// Always `agent.automation.deleted`.<br/>
         /// Default Value: agent.automation.deleted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DeletedAutomationResourceObject.AgentAutomationDeleted</default>
+        /// <default>"agent.automation.deleted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DeletedAutomationResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.DeletedAutomationResourceObject Object { get; set; } = global::tryAGI.OpenAI.DeletedAutomationResourceObject.AgentAutomationDeleted;
+        public string Object { get; set; } = "agent.automation.deleted";
 
         /// <summary>
         /// Always true.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public DeletedAutomationResource(
             string id,
             bool deleted,
-            global::tryAGI.OpenAI.DeletedAutomationResourceObject @object = global::tryAGI.OpenAI.DeletedAutomationResourceObject.AgentAutomationDeleted)
+            string @object = "agent.automation.deleted")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

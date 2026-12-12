@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `score`.<br/>
         /// Default Value: score
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.QuestionParamScoreType.Score</default>
+        /// <default>"score"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.QuestionParamScoreTypeJsonConverter))]
-        public global::tryAGI.OpenAI.QuestionParamScoreType Type { get; set; } = global::tryAGI.OpenAI.QuestionParamScoreType.Score;
+        public string Type { get; set; } = "score";
 
         /// <summary>
         ///
@@ -61,7 +60,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.OneOf<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.DecisionQuestionInputPart>> instructions,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ScoreLevelParam> levels,
             string? name,
-            global::tryAGI.OpenAI.QuestionParamScoreType type = global::tryAGI.OpenAI.QuestionParamScoreType.Score)
+            string type = "score")
         {
             this.Type = type;
             this.Name = name;

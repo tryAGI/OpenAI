@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The provenance signal type. Always `synthid`.<br/>
         /// Default Value: synthid
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SynthIDProvenanceResultType.Synthid</default>
+        /// <default>"synthid"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SynthIDProvenanceResultTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SynthIDProvenanceResultType Type { get; set; } = global::tryAGI.OpenAI.SynthIDProvenanceResultType.Synthid;
+        public string Type { get; set; } = "synthid";
 
         /// <summary>
         /// Whether a supported OpenAI SynthID watermark was detected.<br/>
@@ -64,7 +63,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.ProvenanceDetectionResultApi outcome,
             string? model,
             string? generatedAt,
-            global::tryAGI.OpenAI.SynthIDProvenanceResultType type = global::tryAGI.OpenAI.SynthIDProvenanceResultType.Synthid)
+            string type = "synthid")
         {
             this.Type = type;
             this.Outcome = outcome;

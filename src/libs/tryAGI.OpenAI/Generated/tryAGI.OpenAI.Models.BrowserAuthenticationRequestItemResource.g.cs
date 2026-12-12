@@ -40,10 +40,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always computer_use_approval_request.<br/>
         /// Default Value: computer_use_approval_request
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BrowserAuthenticationRequestItemResourceType.ComputerUseApprovalRequest</default>
+        /// <default>"computer_use_approval_request"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BrowserAuthenticationRequestItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BrowserAuthenticationRequestItemResourceType Type { get; set; } = global::tryAGI.OpenAI.BrowserAuthenticationRequestItemResourceType.ComputerUseApprovalRequest;
+        public string Type { get; set; } = "computer_use_approval_request";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -72,7 +71,7 @@ namespace tryAGI.OpenAI
             string requestId,
             global::tryAGI.OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication request,
             string id,
-            global::tryAGI.OpenAI.BrowserAuthenticationRequestItemResourceType type = global::tryAGI.OpenAI.BrowserAuthenticationRequestItemResourceType.ComputerUseApprovalRequest)
+            string type = "computer_use_approval_request")
         {
             this.TurnId = turnId ?? throw new global::System.ArgumentNullException(nameof(turnId));
             this.RequestId = requestId ?? throw new global::System.ArgumentNullException(nameof(requestId));

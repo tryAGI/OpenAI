@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `other`.<br/>
         /// Default Value: other
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.WebSearchActionResourceOtherType.Other</default>
+        /// <default>"other"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.WebSearchActionResourceOtherTypeJsonConverter))]
-        public global::tryAGI.OpenAI.WebSearchActionResourceOtherType Type { get; set; } = global::tryAGI.OpenAI.WebSearchActionResourceOtherType.Other;
+        public string Type { get; set; } = "other";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public WebSearchActionResourceOther(
-            global::tryAGI.OpenAI.WebSearchActionResourceOtherType type = global::tryAGI.OpenAI.WebSearchActionResourceOtherType.Other)
+            string type = "other")
         {
             this.Type = type;
         }

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.subagent.created`.<br/>
         /// Default Value: agent.session.subagent.created
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionEventAgentSessionSubagentCreatedType.AgentSessionSubagentCreated</default>
+        /// <default>"agent.session.subagent.created"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionEventAgentSessionSubagentCreatedTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionEventAgentSessionSubagentCreatedType Type { get; set; } = global::tryAGI.OpenAI.SessionEventAgentSessionSubagentCreatedType.AgentSessionSubagentCreated;
+        public string Type { get; set; } = "agent.session.subagent.created";
 
         /// <summary>
         /// The unique ID of the event.
@@ -32,6 +31,12 @@ namespace tryAGI.OpenAI
         public required global::tryAGI.OpenAI.SubagentResource Subagent { get; set; }
 
         /// <summary>
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("obfuscation")]
+        public string? Obfuscation { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -46,6 +51,9 @@ namespace tryAGI.OpenAI
         /// <param name="subagent">
         /// The subagent that was created.
         /// </param>
+        /// <param name="obfuscation">
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `agent.session.subagent.created`.<br/>
         /// Default Value: agent.session.subagent.created
@@ -56,11 +64,13 @@ namespace tryAGI.OpenAI
         public SessionEventAgentSessionSubagentCreated(
             string eventId,
             global::tryAGI.OpenAI.SubagentResource subagent,
-            global::tryAGI.OpenAI.SessionEventAgentSessionSubagentCreatedType type = global::tryAGI.OpenAI.SessionEventAgentSessionSubagentCreatedType.AgentSessionSubagentCreated)
+            string? obfuscation,
+            string type = "agent.session.subagent.created")
         {
             this.Type = type;
             this.EventId = eventId ?? throw new global::System.ArgumentNullException(nameof(eventId));
             this.Subagent = subagent ?? throw new global::System.ArgumentNullException(nameof(subagent));
+            this.Obfuscation = obfuscation;
         }
 
         /// <summary>

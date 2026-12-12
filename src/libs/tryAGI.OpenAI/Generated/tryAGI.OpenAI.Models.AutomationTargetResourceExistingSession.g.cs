@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `existing_session`.<br/>
         /// Default Value: existing_session
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AutomationTargetResourceExistingSessionType.ExistingSession</default>
+        /// <default>"existing_session"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationTargetResourceExistingSessionTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AutomationTargetResourceExistingSessionType Type { get; set; } = global::tryAGI.OpenAI.AutomationTargetResourceExistingSessionType.ExistingSession;
+        public string Type { get; set; } = "existing_session";
 
         /// <summary>
         /// The session receiving each invocation.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public AutomationTargetResourceExistingSession(
             string sessionId,
             string instructions,
-            global::tryAGI.OpenAI.AutomationTargetResourceExistingSessionType type = global::tryAGI.OpenAI.AutomationTargetResourceExistingSessionType.ExistingSession)
+            string type = "existing_session")
         {
             this.Type = type;
             this.SessionId = sessionId ?? throw new global::System.ArgumentNullException(nameof(sessionId));

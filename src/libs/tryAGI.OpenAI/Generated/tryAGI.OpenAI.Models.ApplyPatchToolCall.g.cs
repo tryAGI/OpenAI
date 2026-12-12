@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `apply_patch_call`.<br/>
         /// Default Value: apply_patch_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ApplyPatchToolCallType.ApplyPatchCall</default>
+        /// <default>"apply_patch_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ApplyPatchToolCallTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ApplyPatchToolCallType Type { get; set; } = global::tryAGI.OpenAI.ApplyPatchToolCallType.ApplyPatchCall;
+        public string Type { get; set; } = "apply_patch_call";
 
         /// <summary>
         /// The unique ID of the apply patch tool call. Populated when this item is returned via API.
@@ -98,7 +97,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.Operation operation,
             global::tryAGI.OpenAI.ToolCallCaller? caller,
             string? createdBy,
-            global::tryAGI.OpenAI.ApplyPatchToolCallType type = global::tryAGI.OpenAI.ApplyPatchToolCallType.ApplyPatchCall)
+            string type = "apply_patch_call")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

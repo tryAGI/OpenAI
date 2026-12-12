@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Specifies the event type. For a move action, this property is always set to `move`.<br/>
         /// Default Value: move
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaMoveParamType.Move</default>
+        /// <default>"move"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaMoveParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaMoveParamType Type { get; set; } = global::tryAGI.OpenAI.BetaMoveParamType.Move;
+        public string Type { get; set; } = "move";
 
         /// <summary>
         /// The x-coordinate to move to.
@@ -64,7 +63,7 @@ namespace tryAGI.OpenAI
             int x,
             int y,
             global::System.Collections.Generic.IList<string>? keys,
-            global::tryAGI.OpenAI.BetaMoveParamType type = global::tryAGI.OpenAI.BetaMoveParamType.Move)
+            string type = "move")
         {
             this.Type = type;
             this.X = x;

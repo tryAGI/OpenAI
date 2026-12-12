@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The object type, which was always `moderation_result` for successful moderation results.<br/>
         /// Default Value: moderation_result
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaModerationResultBodyType.ModerationResult</default>
+        /// <default>"moderation_result"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaModerationResultBodyTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaModerationResultBodyType Type { get; set; } = global::tryAGI.OpenAI.BetaModerationResultBodyType.ModerationResult;
+        public string Type { get; set; } = "moderation_result";
 
         /// <summary>
         /// The moderation model that produced this result.
@@ -89,7 +88,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.Dictionary<string, bool> categories,
             global::System.Collections.Generic.Dictionary<string, double> categoryScores,
             global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaModerationInputType>> categoryAppliedInputTypes,
-            global::tryAGI.OpenAI.BetaModerationResultBodyType type = global::tryAGI.OpenAI.BetaModerationResultBodyType.ModerationResult)
+            string type = "moderation_result")
         {
             this.Type = type;
             this.Model = model ?? throw new global::System.ArgumentNullException(nameof(model));

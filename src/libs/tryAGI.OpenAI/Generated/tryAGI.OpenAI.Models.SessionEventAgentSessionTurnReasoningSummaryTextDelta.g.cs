@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.turn.reasoning_summary_text.delta`.<br/>
         /// Default Value: agent.session.turn.reasoning_summary_text.delta
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDeltaType.AgentSessionTurnReasoningSummaryTextDelta</default>
+        /// <default>"agent.session.turn.reasoning_summary_text.delta"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionEventAgentSessionTurnReasoningSummaryTextDeltaTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDeltaType Type { get; set; } = global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDeltaType.AgentSessionTurnReasoningSummaryTextDelta;
+        public string Type { get; set; } = "agent.session.turn.reasoning_summary_text.delta";
 
         /// <summary>
         /// The unique ID of the event.
@@ -66,6 +65,12 @@ namespace tryAGI.OpenAI
         public required string Delta { get; set; }
 
         /// <summary>
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("obfuscation")]
+        public string? Obfuscation { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -95,6 +100,9 @@ namespace tryAGI.OpenAI
         /// <param name="turnId">
         /// The ID of the turn associated with the event, when applicable.
         /// </param>
+        /// <param name="obfuscation">
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `agent.session.turn.reasoning_summary_text.delta`.<br/>
         /// Default Value: agent.session.turn.reasoning_summary_text.delta
@@ -110,7 +118,8 @@ namespace tryAGI.OpenAI
             long summaryIndex,
             string delta,
             string? turnId,
-            global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDeltaType type = global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDeltaType.AgentSessionTurnReasoningSummaryTextDelta)
+            string? obfuscation,
+            string type = "agent.session.turn.reasoning_summary_text.delta")
         {
             this.Type = type;
             this.EventId = eventId ?? throw new global::System.ArgumentNullException(nameof(eventId));
@@ -120,6 +129,7 @@ namespace tryAGI.OpenAI
             this.OutputIndex = outputIndex;
             this.SummaryIndex = summaryIndex;
             this.Delta = delta ?? throw new global::System.ArgumentNullException(nameof(delta));
+            this.Obfuscation = obfuscation;
         }
 
         /// <summary>

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.output.command_execution_output.delta`.<br/>
         /// Default Value: agent.output.command_execution_output.delta
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionEventAgentOutputCommandExecutionOutputDeltaType.AgentOutputCommandExecutionOutputDelta</default>
+        /// <default>"agent.output.command_execution_output.delta"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionEventAgentOutputCommandExecutionOutputDeltaTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionEventAgentOutputCommandExecutionOutputDeltaType Type { get; set; } = global::tryAGI.OpenAI.SessionEventAgentOutputCommandExecutionOutputDeltaType.AgentOutputCommandExecutionOutputDelta;
+        public string Type { get; set; } = "agent.output.command_execution_output.delta";
 
         /// <summary>
         /// The unique ID of the event.
@@ -59,6 +58,12 @@ namespace tryAGI.OpenAI
         public required string Delta { get; set; }
 
         /// <summary>
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("obfuscation")]
+        public string? Obfuscation { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -85,6 +90,9 @@ namespace tryAGI.OpenAI
         /// <param name="turnId">
         /// The ID of the turn associated with the event, when applicable.
         /// </param>
+        /// <param name="obfuscation">
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `agent.output.command_execution_output.delta`.<br/>
         /// Default Value: agent.output.command_execution_output.delta
@@ -99,7 +107,8 @@ namespace tryAGI.OpenAI
             long outputIndex,
             string delta,
             string? turnId,
-            global::tryAGI.OpenAI.SessionEventAgentOutputCommandExecutionOutputDeltaType type = global::tryAGI.OpenAI.SessionEventAgentOutputCommandExecutionOutputDeltaType.AgentOutputCommandExecutionOutputDelta)
+            string? obfuscation,
+            string type = "agent.output.command_execution_output.delta")
         {
             this.Type = type;
             this.EventId = eventId ?? throw new global::System.ArgumentNullException(nameof(eventId));
@@ -108,6 +117,7 @@ namespace tryAGI.OpenAI
             this.ItemId = itemId ?? throw new global::System.ArgumentNullException(nameof(itemId));
             this.OutputIndex = outputIndex;
             this.Delta = delta ?? throw new global::System.ArgumentNullException(nameof(delta));
+            this.Obfuscation = obfuscation;
         }
 
         /// <summary>

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the function tool. Always `function`.<br/>
         /// Default Value: function
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaFunctionToolType.Function</default>
+        /// <default>"function"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaFunctionToolTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaFunctionToolType Type { get; set; } = global::tryAGI.OpenAI.BetaFunctionToolType.Function;
+        public string Type { get; set; } = "function";
 
         /// <summary>
         /// The name of the function to call.
@@ -103,7 +102,7 @@ namespace tryAGI.OpenAI
             bool? strict,
             bool? deferLoading,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaCallableToolAllowedCaller>? allowedCallers,
-            global::tryAGI.OpenAI.BetaFunctionToolType type = global::tryAGI.OpenAI.BetaFunctionToolType.Function)
+            string type = "function")
         {
             this.Type = type;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));

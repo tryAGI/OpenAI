@@ -37,10 +37,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `shell_call_output`.<br/>
         /// Default Value: shell_call_output
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaFunctionShellCallOutputItemParamType.ShellCallOutput</default>
+        /// <default>"shell_call_output"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaFunctionShellCallOutputItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaFunctionShellCallOutputItemParamType Type { get; set; } = global::tryAGI.OpenAI.BetaFunctionShellCallOutputItemParamType.ShellCallOutput;
+        public string Type { get; set; } = "shell_call_output";
 
         /// <summary>
         /// Captured chunks of stdout and stderr output, along with their associated outcomes.
@@ -96,7 +95,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.BetaToolCallCallerParam? caller,
             global::tryAGI.OpenAI.BetaFunctionShellCallItemStatus? status,
             int? maxOutputLength,
-            global::tryAGI.OpenAI.BetaFunctionShellCallOutputItemParamType type = global::tryAGI.OpenAI.BetaFunctionShellCallOutputItemParamType.ShellCallOutput)
+            string type = "shell_call_output")
         {
             this.Agent = agent;
             this.Id = id;

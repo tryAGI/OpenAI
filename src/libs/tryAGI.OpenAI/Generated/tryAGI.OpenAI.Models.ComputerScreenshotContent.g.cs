@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Specifies the event type. For a computer screenshot, this property is always set to `computer_screenshot`.<br/>
         /// Default Value: computer_screenshot
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerScreenshotContentType.ComputerScreenshot</default>
+        /// <default>"computer_screenshot"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerScreenshotContentTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerScreenshotContentType Type { get; set; } = global::tryAGI.OpenAI.ComputerScreenshotContentType.ComputerScreenshot;
+        public string Type { get; set; } = "computer_screenshot";
 
         /// <summary>
         ///
@@ -72,7 +71,7 @@ namespace tryAGI.OpenAI
             string? imageUrl,
             string? fileId,
             global::tryAGI.OpenAI.PromptCacheBreakpointConfig? promptCacheBreakpoint,
-            global::tryAGI.OpenAI.ComputerScreenshotContentType type = global::tryAGI.OpenAI.ComputerScreenshotContentType.ComputerScreenshot)
+            string type = "computer_screenshot")
         {
             this.Type = type;
             this.ImageUrl = imageUrl;

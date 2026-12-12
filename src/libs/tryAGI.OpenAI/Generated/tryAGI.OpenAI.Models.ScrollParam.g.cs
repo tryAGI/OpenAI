@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Specifies the event type. For a scroll action, this property is always set to `scroll`.<br/>
         /// Default Value: scroll
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ScrollParamType.Scroll</default>
+        /// <default>"scroll"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ScrollParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ScrollParamType Type { get; set; } = global::tryAGI.OpenAI.ScrollParamType.Scroll;
+        public string Type { get; set; } = "scroll";
 
         /// <summary>
         /// The x-coordinate where the scroll occurred.
@@ -86,7 +85,7 @@ namespace tryAGI.OpenAI
             int scrollX,
             int scrollY,
             global::System.Collections.Generic.IList<string>? keys,
-            global::tryAGI.OpenAI.ScrollParamType type = global::tryAGI.OpenAI.ScrollParamType.Scroll)
+            string type = "scroll")
         {
             this.Type = type;
             this.X = x;

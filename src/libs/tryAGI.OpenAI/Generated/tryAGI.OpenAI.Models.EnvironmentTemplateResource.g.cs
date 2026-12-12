@@ -25,10 +25,9 @@ namespace tryAGI.OpenAI
         /// The object type. Always `agent.environment.template`.<br/>
         /// Default Value: agent.environment.template
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.EnvironmentTemplateResourceObject.AgentEnvironmentTemplate</default>
+        /// <default>"agent.environment.template"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.EnvironmentTemplateResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.EnvironmentTemplateResourceObject Object { get; set; } = global::tryAGI.OpenAI.EnvironmentTemplateResourceObject.AgentEnvironmentTemplate;
+        public string Object { get; set; } = "agent.environment.template";
 
         /// <summary>
         /// The Unix timestamp, in seconds, when the template was created.
@@ -156,7 +155,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.HostedPluginResource> plugins,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.HostedTemplateFileResource> files,
             string? name,
-            global::tryAGI.OpenAI.EnvironmentTemplateResourceObject @object = global::tryAGI.OpenAI.EnvironmentTemplateResourceObject.AgentEnvironmentTemplate)
+            string @object = "agent.environment.template")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Name = name;

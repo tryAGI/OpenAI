@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.input.cancel`.<br/>
         /// Default Value: agent.session.input.cancel
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionInputParamAgentSessionInputCancelType.AgentSessionInputCancel</default>
+        /// <default>"agent.session.input.cancel"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionInputParamAgentSessionInputCancelTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionInputParamAgentSessionInputCancelType Type { get; set; } = global::tryAGI.OpenAI.SessionInputParamAgentSessionInputCancelType.AgentSessionInputCancel;
+        public string Type { get; set; } = "agent.session.input.cancel";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public SessionInputParamAgentSessionInputCancel(
-            global::tryAGI.OpenAI.SessionInputParamAgentSessionInputCancelType type = global::tryAGI.OpenAI.SessionInputParamAgentSessionInputCancelType.AgentSessionInputCancel)
+            string type = "agent.session.input.cancel")
         {
             this.Type = type;
         }

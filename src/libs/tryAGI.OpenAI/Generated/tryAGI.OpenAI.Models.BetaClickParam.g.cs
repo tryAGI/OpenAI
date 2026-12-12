@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Specifies the event type. For a click action, this property is always `click`.<br/>
         /// Default Value: click
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaClickParamType.Click</default>
+        /// <default>"click"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaClickParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaClickParamType Type { get; set; } = global::tryAGI.OpenAI.BetaClickParamType.Click;
+        public string Type { get; set; } = "click";
 
         /// <summary>
         /// Indicates which mouse button was pressed during the click. One of `left`, `right`, `wheel`, `back`, or `forward`.
@@ -76,7 +75,7 @@ namespace tryAGI.OpenAI
             int x,
             int y,
             global::System.Collections.Generic.IList<string>? keys,
-            global::tryAGI.OpenAI.BetaClickParamType type = global::tryAGI.OpenAI.BetaClickParamType.Click)
+            string type = "click")
         {
             this.Type = type;
             this.Button = button;

@@ -9,6 +9,12 @@ namespace tryAGI.OpenAI
     public sealed partial class ImageGenCompletedEvent
     {
         /// <summary>
+        /// The image model ID for this request. For some model names, the API returns a dated version. For example, requesting `gpt-image-2` returns `gpt-image-2-2026-04-21`. Otherwise, the API returns the requested model ID or the endpoint’s default model ID.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("model")]
+        public string? Model { get; set; }
+
+        /// <summary>
         /// The effective safety identifier used for safety monitoring and abuse detection. This is the non-empty `safety_identifier` from the request, or the deprecated `user` value when `safety_identifier` is omitted, null, or empty.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("safety_identifier")]
@@ -17,9 +23,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// The type of the event. Always `image_generation.completed`.
         /// </summary>
+        /// <default>"image_generation.completed"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ImageGenCompletedEventTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ImageGenCompletedEventType Type { get; set; }
+        public string Type { get; set; } = "image_generation.completed";
 
         /// <summary>
         /// Base64-encoded image data, suitable for rendering as an image.
@@ -104,6 +110,9 @@ namespace tryAGI.OpenAI
         /// <param name="usage">
         /// For the GPT image models only, the token usage information for the image generation.
         /// </param>
+        /// <param name="model">
+        /// The image model ID for this request. For some model names, the API returns a dated version. For example, requesting `gpt-image-2` returns `gpt-image-2-2026-04-21`. Otherwise, the API returns the requested model ID or the endpoint’s default model ID.
+        /// </param>
         /// <param name="safetyIdentifier">
         /// The effective safety identifier used for safety monitoring and abuse detection. This is the non-empty `safety_identifier` from the request, or the deprecated `user` value when `safety_identifier` is omitted, null, or empty.
         /// </param>
@@ -121,9 +130,11 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.ImageGenCompletedEventBackground background,
             global::tryAGI.OpenAI.ImageGenCompletedEventOutputFormat outputFormat,
             global::tryAGI.OpenAI.ImagesUsage usage,
+            string? model,
             string? safetyIdentifier,
-            global::tryAGI.OpenAI.ImageGenCompletedEventType type)
+            string type = "image_generation.completed")
         {
+            this.Model = model;
             this.SafetyIdentifier = safetyIdentifier;
             this.Type = type;
             this.B64Json = b64Json ?? throw new global::System.ArgumentNullException(nameof(b64Json));

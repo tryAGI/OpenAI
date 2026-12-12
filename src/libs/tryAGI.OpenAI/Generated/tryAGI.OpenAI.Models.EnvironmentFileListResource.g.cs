@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The object type. Always `page`.<br/>
         /// Default Value: page
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.EnvironmentFilePageObjectResource.Page</default>
+        /// <default>"page"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.EnvironmentFilePageObjectResourceJsonConverter))]
-        public global::tryAGI.OpenAI.EnvironmentFilePageObjectResource Object { get; set; } = global::tryAGI.OpenAI.EnvironmentFilePageObjectResource.Page;
+        public string Object { get; set; } = "page";
 
         /// <summary>
         /// Files available on the current page.
@@ -66,7 +65,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.EnvironmentFileResource> data,
             bool hasMore,
             string? next,
-            global::tryAGI.OpenAI.EnvironmentFilePageObjectResource @object = global::tryAGI.OpenAI.EnvironmentFilePageObjectResource.Page)
+            string @object = "page")
         {
             this.Object = @object;
             this.Data = data ?? throw new global::System.ArgumentNullException(nameof(data));

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The operation type. Always `update_file`.<br/>
         /// Default Value: update_file
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaApplyPatchUpdateFileOperationParamType.UpdateFile</default>
+        /// <default>"update_file"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaApplyPatchUpdateFileOperationParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaApplyPatchUpdateFileOperationParamType Type { get; set; } = global::tryAGI.OpenAI.BetaApplyPatchUpdateFileOperationParamType.UpdateFile;
+        public string Type { get; set; } = "update_file";
 
         /// <summary>
         /// Path of the file to update relative to the workspace root.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public BetaApplyPatchUpdateFileOperationParam(
             string path,
             string diff,
-            global::tryAGI.OpenAI.BetaApplyPatchUpdateFileOperationParamType type = global::tryAGI.OpenAI.BetaApplyPatchUpdateFileOperationParamType.UpdateFile)
+            string type = "update_file")
         {
             this.Type = type;
             this.Path = path ?? throw new global::System.ArgumentNullException(nameof(path));

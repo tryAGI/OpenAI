@@ -113,12 +113,26 @@ namespace tryAGI.OpenAI.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.SessionEventAgentSessionTurnItemAdded)}");
                 agentSessionTurnItemAdded = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::tryAGI.OpenAI.SessionEventAgentSessionExpired? agentSessionExpired = default;
+            if (discriminator?.Type == global::tryAGI.OpenAI.SessionEventDiscriminatorType.AgentSessionExpired)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.SessionEventAgentSessionExpired), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.SessionEventAgentSessionExpired> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.SessionEventAgentSessionExpired)}");
+                agentSessionExpired = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::tryAGI.OpenAI.SessionEventAgentSessionIdle? agentSessionIdle = default;
             if (discriminator?.Type == global::tryAGI.OpenAI.SessionEventDiscriminatorType.AgentSessionIdle)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.SessionEventAgentSessionIdle), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.SessionEventAgentSessionIdle> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.SessionEventAgentSessionIdle)}");
                 agentSessionIdle = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached? agentSessionBudgetReached = default;
+            if (discriminator?.Type == global::tryAGI.OpenAI.SessionEventDiscriminatorType.AgentSessionBudgetReached)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached)}");
+                agentSessionBudgetReached = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
             global::tryAGI.OpenAI.SessionEventAgentSessionInProgress? agentSessionInProgress = default;
             if (discriminator?.Type == global::tryAGI.OpenAI.SessionEventDiscriminatorType.AgentSessionInProgress)
@@ -282,7 +296,11 @@ namespace tryAGI.OpenAI.JsonConverters
 
                 agentSessionTurnItemAdded,
 
+                agentSessionExpired,
+
                 agentSessionIdle,
+
+                agentSessionBudgetReached,
 
                 agentSessionInProgress,
 
@@ -414,11 +432,23 @@ namespace tryAGI.OpenAI.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.SessionEventAgentSessionTurnItemAdded).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickAgentSessionTurnItemAdded(), typeInfo);
             }
+            else if (value.IsAgentSessionExpired)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.SessionEventAgentSessionExpired), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.SessionEventAgentSessionExpired?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.SessionEventAgentSessionExpired).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickAgentSessionExpired(), typeInfo);
+            }
             else if (value.IsAgentSessionIdle)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.SessionEventAgentSessionIdle), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.SessionEventAgentSessionIdle?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.SessionEventAgentSessionIdle).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickAgentSessionIdle(), typeInfo);
+            }
+            else if (value.IsAgentSessionBudgetReached)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickAgentSessionBudgetReached(), typeInfo);
             }
             else if (value.IsAgentSessionInProgress)
             {

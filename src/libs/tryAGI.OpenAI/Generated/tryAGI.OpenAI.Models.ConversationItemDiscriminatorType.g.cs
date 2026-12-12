@@ -55,14 +55,6 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        LocalShellCall,
-        /// <summary>
-        ///
-        /// </summary>
-        LocalShellCallOutput,
-        /// <summary>
-        ///
-        /// </summary>
         McpApprovalRequest,
         /// <summary>
         ///
@@ -137,8 +129,6 @@ namespace tryAGI.OpenAI
                 ConversationItemDiscriminatorType.CustomToolCallOutput => "custom_tool_call_output",
                 ConversationItemDiscriminatorType.FileSearchCall => "file_search_call",
                 ConversationItemDiscriminatorType.ImageGenerationCall => "image_generation_call",
-                ConversationItemDiscriminatorType.LocalShellCall => "local_shell_call",
-                ConversationItemDiscriminatorType.LocalShellCallOutput => "local_shell_call_output",
                 ConversationItemDiscriminatorType.McpApprovalRequest => "mcp_approval_request",
                 ConversationItemDiscriminatorType.McpApprovalResponse => "mcp_approval_response",
                 ConversationItemDiscriminatorType.McpCall => "mcp_call",
@@ -173,8 +163,6 @@ namespace tryAGI.OpenAI
                 "custom_tool_call_output" => ConversationItemDiscriminatorType.CustomToolCallOutput,
                 "file_search_call" => ConversationItemDiscriminatorType.FileSearchCall,
                 "image_generation_call" => ConversationItemDiscriminatorType.ImageGenerationCall,
-                "local_shell_call" => ConversationItemDiscriminatorType.LocalShellCall,
-                "local_shell_call_output" => ConversationItemDiscriminatorType.LocalShellCallOutput,
                 "mcp_approval_request" => ConversationItemDiscriminatorType.McpApprovalRequest,
                 "mcp_approval_response" => ConversationItemDiscriminatorType.McpApprovalResponse,
                 "mcp_call" => ConversationItemDiscriminatorType.McpCall,

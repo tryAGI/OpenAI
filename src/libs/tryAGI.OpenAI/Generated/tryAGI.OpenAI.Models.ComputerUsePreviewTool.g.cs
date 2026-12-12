@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the computer use tool. Always `computer_use_preview`.<br/>
         /// Default Value: computer_use_preview
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerUsePreviewToolType.ComputerUsePreview</default>
+        /// <default>"computer_use_preview"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerUsePreviewToolTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerUsePreviewToolType Type { get; set; } = global::tryAGI.OpenAI.ComputerUsePreviewToolType.ComputerUsePreview;
+        public string Type { get; set; } = "computer_use_preview";
 
         /// <summary>
         /// The type of computer environment to control.
@@ -68,7 +67,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.ComputerEnvironment environment,
             int displayWidth,
             int displayHeight,
-            global::tryAGI.OpenAI.ComputerUsePreviewToolType type = global::tryAGI.OpenAI.ComputerUsePreviewToolType.ComputerUsePreview)
+            string type = "computer_use_preview")
         {
             this.Type = type;
             this.Environment = environment;

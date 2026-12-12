@@ -50,9 +50,9 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputMessageParam>? CreateSessionInputParamVariant2 { get; init; }
+        public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.CreateSessionItemParam>? CreateSessionInputParamVariant2 { get; init; }
 #else
-        public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputMessageParam>? CreateSessionInputParamVariant2 { get; }
+        public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.CreateSessionItemParam>? CreateSessionInputParamVariant2 { get; }
 #endif
 
         /// <summary>
@@ -70,7 +70,7 @@ namespace tryAGI.OpenAI
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputMessageParam>? value)
+            out global::System.Collections.Generic.IList<global::tryAGI.OpenAI.CreateSessionItemParam>? value)
         {
             value = CreateSessionInputParamVariant2;
             return IsCreateSessionInputParamVariant2;
@@ -79,7 +79,7 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputMessageParam> PickCreateSessionInputParamVariant2() => CreateSessionInputParamVariant2 is { } value
+        public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.CreateSessionItemParam> PickCreateSessionInputParamVariant2() => CreateSessionInputParamVariant2 is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'CreateSessionInputParamVariant2' but the value was {ToString()}.");
         /// <summary>
@@ -110,7 +110,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public CreateSessionInputParam(
             string? createSessionInputParamVariant1,
-            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputMessageParam>? createSessionInputParamVariant2
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.CreateSessionItemParam>? createSessionInputParamVariant2
             )
         {
             CreateSessionInputParamVariant1 = createSessionInputParamVariant1;
@@ -146,7 +146,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public TResult? Match<TResult>(
             global::System.Func<string, TResult>? createSessionInputParamVariant1 = null,
-            global::System.Func<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputMessageParam>, TResult>? createSessionInputParamVariant2 = null,
+            global::System.Func<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.CreateSessionItemParam>, TResult>? createSessionInputParamVariant2 = null,
             bool validate = true)
         {
             if (validate)
@@ -172,7 +172,7 @@ namespace tryAGI.OpenAI
         public void Match(
             global::System.Action<string>? createSessionInputParamVariant1 = null,
 
-            global::System.Action<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputMessageParam>>? createSessionInputParamVariant2 = null,
+            global::System.Action<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.CreateSessionItemParam>>? createSessionInputParamVariant2 = null,
             bool validate = true)
         {
             if (validate)
@@ -195,7 +195,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public void Switch(
             global::System.Action<string>? createSessionInputParamVariant1 = null,
-            global::System.Action<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputMessageParam>>? createSessionInputParamVariant2 = null,
+            global::System.Action<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.CreateSessionItemParam>>? createSessionInputParamVariant2 = null,
             bool validate = true)
         {
             if (validate)
@@ -223,7 +223,7 @@ namespace tryAGI.OpenAI
                 CreateSessionInputParamVariant1,
                 typeof(string),
                 CreateSessionInputParamVariant2,
-                typeof(global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputMessageParam>),
+                typeof(global::System.Collections.Generic.IList<global::tryAGI.OpenAI.CreateSessionItemParam>),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -241,7 +241,7 @@ namespace tryAGI.OpenAI
         {
             return
                 global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(CreateSessionInputParamVariant1, other.CreateSessionInputParamVariant1) &&
-                global::System.Collections.Generic.EqualityComparer<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputMessageParam>?>.Default.Equals(CreateSessionInputParamVariant2, other.CreateSessionInputParamVariant2)
+                global::System.Collections.Generic.EqualityComparer<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.CreateSessionItemParam>?>.Default.Equals(CreateSessionInputParamVariant2, other.CreateSessionInputParamVariant2)
                 ;
         }
 

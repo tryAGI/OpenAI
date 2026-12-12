@@ -26,6 +26,10 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        ReasoningDeadlineExceeded,
+        /// <summary>
+        ///
+        /// </summary>
         Steered,
     }
 
@@ -44,6 +48,7 @@ namespace tryAGI.OpenAI
                 BetaResponseVariant3IncompleteDetailsReason.ContentFilter => "content_filter",
                 BetaResponseVariant3IncompleteDetailsReason.MaxMessages => "max_messages",
                 BetaResponseVariant3IncompleteDetailsReason.MaxOutputTokens => "max_output_tokens",
+                BetaResponseVariant3IncompleteDetailsReason.ReasoningDeadlineExceeded => "reasoning_deadline_exceeded",
                 BetaResponseVariant3IncompleteDetailsReason.Steered => "steered",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -58,6 +63,7 @@ namespace tryAGI.OpenAI
                 "content_filter" => BetaResponseVariant3IncompleteDetailsReason.ContentFilter,
                 "max_messages" => BetaResponseVariant3IncompleteDetailsReason.MaxMessages,
                 "max_output_tokens" => BetaResponseVariant3IncompleteDetailsReason.MaxOutputTokens,
+                "reasoning_deadline_exceeded" => BetaResponseVariant3IncompleteDetailsReason.ReasoningDeadlineExceeded,
                 "steered" => BetaResponseVariant3IncompleteDetailsReason.Steered,
                 _ => null,
             };

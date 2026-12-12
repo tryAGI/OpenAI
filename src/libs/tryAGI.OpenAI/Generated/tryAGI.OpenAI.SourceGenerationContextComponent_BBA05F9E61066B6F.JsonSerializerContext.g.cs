@@ -9,7 +9,7 @@ namespace tryAGI.OpenAI
         internal static readonly global::tryAGI.OpenAI.SourceGenerationContextMetadataScope MetadataScope = new(
                 new SharedMetadataResolver(),
                 new global::System.Func<global::tryAGI.OpenAI.SourceGenerationContextMetadataScope>[] {
-                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_5CAE42387AB232D2.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_ADC27129B09246E5.MetadataScope,
+                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_58CEE118F5F0A2D0.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_ADC27129B09246E5.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_E095EAE01AA1DB85.MetadataScope,
                 }, ContributeConverters);
         internal static global::System.Text.Json.Serialization.JsonSerializerContext Default => MetadataScope.Default;
 
@@ -32,11 +32,11 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreate))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0068.Create_BetaResponsesClientEventResponseCreate2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0056.Create_BetaResponsesClientEventResponseCreate2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.BetaResponsesClientEventResponseCreate?))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0241.Create_NullableBetaResponsesClientEventResponseCreate2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0202.Create_NullableBetaResponsesClientEventResponseCreate2(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

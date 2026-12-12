@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `tool_search_output`.<br/>
         /// Default Value: tool_search_output
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ToolSearchOutputType.ToolSearchOutput</default>
+        /// <default>"tool_search_output"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ToolSearchOutputTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ToolSearchOutputType Type { get; set; } = global::tryAGI.OpenAI.ToolSearchOutputType.ToolSearchOutput;
+        public string Type { get; set; } = "tool_search_output";
 
         /// <summary>
         /// The unique ID of the tool search output item.
@@ -43,7 +42,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.Tool> Tools { get; set; }
+        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ReplayTool> Tools { get; set; }
 
         /// <summary>
         /// The status of the tool search output item that was recorded.
@@ -94,11 +93,11 @@ namespace tryAGI.OpenAI
         public ToolSearchOutput(
             string id,
             global::tryAGI.OpenAI.ToolSearchExecutionType execution,
-            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.Tool> tools,
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ReplayTool> tools,
             global::tryAGI.OpenAI.FunctionCallOutputStatusEnum status,
             string? callId,
             string? createdBy,
-            global::tryAGI.OpenAI.ToolSearchOutputType type = global::tryAGI.OpenAI.ToolSearchOutputType.ToolSearchOutput)
+            string type = "tool_search_output")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

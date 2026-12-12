@@ -27,6 +27,14 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        ClockCall,
+        /// <summary>
+        ///
+        /// </summary>
+        ClockCallOutput,
+        /// <summary>
+        ///
+        /// </summary>
         CodeInterpreterCall,
         /// <summary>
         ///
@@ -44,6 +52,10 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         ConfigurationUpdate,
+        /// <summary>
+        ///
+        /// </summary>
+        CurrentTimeReminder,
         /// <summary>
         ///
         /// </summary>
@@ -68,14 +80,6 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         ImageGenerationCall,
-        /// <summary>
-        ///
-        /// </summary>
-        LocalShellCall,
-        /// <summary>
-        ///
-        /// </summary>
-        LocalShellCallOutput,
         /// <summary>
         ///
         /// </summary>
@@ -108,6 +112,10 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         Reasoning,
+        /// <summary>
+        ///
+        /// </summary>
+        ReasoningDeadline,
         /// <summary>
         ///
         /// </summary>
@@ -146,19 +154,20 @@ namespace tryAGI.OpenAI
                 BetaItemDiscriminatorType.AgentMessage => "agent_message",
                 BetaItemDiscriminatorType.ApplyPatchCall => "apply_patch_call",
                 BetaItemDiscriminatorType.ApplyPatchCallOutput => "apply_patch_call_output",
+                BetaItemDiscriminatorType.ClockCall => "clock_call",
+                BetaItemDiscriminatorType.ClockCallOutput => "clock_call_output",
                 BetaItemDiscriminatorType.CodeInterpreterCall => "code_interpreter_call",
                 BetaItemDiscriminatorType.Compaction => "compaction",
                 BetaItemDiscriminatorType.ComputerCall => "computer_call",
                 BetaItemDiscriminatorType.ComputerCallOutput => "computer_call_output",
                 BetaItemDiscriminatorType.ConfigurationUpdate => "configuration_update",
+                BetaItemDiscriminatorType.CurrentTimeReminder => "current_time_reminder",
                 BetaItemDiscriminatorType.CustomToolCall => "custom_tool_call",
                 BetaItemDiscriminatorType.CustomToolCallOutput => "custom_tool_call_output",
                 BetaItemDiscriminatorType.FileSearchCall => "file_search_call",
                 BetaItemDiscriminatorType.FunctionCall => "function_call",
                 BetaItemDiscriminatorType.FunctionCallOutput => "function_call_output",
                 BetaItemDiscriminatorType.ImageGenerationCall => "image_generation_call",
-                BetaItemDiscriminatorType.LocalShellCall => "local_shell_call",
-                BetaItemDiscriminatorType.LocalShellCallOutput => "local_shell_call_output",
                 BetaItemDiscriminatorType.McpApprovalRequest => "mcp_approval_request",
                 BetaItemDiscriminatorType.McpApprovalResponse => "mcp_approval_response",
                 BetaItemDiscriminatorType.McpCall => "mcp_call",
@@ -167,6 +176,7 @@ namespace tryAGI.OpenAI
                 BetaItemDiscriminatorType.MultiAgentCall => "multi_agent_call",
                 BetaItemDiscriminatorType.MultiAgentCallOutput => "multi_agent_call_output",
                 BetaItemDiscriminatorType.Reasoning => "reasoning",
+                BetaItemDiscriminatorType.ReasoningDeadline => "reasoning_deadline",
                 BetaItemDiscriminatorType.ShellCall => "shell_call",
                 BetaItemDiscriminatorType.ShellCallOutput => "shell_call_output",
                 BetaItemDiscriminatorType.ToolSearchCall => "tool_search_call",
@@ -186,19 +196,20 @@ namespace tryAGI.OpenAI
                 "agent_message" => BetaItemDiscriminatorType.AgentMessage,
                 "apply_patch_call" => BetaItemDiscriminatorType.ApplyPatchCall,
                 "apply_patch_call_output" => BetaItemDiscriminatorType.ApplyPatchCallOutput,
+                "clock_call" => BetaItemDiscriminatorType.ClockCall,
+                "clock_call_output" => BetaItemDiscriminatorType.ClockCallOutput,
                 "code_interpreter_call" => BetaItemDiscriminatorType.CodeInterpreterCall,
                 "compaction" => BetaItemDiscriminatorType.Compaction,
                 "computer_call" => BetaItemDiscriminatorType.ComputerCall,
                 "computer_call_output" => BetaItemDiscriminatorType.ComputerCallOutput,
                 "configuration_update" => BetaItemDiscriminatorType.ConfigurationUpdate,
+                "current_time_reminder" => BetaItemDiscriminatorType.CurrentTimeReminder,
                 "custom_tool_call" => BetaItemDiscriminatorType.CustomToolCall,
                 "custom_tool_call_output" => BetaItemDiscriminatorType.CustomToolCallOutput,
                 "file_search_call" => BetaItemDiscriminatorType.FileSearchCall,
                 "function_call" => BetaItemDiscriminatorType.FunctionCall,
                 "function_call_output" => BetaItemDiscriminatorType.FunctionCallOutput,
                 "image_generation_call" => BetaItemDiscriminatorType.ImageGenerationCall,
-                "local_shell_call" => BetaItemDiscriminatorType.LocalShellCall,
-                "local_shell_call_output" => BetaItemDiscriminatorType.LocalShellCallOutput,
                 "mcp_approval_request" => BetaItemDiscriminatorType.McpApprovalRequest,
                 "mcp_approval_response" => BetaItemDiscriminatorType.McpApprovalResponse,
                 "mcp_call" => BetaItemDiscriminatorType.McpCall,
@@ -207,6 +218,7 @@ namespace tryAGI.OpenAI
                 "multi_agent_call" => BetaItemDiscriminatorType.MultiAgentCall,
                 "multi_agent_call_output" => BetaItemDiscriminatorType.MultiAgentCallOutput,
                 "reasoning" => BetaItemDiscriminatorType.Reasoning,
+                "reasoning_deadline" => BetaItemDiscriminatorType.ReasoningDeadline,
                 "shell_call" => BetaItemDiscriminatorType.ShellCall,
                 "shell_call_output" => BetaItemDiscriminatorType.ShellCallOutput,
                 "tool_search_call" => BetaItemDiscriminatorType.ToolSearchCall,

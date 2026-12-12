@@ -11,6 +11,18 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        ContentPartBufferAppended,
+        /// <summary>
+        ///
+        /// </summary>
+        ContentPartBufferCreated,
+        /// <summary>
+        ///
+        /// </summary>
+        ContentPartBufferDeleted,
+        /// <summary>
+        ///
+        /// </summary>
         Error,
         /// <summary>
         ///
@@ -38,6 +50,9 @@ namespace tryAGI.OpenAI
         {
             return value switch
             {
+                ResponsesServerEventDiscriminatorType.ContentPartBufferAppended => "content_part_buffer.appended",
+                ResponsesServerEventDiscriminatorType.ContentPartBufferCreated => "content_part_buffer.created",
+                ResponsesServerEventDiscriminatorType.ContentPartBufferDeleted => "content_part_buffer.deleted",
                 ResponsesServerEventDiscriminatorType.Error => "error",
                 ResponsesServerEventDiscriminatorType.ResponseSteerAccepted => "response.steer.accepted",
                 ResponsesServerEventDiscriminatorType.ResponseSteerFailed => "response.steer.failed",
@@ -52,6 +67,9 @@ namespace tryAGI.OpenAI
         {
             return value switch
             {
+                "content_part_buffer.appended" => ResponsesServerEventDiscriminatorType.ContentPartBufferAppended,
+                "content_part_buffer.created" => ResponsesServerEventDiscriminatorType.ContentPartBufferCreated,
+                "content_part_buffer.deleted" => ResponsesServerEventDiscriminatorType.ContentPartBufferDeleted,
                 "error" => ResponsesServerEventDiscriminatorType.Error,
                 "response.steer.accepted" => ResponsesServerEventDiscriminatorType.ResponseSteerAccepted,
                 "response.steer.failed" => ResponsesServerEventDiscriminatorType.ResponseSteerFailed,

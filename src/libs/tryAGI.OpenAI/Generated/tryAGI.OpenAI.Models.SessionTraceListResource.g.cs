@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The object type, which is always `list`.<br/>
         /// Default Value: list
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionTraceListResourceObject.List</default>
+        /// <default>"list"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionTraceListResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.SessionTraceListResourceObject Object { get; set; } = global::tryAGI.OpenAI.SessionTraceListResourceObject.List;
+        public string Object { get; set; } = "list";
 
         /// <summary>
         /// The resources returned in this page, in the requested sort order.
@@ -76,7 +75,7 @@ namespace tryAGI.OpenAI
             bool hasMore,
             string? firstId,
             string? lastId,
-            global::tryAGI.OpenAI.SessionTraceListResourceObject @object = global::tryAGI.OpenAI.SessionTraceListResourceObject.List)
+            string @object = "list")
         {
             this.Object = @object;
             this.Data = data ?? throw new global::System.ArgumentNullException(nameof(data));

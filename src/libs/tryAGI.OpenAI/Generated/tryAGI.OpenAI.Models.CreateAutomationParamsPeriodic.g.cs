@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `periodic`.<br/>
         /// Default Value: periodic
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CreateAutomationParamsPeriodicType.Periodic</default>
+        /// <default>"periodic"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CreateAutomationParamsPeriodicTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CreateAutomationParamsPeriodicType Type { get; set; } = global::tryAGI.OpenAI.CreateAutomationParamsPeriodicType.Periodic;
+        public string Type { get; set; } = "periodic";
 
         /// <summary>
         /// A human-readable name for the automation.
@@ -87,7 +86,7 @@ namespace tryAGI.OpenAI
             string expression,
             string timezone,
             global::System.Collections.Generic.Dictionary<string, string>? metadata,
-            global::tryAGI.OpenAI.CreateAutomationParamsPeriodicType type = global::tryAGI.OpenAI.CreateAutomationParamsPeriodicType.Periodic)
+            string type = "periodic")
         {
             this.Type = type;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the event, always `response.shell_call_command.done`.<br/>
         /// Default Value: response.shell_call_command.done
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaResponseShellCallCommandDoneStreamingEventType.ResponseShellCallCommandDone</default>
+        /// <default>"response.shell_call_command.done"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaResponseShellCallCommandDoneStreamingEventTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaResponseShellCallCommandDoneStreamingEventType Type { get; set; } = global::tryAGI.OpenAI.BetaResponseShellCallCommandDoneStreamingEventType.ResponseShellCallCommandDone;
+        public string Type { get; set; } = "response.shell_call_command.done";
 
         /// <summary>
         /// The sequence number of the event that was emitted.
@@ -88,7 +87,7 @@ namespace tryAGI.OpenAI
             int commandIndex,
             string command,
             global::tryAGI.OpenAI.BetaAgentTag? agent,
-            global::tryAGI.OpenAI.BetaResponseShellCallCommandDoneStreamingEventType type = global::tryAGI.OpenAI.BetaResponseShellCallCommandDoneStreamingEventType.ResponseShellCallCommandDone)
+            string type = "response.shell_call_command.done")
         {
             this.Type = type;
             this.SequenceNumber = sequenceNumber;

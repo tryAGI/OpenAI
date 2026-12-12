@@ -12,19 +12,17 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `base64`.<br/>
         /// Default Value: base64
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.InlineCapabilitySourceParamBase64Type.Base64</default>
+        /// <default>"base64"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InlineCapabilitySourceParamBase64TypeJsonConverter))]
-        public global::tryAGI.OpenAI.InlineCapabilitySourceParamBase64Type Type { get; set; } = global::tryAGI.OpenAI.InlineCapabilitySourceParamBase64Type.Base64;
+        public string Type { get; set; } = "base64";
 
         /// <summary>
         /// The archive media type, always `application/zip`.<br/>
         /// Default Value: application/zip
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.InlineCapabilitySourceParamBase64MediaType.ApplicationZip</default>
+        /// <default>"application/zip"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("media_type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InlineCapabilitySourceParamBase64MediaTypeJsonConverter))]
-        public global::tryAGI.OpenAI.InlineCapabilitySourceParamBase64MediaType MediaType { get; set; } = global::tryAGI.OpenAI.InlineCapabilitySourceParamBase64MediaType.ApplicationZip;
+        public string MediaType { get; set; } = "application/zip";
 
         /// <summary>
         /// Standard-base64 encoded ZIP archive bytes.
@@ -58,8 +56,8 @@ namespace tryAGI.OpenAI
 #endif
         public InlineCapabilitySourceParamBase64(
             string data,
-            global::tryAGI.OpenAI.InlineCapabilitySourceParamBase64Type type = global::tryAGI.OpenAI.InlineCapabilitySourceParamBase64Type.Base64,
-            global::tryAGI.OpenAI.InlineCapabilitySourceParamBase64MediaType mediaType = global::tryAGI.OpenAI.InlineCapabilitySourceParamBase64MediaType.ApplicationZip)
+            string type = "base64",
+            string mediaType = "application/zip")
         {
             this.Type = type;
             this.MediaType = mediaType;

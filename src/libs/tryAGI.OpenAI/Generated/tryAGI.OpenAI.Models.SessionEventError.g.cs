@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `error`.<br/>
         /// Default Value: error
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionEventErrorType.Error</default>
+        /// <default>"error"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionEventErrorTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionEventErrorType Type { get; set; } = global::tryAGI.OpenAI.SessionEventErrorType.Error;
+        public string Type { get; set; } = "error";
 
         /// <summary>
         /// The unique ID of the event.
@@ -39,6 +38,12 @@ namespace tryAGI.OpenAI
         public required global::tryAGI.OpenAI.SessionErrorResource Error { get; set; }
 
         /// <summary>
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("obfuscation")]
+        public string? Obfuscation { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -56,6 +61,9 @@ namespace tryAGI.OpenAI
         /// <param name="error">
         /// The error that occurred.
         /// </param>
+        /// <param name="obfuscation">
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `error`.<br/>
         /// Default Value: error
@@ -67,12 +75,14 @@ namespace tryAGI.OpenAI
             string eventId,
             string sessionId,
             global::tryAGI.OpenAI.SessionErrorResource error,
-            global::tryAGI.OpenAI.SessionEventErrorType type = global::tryAGI.OpenAI.SessionEventErrorType.Error)
+            string? obfuscation,
+            string type = "error")
         {
             this.Type = type;
             this.EventId = eventId ?? throw new global::System.ArgumentNullException(nameof(eventId));
             this.SessionId = sessionId ?? throw new global::System.ArgumentNullException(nameof(sessionId));
             this.Error = error ?? throw new global::System.ArgumentNullException(nameof(error));
+            this.Obfuscation = obfuscation;
         }
 
         /// <summary>

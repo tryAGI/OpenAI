@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `additional_tools`.<br/>
         /// Default Value: additional_tools
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AdditionalToolsType.AdditionalTools</default>
+        /// <default>"additional_tools"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AdditionalToolsTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AdditionalToolsType Type { get; set; } = global::tryAGI.OpenAI.AdditionalToolsType.AdditionalTools;
+        public string Type { get; set; } = "additional_tools";
 
         /// <summary>
         /// The unique ID of the additional tools item.
@@ -37,7 +36,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.Tool> Tools { get; set; }
+        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ReplayTool> Tools { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -67,8 +66,8 @@ namespace tryAGI.OpenAI
         public AdditionalTools(
             string id,
             global::tryAGI.OpenAI.MessageRole role,
-            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.Tool> tools,
-            global::tryAGI.OpenAI.AdditionalToolsType type = global::tryAGI.OpenAI.AdditionalToolsType.AdditionalTools)
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ReplayTool> tools,
+            string type = "additional_tools")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

@@ -30,18 +30,17 @@ namespace tryAGI.OpenAI
         /// The type of the function tool call output. Always `function_call_output`.<br/>
         /// Default Value: function_call_output
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaFunctionCallOutputItemParamType.FunctionCallOutput</default>
+        /// <default>"function_call_output"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaFunctionCallOutputItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaFunctionCallOutputItemParamType Type { get; set; } = global::tryAGI.OpenAI.BetaFunctionCallOutputItemParamType.FunctionCallOutput;
+        public string Type { get; set; } = "function_call_output";
 
         /// <summary>
         /// Text, image, or file output of the function tool call.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("output")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.OutputVariant2Item6>>))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.OutputVariant2Item2>>))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::tryAGI.OpenAI.OneOf<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.OutputVariant2Item6>> Output { get; set; }
+        public required global::tryAGI.OpenAI.OneOf<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.OutputVariant2Item2>> Output { get; set; }
 
         /// <summary>
         ///
@@ -94,7 +93,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaFunctionCallOutputItemParam(
-            global::tryAGI.OpenAI.OneOf<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.OutputVariant2Item6>> output,
+            global::tryAGI.OpenAI.OneOf<string, global::System.Collections.Generic.IList<global::tryAGI.OpenAI.OutputVariant2Item2>> output,
             global::tryAGI.OpenAI.BetaAgentTagParam? agent,
             string? id,
             string? callId,
@@ -102,7 +101,7 @@ namespace tryAGI.OpenAI
             string? @namespace,
             global::tryAGI.OpenAI.BetaToolCallCallerParam? caller,
             global::tryAGI.OpenAI.BetaFunctionCallItemStatus? status,
-            global::tryAGI.OpenAI.BetaFunctionCallOutputItemParamType type = global::tryAGI.OpenAI.BetaFunctionCallOutputItemParamType.FunctionCallOutput)
+            string type = "function_call_output")
         {
             this.Agent = agent;
             this.Id = id;

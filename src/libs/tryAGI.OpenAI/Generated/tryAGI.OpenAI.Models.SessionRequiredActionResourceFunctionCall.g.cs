@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `function_call`.<br/>
         /// Default Value: function_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionRequiredActionResourceFunctionCallType.FunctionCall</default>
+        /// <default>"function_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionRequiredActionResourceFunctionCallTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionRequiredActionResourceFunctionCallType Type { get; set; } = global::tryAGI.OpenAI.SessionRequiredActionResourceFunctionCallType.FunctionCall;
+        public string Type { get; set; } = "function_call";
 
         /// <summary>
         /// The ID of the turn that requested the function call.
@@ -78,7 +77,7 @@ namespace tryAGI.OpenAI
             string callId,
             string name,
             object arguments,
-            global::tryAGI.OpenAI.SessionRequiredActionResourceFunctionCallType type = global::tryAGI.OpenAI.SessionRequiredActionResourceFunctionCallType.FunctionCall)
+            string type = "function_call")
         {
             this.Type = type;
             this.TurnId = turnId ?? throw new global::System.ArgumentNullException(nameof(turnId));

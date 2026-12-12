@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The object type, which is `skill.version`.<br/>
         /// Default Value: skill.version
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SkillVersionResourceObject.SkillVersion</default>
+        /// <default>"skill.version"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SkillVersionResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.SkillVersionResourceObject Object { get; set; } = global::tryAGI.OpenAI.SkillVersionResourceObject.SkillVersion;
+        public string Object { get; set; } = "skill.version";
 
         /// <summary>
         /// Unique identifier for the skill version.
@@ -100,7 +99,7 @@ namespace tryAGI.OpenAI
             int createdAt,
             string name,
             string description,
-            global::tryAGI.OpenAI.SkillVersionResourceObject @object = global::tryAGI.OpenAI.SkillVersionResourceObject.SkillVersion)
+            string @object = "skill.version")
         {
             this.Object = @object;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

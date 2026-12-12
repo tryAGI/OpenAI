@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `client_secret_post`.<br/>
         /// Default Value: client_secret_post
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPostType.ClientSecretPost</default>
+        /// <default>"client_secret_post"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.McpOauthTokenEndpointAuthResourceClientSecretPostTypeJsonConverter))]
-        public global::tryAGI.OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPostType Type { get; set; } = global::tryAGI.OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPostType.ClientSecretPost;
+        public string Type { get; set; } = "client_secret_post";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public McpOauthTokenEndpointAuthResourceClientSecretPost(
-            global::tryAGI.OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPostType type = global::tryAGI.OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPostType.ClientSecretPost)
+            string type = "client_secret_post")
         {
             this.Type = type;
         }

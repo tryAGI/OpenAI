@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `find_in_page`.<br/>
         /// Default Value: find_in_page
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.WebSearchActionResourceFindInPageType.FindInPage</default>
+        /// <default>"find_in_page"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.WebSearchActionResourceFindInPageTypeJsonConverter))]
-        public global::tryAGI.OpenAI.WebSearchActionResourceFindInPageType Type { get; set; } = global::tryAGI.OpenAI.WebSearchActionResourceFindInPageType.FindInPage;
+        public string Type { get; set; } = "find_in_page";
 
         /// <summary>
         /// The URL of the page that was searched.
@@ -54,7 +53,7 @@ namespace tryAGI.OpenAI
         public WebSearchActionResourceFindInPage(
             string? url,
             string? pattern,
-            global::tryAGI.OpenAI.WebSearchActionResourceFindInPageType type = global::tryAGI.OpenAI.WebSearchActionResourceFindInPageType.FindInPage)
+            string type = "find_in_page")
         {
             this.Type = type;
             this.Url = url;

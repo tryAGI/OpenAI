@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Unconstrained text format. Always `text`.<br/>
         /// Default Value: text
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CustomTextFormatParamType.Text</default>
+        /// <default>"text"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CustomTextFormatParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CustomTextFormatParamType Type { get; set; } = global::tryAGI.OpenAI.CustomTextFormatParamType.Text;
+        public string Type { get; set; } = "text";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public CustomTextFormatParam(
-            global::tryAGI.OpenAI.CustomTextFormatParamType type = global::tryAGI.OpenAI.CustomTextFormatParamType.Text)
+            string type = "text")
         {
             this.Type = type;
         }

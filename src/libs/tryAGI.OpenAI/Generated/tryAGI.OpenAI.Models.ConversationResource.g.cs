@@ -19,10 +19,9 @@ namespace tryAGI.OpenAI
         /// The object type, which is always `conversation`.<br/>
         /// Default Value: conversation
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ConversationResourceObject.Conversation</default>
+        /// <default>"conversation"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ConversationResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.ConversationResourceObject Object { get; set; } = global::tryAGI.OpenAI.ConversationResourceObject.Conversation;
+        public string Object { get; set; } = "conversation";
 
         /// <summary>
         /// Set of 16 key-value pairs that can be attached to an object. This can be         useful for storing additional information about the object in a structured         format, and querying for objects via API or the dashboard.<br/>
@@ -69,7 +68,7 @@ namespace tryAGI.OpenAI
             string id,
             global::System.Collections.Generic.Dictionary<string, string> metadata,
             int createdAt,
-            global::tryAGI.OpenAI.ConversationResourceObject @object = global::tryAGI.OpenAI.ConversationResourceObject.Conversation)
+            string @object = "conversation")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

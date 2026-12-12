@@ -49,6 +49,18 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.BetaWebSearchToolSearchContextSize? SearchContextSize { get; set; }
 
         /// <summary>
+        /// The content types to include in web search results.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("search_content_types")]
+        public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaSearchContentType>? SearchContentTypes { get; set; }
+
+        /// <summary>
+        /// Image settings applied to web search.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("image_settings")]
+        public global::tryAGI.OpenAI.BetaWebSearchImageSettingsParam? ImageSettings { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -75,6 +87,12 @@ namespace tryAGI.OpenAI
         /// High level guidance for the amount of context window space to use for the search. One of `low`, `medium`, or `high`. `medium` is the default.<br/>
         /// Default Value: medium
         /// </param>
+        /// <param name="searchContentTypes">
+        /// The content types to include in web search results.
+        /// </param>
+        /// <param name="imageSettings">
+        /// Image settings applied to web search.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -83,13 +101,17 @@ namespace tryAGI.OpenAI
             bool? externalWebAccess,
             global::tryAGI.OpenAI.BetaWebSearchToolFilters? filters,
             global::tryAGI.OpenAI.BetaWebSearchApproximateLocationWebSearchApproximateLocation? userLocation,
-            global::tryAGI.OpenAI.BetaWebSearchToolSearchContextSize? searchContextSize)
+            global::tryAGI.OpenAI.BetaWebSearchToolSearchContextSize? searchContextSize,
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaSearchContentType>? searchContentTypes,
+            global::tryAGI.OpenAI.BetaWebSearchImageSettingsParam? imageSettings)
         {
             this.Type = type;
             this.ExternalWebAccess = externalWebAccess;
             this.Filters = filters;
             this.UserLocation = userLocation;
             this.SearchContextSize = searchContextSize;
+            this.SearchContentTypes = searchContentTypes;
+            this.ImageSettings = imageSettings;
         }
 
         /// <summary>

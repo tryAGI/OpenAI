@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The content type. Always `output_text`.<br/>
         /// Default Value: output_text
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaOutputTextContentParamType.OutputText</default>
+        /// <default>"output_text"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaOutputTextContentParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaOutputTextContentParamType Type { get; set; } = global::tryAGI.OpenAI.BetaOutputTextContentParamType.OutputText;
+        public string Type { get; set; } = "output_text";
 
         /// <summary>
         /// The text content.
@@ -28,7 +27,7 @@ namespace tryAGI.OpenAI
         /// Citations associated with the text content.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("annotations")]
-        public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.AnnotationsItem4>? Annotations { get; set; }
+        public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.AnnotationsItem3>? Annotations { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -54,8 +53,8 @@ namespace tryAGI.OpenAI
 #endif
         public BetaOutputTextContentParam(
             string text,
-            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.AnnotationsItem4>? annotations,
-            global::tryAGI.OpenAI.BetaOutputTextContentParamType type = global::tryAGI.OpenAI.BetaOutputTextContentParamType.OutputText)
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.AnnotationsItem3>? annotations,
+            string type = "output_text")
         {
             this.Type = type;
             this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));

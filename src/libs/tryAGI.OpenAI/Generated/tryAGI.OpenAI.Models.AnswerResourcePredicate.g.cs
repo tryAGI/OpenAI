@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `predicate`.<br/>
         /// Default Value: predicate
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AnswerResourcePredicateType.Predicate</default>
+        /// <default>"predicate"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AnswerResourcePredicateTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AnswerResourcePredicateType Type { get; set; } = global::tryAGI.OpenAI.AnswerResourcePredicateType.Predicate;
+        public string Type { get; set; } = "predicate";
 
         /// <summary>
         ///
@@ -51,7 +50,7 @@ namespace tryAGI.OpenAI
         public AnswerResourcePredicate(
             double probability,
             string? name,
-            global::tryAGI.OpenAI.AnswerResourcePredicateType type = global::tryAGI.OpenAI.AnswerResourcePredicateType.Predicate)
+            string type = "predicate")
         {
             this.Type = type;
             this.Name = name;

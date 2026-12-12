@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The environment type. Always `container_reference`.<br/>
         /// Default Value: container_reference
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaContainerReferenceResourceType.ContainerReference</default>
+        /// <default>"container_reference"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaContainerReferenceResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaContainerReferenceResourceType Type { get; set; } = global::tryAGI.OpenAI.BetaContainerReferenceResourceType.ContainerReference;
+        public string Type { get; set; } = "container_reference";
 
         /// <summary>
         ///
@@ -43,7 +42,7 @@ namespace tryAGI.OpenAI
 #endif
         public BetaContainerReferenceResource(
             string containerId,
-            global::tryAGI.OpenAI.BetaContainerReferenceResourceType type = global::tryAGI.OpenAI.BetaContainerReferenceResourceType.ContainerReference)
+            string type = "container_reference")
         {
             this.Type = type;
             this.ContainerId = containerId ?? throw new global::System.ArgumentNullException(nameof(containerId));

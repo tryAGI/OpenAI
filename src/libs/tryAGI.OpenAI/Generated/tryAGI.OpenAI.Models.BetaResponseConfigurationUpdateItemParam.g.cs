@@ -4,9 +4,8 @@
 namespace tryAGI.OpenAI
 {
     /// <summary>
-    /// An update to the conversation's response configuration. The configuration<br/>
-    /// remains in effect for subsequent responses until it is replaced by another<br/>
-    /// configuration update.
+    /// An update to the conversation's response configuration. Supply reasoning,<br/>
+    /// text, or both. Each setting stays in effect until a later update replaces it.
     /// </summary>
     public sealed partial class BetaResponseConfigurationUpdateItemParam
     {
@@ -26,16 +25,21 @@ namespace tryAGI.OpenAI
         /// The item type. Always `configuration_update`.<br/>
         /// Default Value: configuration_update
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaResponseConfigurationUpdateItemParamType.ConfigurationUpdate</default>
+        /// <default>"configuration_update"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaResponseConfigurationUpdateItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaResponseConfigurationUpdateItemParamType Type { get; set; } = global::tryAGI.OpenAI.BetaResponseConfigurationUpdateItemParamType.ConfigurationUpdate;
+        public string Type { get; set; } = "configuration_update";
 
         /// <summary>
-        /// Updates to reasoning configuration. Only effort is supported.
+        /// Update the reasoning settings.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("reasoning")]
         public global::tryAGI.OpenAI.BetaResponseConfigurationUpdateItemParamReasoning? Reasoning { get; set; }
+
+        /// <summary>
+        /// The text output configuration for subsequent responses.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("text")]
+        public global::tryAGI.OpenAI.BetaResponseConfigurationUpdateItemParamText? Text { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -49,7 +53,10 @@ namespace tryAGI.OpenAI
         /// <param name="agent"></param>
         /// <param name="id"></param>
         /// <param name="reasoning">
-        /// Updates to reasoning configuration. Only effort is supported.
+        /// Update the reasoning settings.
+        /// </param>
+        /// <param name="text">
+        /// The text output configuration for subsequent responses.
         /// </param>
         /// <param name="type">
         /// The item type. Always `configuration_update`.<br/>
@@ -62,12 +69,14 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.BetaAgentTagParam? agent,
             string? id,
             global::tryAGI.OpenAI.BetaResponseConfigurationUpdateItemParamReasoning? reasoning,
-            global::tryAGI.OpenAI.BetaResponseConfigurationUpdateItemParamType type = global::tryAGI.OpenAI.BetaResponseConfigurationUpdateItemParamType.ConfigurationUpdate)
+            global::tryAGI.OpenAI.BetaResponseConfigurationUpdateItemParamText? text,
+            string type = "configuration_update")
         {
             this.Agent = agent;
             this.Id = id;
             this.Type = type;
             this.Reasoning = reasoning;
+            this.Text = text;
         }
 
         /// <summary>

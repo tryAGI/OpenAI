@@ -19,10 +19,9 @@ namespace tryAGI.OpenAI
         /// The object type. Always `agent.session.deleted`.<br/>
         /// Default Value: agent.session.deleted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DeletedSessionResourceObject.AgentSessionDeleted</default>
+        /// <default>"agent.session.deleted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DeletedSessionResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.DeletedSessionResourceObject Object { get; set; } = global::tryAGI.OpenAI.DeletedSessionResourceObject.AgentSessionDeleted;
+        public string Object { get; set; } = "agent.session.deleted";
 
         /// <summary>
         /// Whether the session has been removed from the public API. Always `true`. Physical cleanup may still be in progress.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public DeletedSessionResource(
             string id,
             bool deleted,
-            global::tryAGI.OpenAI.DeletedSessionResourceObject @object = global::tryAGI.OpenAI.DeletedSessionResourceObject.AgentSessionDeleted)
+            string @object = "agent.session.deleted")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

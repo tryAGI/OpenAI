@@ -18,10 +18,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `compaction_trigger`.<br/>
         /// Default Value: compaction_trigger
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CompactionTriggerItemParamType.CompactionTrigger</default>
+        /// <default>"compaction_trigger"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CompactionTriggerItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CompactionTriggerItemParamType Type { get; set; } = global::tryAGI.OpenAI.CompactionTriggerItemParamType.CompactionTrigger;
+        public string Type { get; set; } = "compaction_trigger";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -42,7 +41,7 @@ namespace tryAGI.OpenAI
 #endif
         public CompactionTriggerItemParam(
             string? id,
-            global::tryAGI.OpenAI.CompactionTriggerItemParamType type = global::tryAGI.OpenAI.CompactionTriggerItemParamType.CompactionTrigger)
+            string type = "compaction_trigger")
         {
             this.Id = id;
             this.Type = type;

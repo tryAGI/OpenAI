@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the file search tool. Always `file_search`.<br/>
         /// Default Value: file_search
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.FileSearchToolType.FileSearch</default>
+        /// <default>"file_search"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.FileSearchToolTypeJsonConverter))]
-        public global::tryAGI.OpenAI.FileSearchToolType Type { get; set; } = global::tryAGI.OpenAI.FileSearchToolType.FileSearch;
+        public string Type { get; set; } = "file_search";
 
         /// <summary>
         /// The IDs of the vector stores to search.
@@ -40,7 +39,7 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("filters")]
-        public global::tryAGI.OpenAI.Filters2? Filters { get; set; }
+        public global::tryAGI.OpenAI.Filters? Filters { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -72,8 +71,8 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<string> vectorStoreIds,
             int? maxNumResults,
             global::tryAGI.OpenAI.RankingOptions? rankingOptions,
-            global::tryAGI.OpenAI.Filters2? filters,
-            global::tryAGI.OpenAI.FileSearchToolType type = global::tryAGI.OpenAI.FileSearchToolType.FileSearch)
+            global::tryAGI.OpenAI.Filters? filters,
+            string type = "file_search")
         {
             this.Type = type;
             this.VectorStoreIds = vectorStoreIds ?? throw new global::System.ArgumentNullException(nameof(vectorStoreIds));

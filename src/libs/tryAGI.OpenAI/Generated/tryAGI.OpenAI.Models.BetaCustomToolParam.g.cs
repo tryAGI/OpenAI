@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the custom tool. Always `custom`.<br/>
         /// Default Value: custom
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaCustomToolParamType.Custom</default>
+        /// <default>"custom"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaCustomToolParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaCustomToolParamType Type { get; set; } = global::tryAGI.OpenAI.BetaCustomToolParamType.Custom;
+        public string Type { get; set; } = "custom";
 
         /// <summary>
         /// The name of the custom tool, used to identify it in tool calls.
@@ -40,8 +39,8 @@ namespace tryAGI.OpenAI
         /// The input format for the custom tool. Default is unconstrained text.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("format")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.Format3JsonConverter))]
-        public global::tryAGI.OpenAI.Format3? Format { get; set; }
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.Format2JsonConverter))]
+        public global::tryAGI.OpenAI.Format2? Format { get; set; }
 
         /// <summary>
         /// Whether this tool should be deferred and discovered via tool search.
@@ -91,10 +90,10 @@ namespace tryAGI.OpenAI
             string name,
             bool? async,
             string? description,
-            global::tryAGI.OpenAI.Format3? format,
+            global::tryAGI.OpenAI.Format2? format,
             bool? deferLoading,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaCallableToolAllowedCaller>? allowedCallers,
-            global::tryAGI.OpenAI.BetaCustomToolParamType type = global::tryAGI.OpenAI.BetaCustomToolParamType.Custom)
+            string type = "custom")
         {
             this.Type = type;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));

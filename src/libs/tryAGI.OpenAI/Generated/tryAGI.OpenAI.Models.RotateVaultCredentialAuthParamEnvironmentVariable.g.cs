@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `environment_variable`.<br/>
         /// Default Value: environment_variable
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.RotateVaultCredentialAuthParamEnvironmentVariableType.EnvironmentVariable</default>
+        /// <default>"environment_variable"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.RotateVaultCredentialAuthParamEnvironmentVariableTypeJsonConverter))]
-        public global::tryAGI.OpenAI.RotateVaultCredentialAuthParamEnvironmentVariableType Type { get; set; } = global::tryAGI.OpenAI.RotateVaultCredentialAuthParamEnvironmentVariableType.EnvironmentVariable;
+        public string Type { get; set; } = "environment_variable";
 
         /// <summary>
         /// The write-only replacement secret. Never returned in credential resources or supplied directly to sandbox code. Must be nonempty and must not contain carriage returns, newlines, or NUL bytes.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public RotateVaultCredentialAuthParamEnvironmentVariable(
             string secretValue,
-            global::tryAGI.OpenAI.RotateVaultCredentialAuthParamEnvironmentVariableType type = global::tryAGI.OpenAI.RotateVaultCredentialAuthParamEnvironmentVariableType.EnvironmentVariable)
+            string type = "environment_variable")
         {
             this.Type = type;
             this.SecretValue = secretValue ?? throw new global::System.ArgumentNullException(nameof(secretValue));

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `browser_authentication`.<br/>
         /// Default Value: browser_authentication
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthenticationType.BrowserAuthentication</default>
+        /// <default>"browser_authentication"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerUseApprovalRequestKindResourceBrowserAuthenticationTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthenticationType Type { get; set; } = global::tryAGI.OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthenticationType.BrowserAuthentication;
+        public string Type { get; set; } = "browser_authentication";
 
         /// <summary>
         /// Why the agent needs the user to sign in.
@@ -76,7 +75,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BrowserAuthenticationOptionResource> options,
             string? reason,
             string? credentialOrigin,
-            global::tryAGI.OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthenticationType type = global::tryAGI.OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthenticationType.BrowserAuthentication)
+            string type = "browser_authentication")
         {
             this.Type = type;
             this.Reason = reason;

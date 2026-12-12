@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The content type. Always `computer_screenshot`.<br/>
         /// Default Value: computer_screenshot
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerScreenshotResourceType.ComputerScreenshot</default>
+        /// <default>"computer_screenshot"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerScreenshotResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerScreenshotResourceType Type { get; set; } = global::tryAGI.OpenAI.ComputerScreenshotResourceType.ComputerScreenshot;
+        public string Type { get; set; } = "computer_screenshot";
 
         /// <summary>
         /// The complete JPEG image as a base64 data URL.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public ComputerScreenshotResource(
             string imageUrl,
-            global::tryAGI.OpenAI.ComputerScreenshotResourceType type = global::tryAGI.OpenAI.ComputerScreenshotResourceType.ComputerScreenshot)
+            string type = "computer_screenshot")
         {
             this.Type = type;
             this.ImageUrl = imageUrl ?? throw new global::System.ArgumentNullException(nameof(imageUrl));

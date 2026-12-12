@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The citation type. Always `file_citation`.<br/>
         /// Default Value: file_citation
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaFileCitationParamType.FileCitation</default>
+        /// <default>"file_citation"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaFileCitationParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaFileCitationParamType Type { get; set; } = global::tryAGI.OpenAI.BetaFileCitationParamType.FileCitation;
+        public string Type { get; set; } = "file_citation";
 
         /// <summary>
         /// The index of the file in the list of files.
@@ -70,7 +69,7 @@ namespace tryAGI.OpenAI
             int index,
             string fileId,
             string filename,
-            global::tryAGI.OpenAI.BetaFileCitationParamType type = global::tryAGI.OpenAI.BetaFileCitationParamType.FileCitation)
+            string type = "file_citation")
         {
             this.Type = type;
             this.Index = index;

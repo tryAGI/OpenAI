@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// References a container created with the /v1/containers endpoint<br/>
         /// Default Value: container_reference
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaContainerReferenceParamType.ContainerReference</default>
+        /// <default>"container_reference"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaContainerReferenceParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaContainerReferenceParamType Type { get; set; } = global::tryAGI.OpenAI.BetaContainerReferenceParamType.ContainerReference;
+        public string Type { get; set; } = "container_reference";
 
         /// <summary>
         /// The ID of the referenced container.<br/>
@@ -48,7 +47,7 @@ namespace tryAGI.OpenAI
 #endif
         public BetaContainerReferenceParam(
             string containerId,
-            global::tryAGI.OpenAI.BetaContainerReferenceParamType type = global::tryAGI.OpenAI.BetaContainerReferenceParamType.ContainerReference)
+            string type = "container_reference")
         {
             this.Type = type;
             this.ContainerId = containerId ?? throw new global::System.ArgumentNullException(nameof(containerId));

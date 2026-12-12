@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.turn.item.added`.<br/>
         /// Default Value: agent.session.turn.item.added
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionEventAgentSessionTurnItemAddedType.AgentSessionTurnItemAdded</default>
+        /// <default>"agent.session.turn.item.added"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionEventAgentSessionTurnItemAddedTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionEventAgentSessionTurnItemAddedType Type { get; set; } = global::tryAGI.OpenAI.SessionEventAgentSessionTurnItemAddedType.AgentSessionTurnItemAdded;
+        public string Type { get; set; } = "agent.session.turn.item.added";
 
         /// <summary>
         /// The unique ID of the event.
@@ -52,6 +51,12 @@ namespace tryAGI.OpenAI
         public required global::tryAGI.OpenAI.SessionTurnItemResource Item { get; set; }
 
         /// <summary>
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("obfuscation")]
+        public string? Obfuscation { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -75,6 +80,9 @@ namespace tryAGI.OpenAI
         /// <param name="outputIndex">
         /// The index of the item in the turn output, when the item is agent output.
         /// </param>
+        /// <param name="obfuscation">
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `agent.session.turn.item.added`.<br/>
         /// Default Value: agent.session.turn.item.added
@@ -88,7 +96,8 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.SessionTurnItemResource item,
             string? turnId,
             long? outputIndex,
-            global::tryAGI.OpenAI.SessionEventAgentSessionTurnItemAddedType type = global::tryAGI.OpenAI.SessionEventAgentSessionTurnItemAddedType.AgentSessionTurnItemAdded)
+            string? obfuscation,
+            string type = "agent.session.turn.item.added")
         {
             this.Type = type;
             this.EventId = eventId ?? throw new global::System.ArgumentNullException(nameof(eventId));
@@ -96,6 +105,7 @@ namespace tryAGI.OpenAI
             this.TurnId = turnId;
             this.OutputIndex = outputIndex;
             this.Item = item;
+            this.Obfuscation = obfuscation;
         }
 
         /// <summary>

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `inline`.<br/>
         /// Default Value: inline
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.HostedEnvironmentFileResourceInlineType.Inline</default>
+        /// <default>"inline"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.HostedEnvironmentFileResourceInlineTypeJsonConverter))]
-        public global::tryAGI.OpenAI.HostedEnvironmentFileResourceInlineType Type { get; set; } = global::tryAGI.OpenAI.HostedEnvironmentFileResourceInlineType.Inline;
+        public string Type { get; set; } = "inline";
 
         /// <summary>
         /// The session-scoped ID of the file in the execution environment.
@@ -67,7 +66,7 @@ namespace tryAGI.OpenAI
             string id,
             string path,
             long sizeBytes,
-            global::tryAGI.OpenAI.HostedEnvironmentFileResourceInlineType type = global::tryAGI.OpenAI.HostedEnvironmentFileResourceInlineType.Inline)
+            string type = "inline")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

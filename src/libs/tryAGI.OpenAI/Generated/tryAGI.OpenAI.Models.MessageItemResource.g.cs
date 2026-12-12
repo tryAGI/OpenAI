@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `message`.<br/>
         /// Default Value: message
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.MessageItemResourceType.Message</default>
+        /// <default>"message"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.MessageItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.MessageItemResourceType Type { get; set; } = global::tryAGI.OpenAI.MessageItemResourceType.Message;
+        public string Type { get; set; } = "message";
 
         /// <summary>
         /// The ID of this item, or null for legacy user messages whose ID was not recorded.
@@ -100,7 +99,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.OutputItemStatusResource status,
             string? id,
             global::tryAGI.OpenAI.MessagePhaseResource? phase,
-            global::tryAGI.OpenAI.MessageItemResourceType type = global::tryAGI.OpenAI.MessageItemResourceType.Message)
+            string type = "message")
         {
             this.Type = type;
             this.Id = id;

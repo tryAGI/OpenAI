@@ -19,10 +19,9 @@ namespace tryAGI.OpenAI
         /// The object type, which is always `video`.<br/>
         /// Default Value: video
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.VideoResourceObject.Video</default>
+        /// <default>"video"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.VideoResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.VideoResourceObject Object { get; set; } = global::tryAGI.OpenAI.VideoResourceObject.Video;
+        public string Object { get; set; } = "video";
 
         /// <summary>
         /// The video generation model that produced the job.
@@ -97,7 +96,7 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("error")]
-        public global::tryAGI.OpenAI.Error22? Error { get; set; }
+        public global::tryAGI.OpenAI.Error2? Error { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -153,8 +152,8 @@ namespace tryAGI.OpenAI
             int? expiresAt,
             string? prompt,
             string? remixedFromVideoId,
-            global::tryAGI.OpenAI.Error22? error,
-            global::tryAGI.OpenAI.VideoResourceObject @object = global::tryAGI.OpenAI.VideoResourceObject.Video)
+            global::tryAGI.OpenAI.Error2? error,
+            string @object = "video")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

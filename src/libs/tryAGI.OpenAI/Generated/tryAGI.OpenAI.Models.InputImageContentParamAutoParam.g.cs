@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the input item. Always `input_image`.<br/>
         /// Default Value: input_image
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.InputImageContentParamAutoParamType.InputImage</default>
+        /// <default>"input_image"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InputImageContentParamAutoParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.InputImageContentParamAutoParamType Type { get; set; } = global::tryAGI.OpenAI.InputImageContentParamAutoParamType.InputImage;
+        public string Type { get; set; } = "input_image";
 
         /// <summary>
         ///
@@ -66,7 +65,7 @@ namespace tryAGI.OpenAI
             string? fileId,
             global::tryAGI.OpenAI.DetailEnum? detail,
             global::tryAGI.OpenAI.PromptCacheBreakpointParam? promptCacheBreakpoint,
-            global::tryAGI.OpenAI.InputImageContentParamAutoParamType type = global::tryAGI.OpenAI.InputImageContentParamAutoParamType.InputImage)
+            string type = "input_image")
         {
             this.Type = type;
             this.ImageUrl = imageUrl;

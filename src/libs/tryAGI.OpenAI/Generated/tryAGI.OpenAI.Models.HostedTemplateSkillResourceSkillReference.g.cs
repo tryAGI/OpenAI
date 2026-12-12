@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `skill_reference`.<br/>
         /// Default Value: skill_reference
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.HostedTemplateSkillResourceSkillReferenceType.SkillReference</default>
+        /// <default>"skill_reference"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.HostedTemplateSkillResourceSkillReferenceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.HostedTemplateSkillResourceSkillReferenceType Type { get; set; } = global::tryAGI.OpenAI.HostedTemplateSkillResourceSkillReferenceType.SkillReference;
+        public string Type { get; set; } = "skill_reference";
 
         /// <summary>
         /// The referenced skill ID.
@@ -55,7 +54,7 @@ namespace tryAGI.OpenAI
         public HostedTemplateSkillResourceSkillReference(
             string skillId,
             string? version,
-            global::tryAGI.OpenAI.HostedTemplateSkillResourceSkillReferenceType type = global::tryAGI.OpenAI.HostedTemplateSkillResourceSkillReferenceType.SkillReference)
+            string type = "skill_reference")
         {
             this.Type = type;
             this.SkillId = skillId ?? throw new global::System.ArgumentNullException(nameof(skillId));

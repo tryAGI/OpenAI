@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The operation type. Always `delete_file`.<br/>
         /// Default Value: delete_file
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ApplyPatchDeleteFileOperationParamType.DeleteFile</default>
+        /// <default>"delete_file"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ApplyPatchDeleteFileOperationParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ApplyPatchDeleteFileOperationParamType Type { get; set; } = global::tryAGI.OpenAI.ApplyPatchDeleteFileOperationParamType.DeleteFile;
+        public string Type { get; set; } = "delete_file";
 
         /// <summary>
         /// Path of the file to delete relative to the workspace root.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public ApplyPatchDeleteFileOperationParam(
             string path,
-            global::tryAGI.OpenAI.ApplyPatchDeleteFileOperationParamType type = global::tryAGI.OpenAI.ApplyPatchDeleteFileOperationParamType.DeleteFile)
+            string type = "delete_file")
         {
             this.Type = type;
             this.Path = path ?? throw new global::System.ArgumentNullException(nameof(path));

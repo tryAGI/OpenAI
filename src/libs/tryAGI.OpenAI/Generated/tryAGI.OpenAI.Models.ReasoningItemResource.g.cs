@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `reasoning`.<br/>
         /// Default Value: reasoning
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ReasoningItemResourceType.Reasoning</default>
+        /// <default>"reasoning"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ReasoningItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ReasoningItemResourceType Type { get; set; } = global::tryAGI.OpenAI.ReasoningItemResourceType.Reasoning;
+        public string Type { get; set; } = "reasoning";
 
         /// <summary>
         /// The ID of the reasoning item.
@@ -77,7 +76,7 @@ namespace tryAGI.OpenAI
             string turnId,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.SummaryTextResource> summary,
             global::tryAGI.OpenAI.OutputItemStatusResource? status,
-            global::tryAGI.OpenAI.ReasoningItemResourceType type = global::tryAGI.OpenAI.ReasoningItemResourceType.Reasoning)
+            string type = "reasoning")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

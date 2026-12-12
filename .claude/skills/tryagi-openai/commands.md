@@ -14,11 +14,16 @@ Full per-command reference derived from the OpenAPI spec. For the short overview
 | `create-agent-environment-template` | `POST /agents/environments/templates` | Create an agent environment template |
 | `create-agent-session` | `POST /agents/sessions` | Create an agent session |
 | `create-agent-session-events` | `POST /agents/sessions/{session_id}/events` | Create agent session input events |
+| `create-history-store` | `POST /agents/history_stores` | Create a history store |
+| `create-memory-note` | `POST /agents/memory_stores/{store_id}/notes` | Create a memory note |
+| `create-memory-store` | `POST /agents/memory_stores` | Create a memory store |
 | `delete-agent` | `DELETE /agents/{agent_id}` | Delete an agent |
 | `delete-agent-automation` | `DELETE /agents/automations/{automation_id}` | Delete an automation |
 | `delete-agent-environment-template` | `DELETE /agents/environments/templates/{environment_template_id}` | Delete an agent environment template |
 | `delete-agent-session` | `DELETE /agents/sessions/{session_id}` | Delete an agent session |
 | `delete-agent-session-artifact` | `DELETE /agents/sessions/{session_id}/artifacts/{artifact_id}` | Delete an agent session artifact |
+| `delete-history-store` | `DELETE /agents/history_stores/{store_id}` | Delete a history store |
+| `delete-memory-note` | `DELETE /agents/memory_stores/{store_id}/notes/{note_id}` | Delete a memory note |
 | `get-agent-automation` | `GET /agents/automations/{automation_id}` | Get an automation |
 | `get-agent-automation-invocation` | `GET /agents/automations/{automation_id}/invocations/{invocation_id}` | Get an automation invocation |
 | `list-agent-automation-invocations` | `GET /agents/automations/{automation_id}/invocations` | List automation invocations |
@@ -38,6 +43,10 @@ Full per-command reference derived from the OpenAPI spec. For the short overview
 | `list-agent-session-turns` | `GET /agents/sessions/{session_id}/turns` | List agent session turns |
 | `list-agent-sessions` | `GET /agents/sessions` | List agent sessions |
 | `list-agents` | `GET /agents` | List agents |
+| `list-history-store-sessions` | `GET /agents/history_stores/{store_id}/sessions` | List history store sessions |
+| `list-history-stores` | `GET /agents/history_stores` | List history stores |
+| `list-memory-notes` | `GET /agents/memory_stores/{store_id}/notes` | List memory notes |
+| `list-memory-stores` | `GET /agents/memory_stores` | List memory stores |
 | `pause-agent-automation` | `POST /agents/automations/{automation_id}/pause` | Pause an automation |
 | `resume-agent-automation` | `POST /agents/automations/{automation_id}/resume` | Resume an automation |
 | `retrieve-agent` | `GET /agents/{agent_id}` | Retrieve an agent |
@@ -49,10 +58,16 @@ Full per-command reference derived from the OpenAPI spec. For the short overview
 | `retrieve-agent-session-subagent` | `GET /agents/sessions/{session_id}/subagents/{subagent_id}` | Retrieve a session subagent |
 | `retrieve-agent-session-subagent-turn` | `GET /agents/sessions/{session_id}/subagents/{subagent_id}/turns/{turn_id}` | Retrieve a subagent turn |
 | `retrieve-agent-session-turn` | `GET /agents/sessions/{session_id}/turns/{turn_id}` | Retrieve an agent session turn |
+| `retrieve-history-store` | `GET /agents/history_stores/{store_id}` | Retrieve a history store |
+| `retrieve-memory-note` | `GET /agents/memory_stores/{store_id}/notes/{note_id}` | Retrieve a memory note |
+| `retrieve-memory-store` | `GET /agents/memory_stores/{store_id}` | Retrieve a memory store |
 | `update-agent` | `POST /agents/{agent_id}` | Update an agent |
 | `update-agent-automation` | `POST /agents/automations/{automation_id}` | Update an automation |
 | `update-agent-environment-template` | `POST /agents/environments/templates/{environment_template_id}` | Update an agent environment template |
 | `update-agent-session` | `POST /agents/sessions/{session_id}` | Update an agent session |
+| `update-history-store` | `POST /agents/history_stores/{store_id}` | Update a history store |
+| `update-memory-note` | `POST /agents/memory_stores/{store_id}/notes/{note_id}` | Update a memory note |
+| `update-memory-store` | `POST /agents/memory_stores/{store_id}` | Update a memory store |
 
 ## `assistant`
 
@@ -87,7 +102,6 @@ Turn audio into text or text into audio.
 |---------|-------|-------------|
 | `create-speech` | `POST /audio/speech` | Create speech |
 | `create-transcription` | `POST /audio/transcriptions` | Create transcription |
-| `create-translation` | `POST /audio/translations` | Create translation |
 | `create-voice` | `POST /audio/voices` | Create voice |
 | `create-voice-consent` | `POST /audio/voice_consents` | Create voice consent |
 | `delete-voice` | `DELETE /audio/voices/{voice_id}` | Delete voice |
@@ -188,25 +202,6 @@ Get a vector representation of a given input that can be easily consumed by mach
 | Command | Route | Description |
 |---------|-------|-------------|
 | `create-embedding` | `POST /embeddings` | Create embeddings |
-
-## `eval`
-
-Manage and run evals in the OpenAI platform.
-
-| Command | Route | Description |
-|---------|-------|-------------|
-| `cancel-eval-run` | `POST /evals/{eval_id}/runs/{run_id}/cancel` | Cancel eval run |
-| `create-eval` | `POST /evals` | Create eval |
-| `create-eval-run` | `POST /evals/{eval_id}/runs` | Create eval run |
-| `delete-eval` | `DELETE /evals/{eval_id}` | Delete an eval |
-| `delete-eval-run` | `DELETE /evals/{eval_id}/runs/{run_id}` | Delete eval run |
-| `get-eval` | `GET /evals/{eval_id}` | Get an eval |
-| `get-eval-run` | `GET /evals/{eval_id}/runs/{run_id}` | Get an eval run |
-| `get-eval-run-output-item` | `GET /evals/{eval_id}/runs/{run_id}/output_items/{output_item_id}` | Get an output item of an eval run |
-| `get-eval-run-output-items` | `GET /evals/{eval_id}/runs/{run_id}/output_items` | Get eval run output items |
-| `get-eval-runs` | `GET /evals/{eval_id}/runs` | Get eval runs |
-| `list-evals` | `GET /evals` | List evals |
-| `update-eval` | `POST /evals/{eval_id}` | Update an eval |
 
 ## `file`
 
@@ -545,6 +540,7 @@ Use Uploads to upload large files in multiple parts.
 
 | Command | Route | Description |
 |---------|-------|-------------|
+| `addanexternalkeyconfigforanorganization` | `POST /organization/external_keys` | Add an external key config for an organization |
 | `admin-api-keys-create` | `POST /organization/admin_api_keys` | Create admin API key |
 | `admin-api-keys-delete` | `DELETE /organization/admin_api_keys/{key_id}` | Delete admin API key |
 | `admin-api-keys-get` | `GET /organization/admin_api_keys/{key_id}` | Retrieve admin API key |
@@ -553,40 +549,78 @@ Use Uploads to upload large files in multiple parts.
 | `create-chat-session-method` | `POST /chatkit/sessions` | Create a ChatKit session |
 | `create-container` | `POST /containers` | Create container |
 | `create-container-file` | `POST /containers/{container_id}/files` | Create container file |
+| `create-platformworkloadidentityfederationrule` | `POST /organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules` | Create Platform workload identity federation rule |
+| `create-platformworkloadidentityprovider` | `POST /organization/workload_identity_providers` | Create Platform workload identity provider |
 | `create-webhook-endpoint` | `POST /webhook_endpoints` | Create Webhook Endpoint |
+| `createahealthalertrule` | `POST /organization/health/alert_rules` | Create a health alert rule |
 | `createan-apikeyforaserviceaccount` | `POST /organization/projects/{project_id}/service_accounts/{service_account_id}/api_keys` | Create an API key for a service account |
 | `createanexternalstorageconfiguration` | `POST /organization/external_storage` | Create an external storage configuration |
+| `createaprojecthealthalertrule` | `POST /organization/projects/{project_id}/health/alert_rules` | Create a project health alert rule |
 | `createcontentprovenancecheck` | `POST /content_provenance_checks` | Create content provenance check |
 | `delete-container` | `DELETE /containers/{container_id}` | Delete a container |
 | `delete-container-file` | `DELETE /containers/{container_id}/files/{file_id}` | Delete a container file |
+| `delete-platformworkloadidentityfederationrule` | `DELETE /organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workload_identity_federation_rule_id}` | Delete Platform workload identity federation rule |
+| `delete-platformworkloadidentityprovider` | `DELETE /organization/workload_identity_providers/{workload_identity_provider_id}` | Delete Platform workload identity provider |
 | `delete-thread-method` | `DELETE /chatkit/threads/{thread_id}` | Delete a ChatKit thread |
 | `delete-webhook-endpoint` | `DELETE /webhook_endpoints/{webhook_endpoint_id}` | Delete Webhook Endpoint |
+| `deleteahealthalertrule` | `DELETE /organization/health/alert_rules/{alert_rule_id}` | Delete a health alert rule |
+| `deleteanexternalkeyconfigfortheuser'sorganization` | `DELETE /organization/external_keys/{external_key_id}` | Delete an external key config for the user's organization |
 | `deleteanexternalstorageconfiguration` | `DELETE /organization/external_storage/{external_storage_id}` | Delete an external storage configuration |
+| `deleteaprojecthealthalertrule` | `DELETE /organization/projects/{project_id}/health/alert_rules/{alert_rule_id}` | Delete a project health alert rule |
 | `deleteorganizationspendlimit` | `DELETE /organization/spend_limit` | Delete organization spend limit |
 | `deleteprojectspendlimit` | `DELETE /organization/projects/{project_id}/spend_limit` | Delete project spend limit |
+| `get-organization-profile` | `GET /organization` | Get organization |
 | `get-thread-method` | `GET /chatkit/threads/{thread_id}` | Retrieve a ChatKit thread |
 | `getanexternalstorageconfiguration` | `GET /organization/external_storage/{external_storage_id}` | Get an external storage configuration |
 | `getorganizationspendlimit` | `GET /organization/spend_limit` | Get organization spend limit |
+| `getorganizationtextwatermarkingsettings` | `GET /organization/text_watermarking` | Get organization text watermarking settings |
 | `getprojectsafetyalert` | `GET /safety/alerts/{id}` | Get project safety alert |
 | `getprojectspendlimit` | `GET /organization/projects/{project_id}/spend_limit` | Get project spend limit |
+| `getprojecttextwatermarkingsettings` | `GET /organization/projects/{project_id}/text_watermarking` | Get project text watermarking settings |
 | `getsafetycase` | `GET /safety/cases/{id}` | Get safety case |
 | `list-container-files` | `GET /containers/{container_id}/files` | List container files |
 | `list-containers` | `GET /containers` | List containers |
+| `list-platformworkloadidentityfederationrules` | `GET /organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules` | List Platform workload identity federation rules |
+| `list-platformworkloadidentityproviders` | `GET /organization/workload_identity_providers` | List Platform workload identity providers |
 | `list-thread-items-method` | `GET /chatkit/threads/{thread_id}/items` | List ChatKit thread items |
 | `list-threads-method` | `GET /chatkit/threads` | List ChatKit threads |
 | `list-webhook-endpoints` | `GET /webhook_endpoints` | List Webhook Endpoints |
 | `list-webhook-event-types` | `GET /webhook_event_types` | List Webhook Event Types |
 | `listexternalstorageconfigurations` | `GET /organization/external_storage` | List external storage configurations |
+| `listhealthalertrules` | `GET /organization/health/alert_rules` | List health alert rules |
+| `listprojecthealthalertrules` | `GET /organization/projects/{project_id}/health/alert_rules` | List project health alert rules |
+| `listtheexternalkeyconfigsregisteredontheuser'sorganization` | `GET /organization/external_keys` | List the external key configs registered on the user's organization |
 | `organization-decisionsusage` | `GET /organization/usage/decisions` | Decisions |
 | `retrieve-container` | `GET /containers/{container_id}` | Retrieve container |
 | `retrieve-container-file` | `GET /containers/{container_id}/files/{file_id}` | Retrieve container file |
 | `retrieve-container-file-content` | `GET /containers/{container_id}/files/{file_id}/content` | Retrieve container file content |
+| `retrieve-platformworkloadidentityfederationrule` | `GET /organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workload_identity_federation_rule_id}` | Retrieve Platform workload identity federation rule |
+| `retrieve-platformworkloadidentityprovider` | `GET /organization/workload_identity_providers/{workload_identity_provider_id}` | Retrieve Platform workload identity provider |
 | `retrieve-webhook-endpoint` | `GET /webhook_endpoints/{webhook_endpoint_id}` | Retrieve Webhook Endpoint |
+| `retrieveahealthalert` | `GET /organization/health/alerts/{alert_id}` | Retrieve a health alert |
+| `retrieveahealthalertrule` | `GET /organization/health/alert_rules/{alert_rule_id}` | Retrieve a health alert rule |
+| `retrieveanexternalkeyregistration` | `GET /organization/external_keys/{external_key_id}` | Retrieve an external key registration |
+| `retrieveaprojecthealthalert` | `GET /organization/projects/{project_id}/health/alerts/{alert_id}` | Retrieve a project health alert |
+| `retrieveaprojecthealthalertrule` | `GET /organization/projects/{project_id}/health/alert_rules/{alert_rule_id}` | Retrieve a project health alert rule |
+| `retrieveorganization-apikeysettings` | `GET /organization/api_key_settings` | Retrieve organization API key settings |
+| `retrieveorganizationservicetiersettings` | `GET /organization/service_tier_settings` | Retrieve organization service tier settings |
+| `retrieveprojectservicetiersettings` | `GET /organization/projects/{project_id}/service_tier_settings` | Retrieve project service tier settings |
 | `rotate-webhook-endpoint-signing-secret` | `POST /webhook_endpoints/{webhook_endpoint_id}/rotate_secret` | Rotate Webhook Endpoint Signing Secret |
 | `test-webhook-endpoint` | `POST /webhook_endpoints/{webhook_endpoint_id}/test` | Test Webhook Endpoint |
+| `update-organization-profile` | `POST /organization` | Update organization |
+| `update-platformworkloadidentityfederationrule` | `POST /organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workload_identity_federation_rule_id}` | Update Platform workload identity federation rule |
+| `update-platformworkloadidentityprovider` | `POST /organization/workload_identity_providers/{workload_identity_provider_id}` | Update Platform workload identity provider |
 | `update-webhook-endpoint` | `POST /webhook_endpoints/{webhook_endpoint_id}` | Update Webhook Endpoint |
+| `updateahealthalertrule` | `POST /organization/health/alert_rules/{alert_rule_id}` | Update a health alert rule |
+| `updateaprojecthealthalertrule` | `POST /organization/projects/{project_id}/health/alert_rules/{alert_rule_id}` | Update a project health alert rule |
+| `updateorganization-apikeysettings` | `POST /organization/api_key_settings` | Update organization API key settings |
+| `updateorganizationservicetiersettings` | `POST /organization/service_tier_settings` | Update organization service tier settings |
 | `updateorganizationspendlimit` | `POST /organization/spend_limit` | Update organization spend limit |
+| `updateorganizationtextwatermarkingsettings` | `POST /organization/text_watermarking` | Update organization text watermarking settings |
+| `updateprojectservicetiersettings` | `POST /organization/projects/{project_id}/service_tier_settings` | Update project service tier settings |
 | `updateprojectspendlimit` | `POST /organization/projects/{project_id}/spend_limit` | Update project spend limit |
+| `updateprojecttextwatermarkingsettings` | `POST /organization/projects/{project_id}/text_watermarking` | Update project text watermarking settings |
+| `validateanexternalkeyconfigfortheuser'sorganization` | `POST /organization/external_keys/{external_key_id}/validate` | Validate an external key config for the user's organization |
 | `validateanexternalstorageconfiguration` | `POST /organization/external_storage/{external_storage_id}/validate` | Validate an external storage configuration |
 
 ## Usage tips

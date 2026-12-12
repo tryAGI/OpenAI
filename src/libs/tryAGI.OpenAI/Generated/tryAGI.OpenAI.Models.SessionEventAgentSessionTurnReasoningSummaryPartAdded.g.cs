@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.turn.reasoning_summary_part.added`.<br/>
         /// Default Value: agent.session.turn.reasoning_summary_part.added
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartAddedType.AgentSessionTurnReasoningSummaryPartAdded</default>
+        /// <default>"agent.session.turn.reasoning_summary_part.added"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionEventAgentSessionTurnReasoningSummaryPartAddedTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartAddedType Type { get; set; } = global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartAddedType.AgentSessionTurnReasoningSummaryPartAdded;
+        public string Type { get; set; } = "agent.session.turn.reasoning_summary_part.added";
 
         /// <summary>
         /// The unique ID of the event.
@@ -66,6 +65,12 @@ namespace tryAGI.OpenAI
         public required global::tryAGI.OpenAI.SummaryTextResource Part { get; set; }
 
         /// <summary>
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("obfuscation")]
+        public string? Obfuscation { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -95,6 +100,9 @@ namespace tryAGI.OpenAI
         /// <param name="turnId">
         /// The ID of the turn associated with the event, when applicable.
         /// </param>
+        /// <param name="obfuscation">
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `agent.session.turn.reasoning_summary_part.added`.<br/>
         /// Default Value: agent.session.turn.reasoning_summary_part.added
@@ -110,7 +118,8 @@ namespace tryAGI.OpenAI
             long summaryIndex,
             global::tryAGI.OpenAI.SummaryTextResource part,
             string? turnId,
-            global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartAddedType type = global::tryAGI.OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartAddedType.AgentSessionTurnReasoningSummaryPartAdded)
+            string? obfuscation,
+            string type = "agent.session.turn.reasoning_summary_part.added")
         {
             this.Type = type;
             this.EventId = eventId ?? throw new global::System.ArgumentNullException(nameof(eventId));
@@ -120,6 +129,7 @@ namespace tryAGI.OpenAI
             this.OutputIndex = outputIndex;
             this.SummaryIndex = summaryIndex;
             this.Part = part ?? throw new global::System.ArgumentNullException(nameof(part));
+            this.Obfuscation = obfuscation;
         }
 
         /// <summary>

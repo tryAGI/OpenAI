@@ -19,10 +19,9 @@ namespace tryAGI.OpenAI
         /// The object type. Always `agent.deleted`.<br/>
         /// Default Value: agent.deleted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DeletedAgentResourceObject.AgentDeleted</default>
+        /// <default>"agent.deleted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DeletedAgentResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.DeletedAgentResourceObject Object { get; set; } = global::tryAGI.OpenAI.DeletedAgentResourceObject.AgentDeleted;
+        public string Object { get; set; } = "agent.deleted";
 
         /// <summary>
         /// Whether the agent was deleted. Always `true`.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public DeletedAgentResource(
             string id,
             bool deleted,
-            global::tryAGI.OpenAI.DeletedAgentResourceObject @object = global::tryAGI.OpenAI.DeletedAgentResourceObject.AgentDeleted)
+            string @object = "agent.deleted")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

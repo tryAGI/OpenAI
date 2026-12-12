@@ -609,80 +609,6 @@ namespace tryAGI.OpenAI
             : throw new global::System.InvalidOperationException($"Expected union variant 'CodeInterpreterCall' but the value was {ToString()}.");
 
         /// <summary>
-        /// A tool call to run a command on the local shell.
-        /// </summary>
-#if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.LocalShellToolCall? LocalShellCall { get; init; }
-#else
-        public global::tryAGI.OpenAI.LocalShellToolCall? LocalShellCall { get; }
-#endif
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(LocalShellCall))]
-#endif
-        public bool IsLocalShellCall => LocalShellCall != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickLocalShellCall(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::tryAGI.OpenAI.LocalShellToolCall? value)
-        {
-            value = LocalShellCall;
-            return IsLocalShellCall;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public global::tryAGI.OpenAI.LocalShellToolCall PickLocalShellCall() => LocalShellCall is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'LocalShellCall' but the value was {ToString()}.");
-
-        /// <summary>
-        /// The output of a local shell tool call.
-        /// </summary>
-#if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.LocalShellToolCallOutput? LocalShellCallOutput { get; init; }
-#else
-        public global::tryAGI.OpenAI.LocalShellToolCallOutput? LocalShellCallOutput { get; }
-#endif
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(LocalShellCallOutput))]
-#endif
-        public bool IsLocalShellCallOutput => LocalShellCallOutput != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickLocalShellCallOutput(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::tryAGI.OpenAI.LocalShellToolCallOutput? value)
-        {
-            value = LocalShellCallOutput;
-            return IsLocalShellCallOutput;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public global::tryAGI.OpenAI.LocalShellToolCallOutput PickLocalShellCallOutput() => LocalShellCallOutput is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'LocalShellCallOutput' but the value was {ToString()}.");
-
-        /// <summary>
         /// A tool call that executes one or more shell commands in a managed environment.
         /// </summary>
 #if NET6_0_OR_GREATER
@@ -1422,52 +1348,6 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator ItemField(global::tryAGI.OpenAI.LocalShellToolCall value) => new ItemField((global::tryAGI.OpenAI.LocalShellToolCall?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.LocalShellToolCall?(ItemField @this) => @this.LocalShellCall;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public ItemField(global::tryAGI.OpenAI.LocalShellToolCall? value)
-        {
-            LocalShellCall = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static ItemField FromLocalShellCall(global::tryAGI.OpenAI.LocalShellToolCall? value) => new ItemField(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator ItemField(global::tryAGI.OpenAI.LocalShellToolCallOutput value) => new ItemField((global::tryAGI.OpenAI.LocalShellToolCallOutput?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.LocalShellToolCallOutput?(ItemField @this) => @this.LocalShellCallOutput;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public ItemField(global::tryAGI.OpenAI.LocalShellToolCallOutput? value)
-        {
-            LocalShellCallOutput = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static ItemField FromLocalShellCallOutput(global::tryAGI.OpenAI.LocalShellToolCallOutput? value) => new ItemField(value);
-
-        /// <summary>
-        ///
-        /// </summary>
         public static implicit operator ItemField(global::tryAGI.OpenAI.FunctionShellCall value) => new ItemField((global::tryAGI.OpenAI.FunctionShellCall?)value);
 
         /// <summary>
@@ -1715,8 +1595,6 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.ReasoningItem? reasoning,
             global::tryAGI.OpenAI.CompactionBody? compaction,
             global::tryAGI.OpenAI.CodeInterpreterToolCall? codeInterpreterCall,
-            global::tryAGI.OpenAI.LocalShellToolCall? localShellCall,
-            global::tryAGI.OpenAI.LocalShellToolCallOutput? localShellCallOutput,
             global::tryAGI.OpenAI.FunctionShellCall? shellCall,
             global::tryAGI.OpenAI.FunctionShellCallOutput? shellCallOutput,
             global::tryAGI.OpenAI.ApplyPatchToolCall? applyPatchCall,
@@ -1745,8 +1623,6 @@ namespace tryAGI.OpenAI
             Reasoning = reasoning;
             Compaction = compaction;
             CodeInterpreterCall = codeInterpreterCall;
-            LocalShellCall = localShellCall;
-            LocalShellCallOutput = localShellCallOutput;
             ShellCall = shellCall;
             ShellCallOutput = shellCallOutput;
             ApplyPatchCall = applyPatchCall;
@@ -1773,8 +1649,6 @@ namespace tryAGI.OpenAI
             ApplyPatchCall as object ??
             ShellCallOutput as object ??
             ShellCall as object ??
-            LocalShellCallOutput as object ??
-            LocalShellCall as object ??
             CodeInterpreterCall as object ??
             Compaction as object ??
             Reasoning as object ??
@@ -1813,8 +1687,6 @@ namespace tryAGI.OpenAI
             Reasoning?.ToString() ??
             Compaction?.ToString() ??
             CodeInterpreterCall?.ToString() ??
-            LocalShellCall?.ToString() ??
-            LocalShellCallOutput?.ToString() ??
             ShellCall?.ToString() ??
             ShellCallOutput?.ToString() ??
             ApplyPatchCall?.ToString() ??
@@ -1832,7 +1704,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsLocalShellCall && !IsLocalShellCallOutput && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && IsCustomToolCallOutput;
+            return IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && IsMcpCall && !IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && IsCustomToolCall && !IsCustomToolCallOutput || !IsMessage && !IsProgram && !IsProgramOutput && !IsFunctionCall && !IsToolSearchCall && !IsToolSearchOutput && !IsAdditionalTools && !IsFunctionCallOutput && !IsFileSearchCall && !IsWebSearchCall && !IsImageGenerationCall && !IsComputerCall && !IsComputerToolCallOutputResource && !IsReasoning && !IsCompaction && !IsCodeInterpreterCall && !IsShellCall && !IsShellCallOutput && !IsApplyPatchCall && !IsApplyPatchCallOutput && !IsMcpListTools && !IsMcpApprovalRequest && !IsMcpApprovalResponse && !IsMcpCall && !IsCustomToolCall && IsCustomToolCallOutput;
         }
 
         /// <summary>
@@ -1855,8 +1727,6 @@ namespace tryAGI.OpenAI
             global::System.Func<global::tryAGI.OpenAI.ReasoningItem, TResult>? reasoning = null,
             global::System.Func<global::tryAGI.OpenAI.CompactionBody, TResult>? compaction = null,
             global::System.Func<global::tryAGI.OpenAI.CodeInterpreterToolCall, TResult>? codeInterpreterCall = null,
-            global::System.Func<global::tryAGI.OpenAI.LocalShellToolCall, TResult>? localShellCall = null,
-            global::System.Func<global::tryAGI.OpenAI.LocalShellToolCallOutput, TResult>? localShellCallOutput = null,
             global::System.Func<global::tryAGI.OpenAI.FunctionShellCall, TResult>? shellCall = null,
             global::System.Func<global::tryAGI.OpenAI.FunctionShellCallOutput, TResult>? shellCallOutput = null,
             global::System.Func<global::tryAGI.OpenAI.ApplyPatchToolCall, TResult>? applyPatchCall = null,
@@ -1938,53 +1808,45 @@ namespace tryAGI.OpenAI
             {
                 return codeInterpreterCall(__value15);
             }
-            else if (LocalShellCall is { } __value16 && localShellCall != null)
+            else if (ShellCall is { } __value16 && shellCall != null)
             {
-                return localShellCall(__value16);
+                return shellCall(__value16);
             }
-            else if (LocalShellCallOutput is { } __value17 && localShellCallOutput != null)
+            else if (ShellCallOutput is { } __value17 && shellCallOutput != null)
             {
-                return localShellCallOutput(__value17);
+                return shellCallOutput(__value17);
             }
-            else if (ShellCall is { } __value18 && shellCall != null)
+            else if (ApplyPatchCall is { } __value18 && applyPatchCall != null)
             {
-                return shellCall(__value18);
+                return applyPatchCall(__value18);
             }
-            else if (ShellCallOutput is { } __value19 && shellCallOutput != null)
+            else if (ApplyPatchCallOutput is { } __value19 && applyPatchCallOutput != null)
             {
-                return shellCallOutput(__value19);
+                return applyPatchCallOutput(__value19);
             }
-            else if (ApplyPatchCall is { } __value20 && applyPatchCall != null)
+            else if (McpListTools is { } __value20 && mcpListTools != null)
             {
-                return applyPatchCall(__value20);
+                return mcpListTools(__value20);
             }
-            else if (ApplyPatchCallOutput is { } __value21 && applyPatchCallOutput != null)
+            else if (McpApprovalRequest is { } __value21 && mcpApprovalRequest != null)
             {
-                return applyPatchCallOutput(__value21);
+                return mcpApprovalRequest(__value21);
             }
-            else if (McpListTools is { } __value22 && mcpListTools != null)
+            else if (McpApprovalResponse is { } __value22 && mcpApprovalResponse != null)
             {
-                return mcpListTools(__value22);
+                return mcpApprovalResponse(__value22);
             }
-            else if (McpApprovalRequest is { } __value23 && mcpApprovalRequest != null)
+            else if (McpCall is { } __value23 && mcpCall != null)
             {
-                return mcpApprovalRequest(__value23);
+                return mcpCall(__value23);
             }
-            else if (McpApprovalResponse is { } __value24 && mcpApprovalResponse != null)
+            else if (CustomToolCall is { } __value24 && customToolCall != null)
             {
-                return mcpApprovalResponse(__value24);
+                return customToolCall(__value24);
             }
-            else if (McpCall is { } __value25 && mcpCall != null)
+            else if (CustomToolCallOutput is { } __value25 && customToolCallOutput != null)
             {
-                return mcpCall(__value25);
-            }
-            else if (CustomToolCall is { } __value26 && customToolCall != null)
-            {
-                return customToolCall(__value26);
-            }
-            else if (CustomToolCallOutput is { } __value27 && customToolCallOutput != null)
-            {
-                return customToolCallOutput(__value27);
+                return customToolCallOutput(__value25);
             }
 
             return default(TResult);
@@ -2026,10 +1888,6 @@ namespace tryAGI.OpenAI
 
             global::System.Action<global::tryAGI.OpenAI.CodeInterpreterToolCall>? codeInterpreterCall = null,
 
-            global::System.Action<global::tryAGI.OpenAI.LocalShellToolCall>? localShellCall = null,
-
-            global::System.Action<global::tryAGI.OpenAI.LocalShellToolCallOutput>? localShellCallOutput = null,
-
             global::System.Action<global::tryAGI.OpenAI.FunctionShellCall>? shellCall = null,
 
             global::System.Action<global::tryAGI.OpenAI.FunctionShellCallOutput>? shellCallOutput = null,
@@ -2120,53 +1978,45 @@ namespace tryAGI.OpenAI
             {
                 codeInterpreterCall?.Invoke(__value15);
             }
-            else if (LocalShellCall is { } __value16)
+            else if (ShellCall is { } __value16)
             {
-                localShellCall?.Invoke(__value16);
+                shellCall?.Invoke(__value16);
             }
-            else if (LocalShellCallOutput is { } __value17)
+            else if (ShellCallOutput is { } __value17)
             {
-                localShellCallOutput?.Invoke(__value17);
+                shellCallOutput?.Invoke(__value17);
             }
-            else if (ShellCall is { } __value18)
+            else if (ApplyPatchCall is { } __value18)
             {
-                shellCall?.Invoke(__value18);
+                applyPatchCall?.Invoke(__value18);
             }
-            else if (ShellCallOutput is { } __value19)
+            else if (ApplyPatchCallOutput is { } __value19)
             {
-                shellCallOutput?.Invoke(__value19);
+                applyPatchCallOutput?.Invoke(__value19);
             }
-            else if (ApplyPatchCall is { } __value20)
+            else if (McpListTools is { } __value20)
             {
-                applyPatchCall?.Invoke(__value20);
+                mcpListTools?.Invoke(__value20);
             }
-            else if (ApplyPatchCallOutput is { } __value21)
+            else if (McpApprovalRequest is { } __value21)
             {
-                applyPatchCallOutput?.Invoke(__value21);
+                mcpApprovalRequest?.Invoke(__value21);
             }
-            else if (McpListTools is { } __value22)
+            else if (McpApprovalResponse is { } __value22)
             {
-                mcpListTools?.Invoke(__value22);
+                mcpApprovalResponse?.Invoke(__value22);
             }
-            else if (McpApprovalRequest is { } __value23)
+            else if (McpCall is { } __value23)
             {
-                mcpApprovalRequest?.Invoke(__value23);
+                mcpCall?.Invoke(__value23);
             }
-            else if (McpApprovalResponse is { } __value24)
+            else if (CustomToolCall is { } __value24)
             {
-                mcpApprovalResponse?.Invoke(__value24);
+                customToolCall?.Invoke(__value24);
             }
-            else if (McpCall is { } __value25)
+            else if (CustomToolCallOutput is { } __value25)
             {
-                mcpCall?.Invoke(__value25);
-            }
-            else if (CustomToolCall is { } __value26)
-            {
-                customToolCall?.Invoke(__value26);
-            }
-            else if (CustomToolCallOutput is { } __value27)
-            {
-                customToolCallOutput?.Invoke(__value27);
+                customToolCallOutput?.Invoke(__value25);
             }
         }
 
@@ -2190,8 +2040,6 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.ReasoningItem>? reasoning = null,
             global::System.Action<global::tryAGI.OpenAI.CompactionBody>? compaction = null,
             global::System.Action<global::tryAGI.OpenAI.CodeInterpreterToolCall>? codeInterpreterCall = null,
-            global::System.Action<global::tryAGI.OpenAI.LocalShellToolCall>? localShellCall = null,
-            global::System.Action<global::tryAGI.OpenAI.LocalShellToolCallOutput>? localShellCallOutput = null,
             global::System.Action<global::tryAGI.OpenAI.FunctionShellCall>? shellCall = null,
             global::System.Action<global::tryAGI.OpenAI.FunctionShellCallOutput>? shellCallOutput = null,
             global::System.Action<global::tryAGI.OpenAI.ApplyPatchToolCall>? applyPatchCall = null,
@@ -2273,53 +2121,45 @@ namespace tryAGI.OpenAI
             {
                 codeInterpreterCall?.Invoke(__value15);
             }
-            else if (LocalShellCall is { } __value16)
+            else if (ShellCall is { } __value16)
             {
-                localShellCall?.Invoke(__value16);
+                shellCall?.Invoke(__value16);
             }
-            else if (LocalShellCallOutput is { } __value17)
+            else if (ShellCallOutput is { } __value17)
             {
-                localShellCallOutput?.Invoke(__value17);
+                shellCallOutput?.Invoke(__value17);
             }
-            else if (ShellCall is { } __value18)
+            else if (ApplyPatchCall is { } __value18)
             {
-                shellCall?.Invoke(__value18);
+                applyPatchCall?.Invoke(__value18);
             }
-            else if (ShellCallOutput is { } __value19)
+            else if (ApplyPatchCallOutput is { } __value19)
             {
-                shellCallOutput?.Invoke(__value19);
+                applyPatchCallOutput?.Invoke(__value19);
             }
-            else if (ApplyPatchCall is { } __value20)
+            else if (McpListTools is { } __value20)
             {
-                applyPatchCall?.Invoke(__value20);
+                mcpListTools?.Invoke(__value20);
             }
-            else if (ApplyPatchCallOutput is { } __value21)
+            else if (McpApprovalRequest is { } __value21)
             {
-                applyPatchCallOutput?.Invoke(__value21);
+                mcpApprovalRequest?.Invoke(__value21);
             }
-            else if (McpListTools is { } __value22)
+            else if (McpApprovalResponse is { } __value22)
             {
-                mcpListTools?.Invoke(__value22);
+                mcpApprovalResponse?.Invoke(__value22);
             }
-            else if (McpApprovalRequest is { } __value23)
+            else if (McpCall is { } __value23)
             {
-                mcpApprovalRequest?.Invoke(__value23);
+                mcpCall?.Invoke(__value23);
             }
-            else if (McpApprovalResponse is { } __value24)
+            else if (CustomToolCall is { } __value24)
             {
-                mcpApprovalResponse?.Invoke(__value24);
+                customToolCall?.Invoke(__value24);
             }
-            else if (McpCall is { } __value25)
+            else if (CustomToolCallOutput is { } __value25)
             {
-                mcpCall?.Invoke(__value25);
-            }
-            else if (CustomToolCall is { } __value26)
-            {
-                customToolCall?.Invoke(__value26);
-            }
-            else if (CustomToolCallOutput is { } __value27)
-            {
-                customToolCallOutput?.Invoke(__value27);
+                customToolCallOutput?.Invoke(__value25);
             }
         }
 
@@ -2362,10 +2202,6 @@ namespace tryAGI.OpenAI
                 typeof(global::tryAGI.OpenAI.CompactionBody),
                 CodeInterpreterCall,
                 typeof(global::tryAGI.OpenAI.CodeInterpreterToolCall),
-                LocalShellCall,
-                typeof(global::tryAGI.OpenAI.LocalShellToolCall),
-                LocalShellCallOutput,
-                typeof(global::tryAGI.OpenAI.LocalShellToolCallOutput),
                 ShellCall,
                 typeof(global::tryAGI.OpenAI.FunctionShellCall),
                 ShellCallOutput,
@@ -2418,8 +2254,6 @@ namespace tryAGI.OpenAI
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ReasoningItem?>.Default.Equals(Reasoning, other.Reasoning) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.CompactionBody?>.Default.Equals(Compaction, other.Compaction) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.CodeInterpreterToolCall?>.Default.Equals(CodeInterpreterCall, other.CodeInterpreterCall) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.LocalShellToolCall?>.Default.Equals(LocalShellCall, other.LocalShellCall) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.LocalShellToolCallOutput?>.Default.Equals(LocalShellCallOutput, other.LocalShellCallOutput) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.FunctionShellCall?>.Default.Equals(ShellCall, other.ShellCall) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.FunctionShellCallOutput?>.Default.Equals(ShellCallOutput, other.ShellCallOutput) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ApplyPatchToolCall?>.Default.Equals(ApplyPatchCall, other.ApplyPatchCall) &&

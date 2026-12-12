@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: mcp_protocol_error
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaMCPProtocolErrorType.McpProtocolError</default>
+        /// <default>"mcp_protocol_error"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaMCPProtocolErrorTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaMCPProtocolErrorType Type { get; set; } = global::tryAGI.OpenAI.BetaMCPProtocolErrorType.McpProtocolError;
+        public string Type { get; set; } = "mcp_protocol_error";
 
         /// <summary>
         ///
@@ -50,7 +49,7 @@ namespace tryAGI.OpenAI
         public BetaMCPProtocolError(
             int code,
             string message,
-            global::tryAGI.OpenAI.BetaMCPProtocolErrorType type = global::tryAGI.OpenAI.BetaMCPProtocolErrorType.McpProtocolError)
+            string type = "mcp_protocol_error")
         {
             this.Type = type;
             this.Code = code;

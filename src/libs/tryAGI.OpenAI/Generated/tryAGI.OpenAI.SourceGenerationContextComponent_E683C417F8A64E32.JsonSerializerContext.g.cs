@@ -9,7 +9,7 @@ namespace tryAGI.OpenAI
         internal static readonly global::tryAGI.OpenAI.SourceGenerationContextMetadataScope MetadataScope = new(
                 new SharedMetadataResolver(),
                 new global::System.Func<global::tryAGI.OpenAI.SourceGenerationContextMetadataScope>[] {
-                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_473287F8298DBA71.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_577CD18F61CE9574.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_90DEC9B429E0F37D.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_A5FD1D2F2E72DDA4.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_ADA846A3E2DB3CDF.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_E21735419DF0415D.MetadataScope,
+                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_473287F8298DBA71.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_90DEC9B429E0F37D.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_A5FD1D2F2E72DDA4.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_E21735419DF0415D.MetadataScope,
                 }, ContributeConverters);
         internal static global::System.Text.Json.Serialization.JsonSerializerContext Default => MetadataScope.Default;
 
@@ -31,7 +31,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.AssistantMessageItemResource))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0008.Create_AssistantMessageItemResource(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0007.Create_AssistantMessageItemResource(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

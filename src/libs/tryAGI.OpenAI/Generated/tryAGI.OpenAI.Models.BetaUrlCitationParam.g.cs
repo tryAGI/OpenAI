@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The citation type. Always `url_citation`.<br/>
         /// Default Value: url_citation
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaUrlCitationParamType.UrlCitation</default>
+        /// <default>"url_citation"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaUrlCitationParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaUrlCitationParamType Type { get; set; } = global::tryAGI.OpenAI.BetaUrlCitationParamType.UrlCitation;
+        public string Type { get; set; } = "url_citation";
 
         /// <summary>
         /// The index of the first character of the citation in the message.
@@ -78,7 +77,7 @@ namespace tryAGI.OpenAI
             int endIndex,
             string url,
             string title,
-            global::tryAGI.OpenAI.BetaUrlCitationParamType type = global::tryAGI.OpenAI.BetaUrlCitationParamType.UrlCitation)
+            string type = "url_citation")
         {
             this.Type = type;
             this.StartIndex = startIndex;

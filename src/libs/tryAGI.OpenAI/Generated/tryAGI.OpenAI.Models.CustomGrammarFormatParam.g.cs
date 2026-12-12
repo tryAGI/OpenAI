@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Grammar format. Always `grammar`.<br/>
         /// Default Value: grammar
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CustomGrammarFormatParamType.Grammar</default>
+        /// <default>"grammar"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CustomGrammarFormatParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CustomGrammarFormatParamType Type { get; set; } = global::tryAGI.OpenAI.CustomGrammarFormatParamType.Grammar;
+        public string Type { get; set; } = "grammar";
 
         /// <summary>
         /// The syntax of the grammar definition. One of `lark` or `regex`.
@@ -57,7 +56,7 @@ namespace tryAGI.OpenAI
         public CustomGrammarFormatParam(
             global::tryAGI.OpenAI.GrammarSyntax1 syntax,
             string definition,
-            global::tryAGI.OpenAI.CustomGrammarFormatParamType type = global::tryAGI.OpenAI.CustomGrammarFormatParamType.Grammar)
+            string type = "grammar")
         {
             this.Type = type;
             this.Syntax = syntax;

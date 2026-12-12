@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `output_text`.<br/>
         /// Default Value: output_text
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.MessageContentResourceOutputTextType.OutputText</default>
+        /// <default>"output_text"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.MessageContentResourceOutputTextTypeJsonConverter))]
-        public global::tryAGI.OpenAI.MessageContentResourceOutputTextType Type { get; set; } = global::tryAGI.OpenAI.MessageContentResourceOutputTextType.OutputText;
+        public string Type { get; set; } = "output_text";
 
         /// <summary>
         /// The text produced by the assistant.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public MessageContentResourceOutputText(
             string text,
-            global::tryAGI.OpenAI.MessageContentResourceOutputTextType type = global::tryAGI.OpenAI.MessageContentResourceOutputTextType.OutputText)
+            string type = "output_text")
         {
             this.Type = type;
             this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));

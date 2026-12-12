@@ -18,10 +18,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: safety.alert
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SafetyAlertResourceObject.SafetyAlert</default>
+        /// <default>"safety.alert"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SafetyAlertResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.SafetyAlertResourceObject Object { get; set; } = global::tryAGI.OpenAI.SafetyAlertResourceObject.SafetyAlert;
+        public string Object { get; set; } = "safety.alert";
 
         /// <summary>
         ///
@@ -114,7 +113,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.SafetyAlertErrorType errorType,
             string? reason,
             string? detailedExplanation,
-            global::tryAGI.OpenAI.SafetyAlertResourceObject @object = global::tryAGI.OpenAI.SafetyAlertResourceObject.SafetyAlert)
+            string @object = "safety.alert")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

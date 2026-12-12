@@ -9,7 +9,7 @@ namespace tryAGI.OpenAI
         internal static readonly global::tryAGI.OpenAI.SourceGenerationContextMetadataScope MetadataScope = new(
                 new SharedMetadataResolver(),
                 new global::System.Func<global::tryAGI.OpenAI.SourceGenerationContextMetadataScope>[] {
-                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_05BF36C073875770.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_AD66C53D06A65194.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_C7241D8853AABFE5.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_D30874F2B064F13B.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_E2DB51D17D210122.MetadataScope,
+                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_05BF36C073875770.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_473287F8298DBA71.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_AD66C53D06A65194.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_C7241D8853AABFE5.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_D30874F2B064F13B.MetadataScope,
                 }, ContributeConverters);
         internal static global::System.Text.Json.Serialization.JsonSerializerContext Default => MetadataScope.Default;
 

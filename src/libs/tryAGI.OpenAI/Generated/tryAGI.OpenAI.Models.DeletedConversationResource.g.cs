@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: conversation.deleted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DeletedConversationResourceObject.ConversationDeleted</default>
+        /// <default>"conversation.deleted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DeletedConversationResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.DeletedConversationResourceObject Object { get; set; } = global::tryAGI.OpenAI.DeletedConversationResourceObject.ConversationDeleted;
+        public string Object { get; set; } = "conversation.deleted";
 
         /// <summary>
         ///
@@ -50,7 +49,7 @@ namespace tryAGI.OpenAI
         public DeletedConversationResource(
             bool deleted,
             string id,
-            global::tryAGI.OpenAI.DeletedConversationResourceObject @object = global::tryAGI.OpenAI.DeletedConversationResourceObject.ConversationDeleted)
+            string @object = "conversation.deleted")
         {
             this.Object = @object;
             this.Deleted = deleted;

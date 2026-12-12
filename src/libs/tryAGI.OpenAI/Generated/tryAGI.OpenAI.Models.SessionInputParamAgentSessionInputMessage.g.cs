@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.input.message`.<br/>
         /// Default Value: agent.session.input.message
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionInputParamAgentSessionInputMessageType.AgentSessionInputMessage</default>
+        /// <default>"agent.session.input.message"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionInputParamAgentSessionInputMessageTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionInputParamAgentSessionInputMessageType Type { get; set; } = global::tryAGI.OpenAI.SessionInputParamAgentSessionInputMessageType.AgentSessionInputMessage;
+        public string Type { get; set; } = "agent.session.input.message";
 
         /// <summary>
         /// The user messages to add to the session.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public SessionInputParamAgentSessionInputMessage(
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputMessageParam> input,
-            global::tryAGI.OpenAI.SessionInputParamAgentSessionInputMessageType type = global::tryAGI.OpenAI.SessionInputParamAgentSessionInputMessageType.AgentSessionInputMessage)
+            string type = "agent.session.input.message")
         {
             this.Type = type;
             this.Input = input ?? throw new global::System.ArgumentNullException(nameof(input));

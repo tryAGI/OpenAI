@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `computer_use`.<br/>
         /// Default Value: computer_use
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.PersistedAgentToolResourceComputerUseType.ComputerUse</default>
+        /// <default>"computer_use"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.PersistedAgentToolResourceComputerUseTypeJsonConverter))]
-        public global::tryAGI.OpenAI.PersistedAgentToolResourceComputerUseType Type { get; set; } = global::tryAGI.OpenAI.PersistedAgentToolResourceComputerUseType.ComputerUse;
+        public string Type { get; set; } = "computer_use";
 
         /// <summary>
         /// Whether computer tool outputs include screenshots.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public PersistedAgentToolResourceComputerUse(
             bool includeScreenshots,
-            global::tryAGI.OpenAI.PersistedAgentToolResourceComputerUseType type = global::tryAGI.OpenAI.PersistedAgentToolResourceComputerUseType.ComputerUse)
+            string type = "computer_use")
         {
             this.Type = type;
             this.IncludeScreenshots = includeScreenshots;

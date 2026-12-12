@@ -24,10 +24,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `compaction`.<br/>
         /// Default Value: compaction
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaCompactionSummaryItemParamType.Compaction</default>
+        /// <default>"compaction"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaCompactionSummaryItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaCompactionSummaryItemParamType Type { get; set; } = global::tryAGI.OpenAI.BetaCompactionSummaryItemParamType.Compaction;
+        public string Type { get; set; } = "compaction";
 
         /// <summary>
         /// The encrypted content of the compaction summary.
@@ -61,7 +60,7 @@ namespace tryAGI.OpenAI
             string encryptedContent,
             global::tryAGI.OpenAI.BetaAgentTagParam? agent,
             string? id,
-            global::tryAGI.OpenAI.BetaCompactionSummaryItemParamType type = global::tryAGI.OpenAI.BetaCompactionSummaryItemParamType.Compaction)
+            string type = "compaction")
         {
             this.Agent = agent;
             this.Id = id;

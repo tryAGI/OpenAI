@@ -12,16 +12,15 @@ namespace tryAGI.OpenAI
         /// The type of the shell tool. Always `shell`.<br/>
         /// Default Value: shell
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.FunctionShellToolParamType.Shell</default>
+        /// <default>"shell"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.FunctionShellToolParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.FunctionShellToolParamType Type { get; set; } = global::tryAGI.OpenAI.FunctionShellToolParamType.Shell;
+        public string Type { get; set; } = "shell";
 
         /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("environment")]
-        public global::tryAGI.OpenAI.EnvironmentVariant1? Environment { get; set; }
+        public global::tryAGI.OpenAI.EnvironmentVariant13? Environment { get; set; }
 
         /// <summary>
         ///
@@ -48,9 +47,9 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public FunctionShellToolParam(
-            global::tryAGI.OpenAI.EnvironmentVariant1? environment,
+            global::tryAGI.OpenAI.EnvironmentVariant13? environment,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.CallableToolAllowedCaller>? allowedCallers,
-            global::tryAGI.OpenAI.FunctionShellToolParamType type = global::tryAGI.OpenAI.FunctionShellToolParamType.Shell)
+            string type = "shell")
         {
             this.Type = type;
             this.Environment = environment;

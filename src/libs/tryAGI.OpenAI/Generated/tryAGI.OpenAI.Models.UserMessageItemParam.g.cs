@@ -18,19 +18,17 @@ namespace tryAGI.OpenAI
         /// The item type. Always `message`.<br/>
         /// Default Value: message
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.UserMessageItemParamType.Message</default>
+        /// <default>"message"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.UserMessageItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.UserMessageItemParamType Type { get; set; } = global::tryAGI.OpenAI.UserMessageItemParamType.Message;
+        public string Type { get; set; } = "message";
 
         /// <summary>
         /// The message role. Always `user`.<br/>
         /// Default Value: user
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.UserMessageItemParamRole.User</default>
+        /// <default>"user"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("role")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.UserMessageItemParamRoleJsonConverter))]
-        public global::tryAGI.OpenAI.UserMessageItemParamRole Role { get; set; } = global::tryAGI.OpenAI.UserMessageItemParamRole.User;
+        public string Role { get; set; } = "user";
 
         /// <summary>
         /// The message content, as an array of content parts.
@@ -75,8 +73,8 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.OneOf<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ContentVariant1Item>, string> content,
             string? id,
             string? status,
-            global::tryAGI.OpenAI.UserMessageItemParamType type = global::tryAGI.OpenAI.UserMessageItemParamType.Message,
-            global::tryAGI.OpenAI.UserMessageItemParamRole role = global::tryAGI.OpenAI.UserMessageItemParamRole.User)
+            string type = "message",
+            string role = "user")
         {
             this.Id = id;
             this.Type = type;

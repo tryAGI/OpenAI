@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the message. Always set to `message`.<br/>
         /// Default Value: message
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.MessageType.Message</default>
+        /// <default>"message"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.MessageTypeJsonConverter))]
-        public global::tryAGI.OpenAI.MessageType Type { get; set; } = global::tryAGI.OpenAI.MessageType.Message;
+        public string Type { get; set; } = "message";
 
         /// <summary>
         /// The unique ID of the message.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("content")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ContentItem3> Content { get; set; }
+        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ContentItem9> Content { get; set; }
 
         /// <summary>
         ///
@@ -86,9 +85,9 @@ namespace tryAGI.OpenAI
             string id,
             global::tryAGI.OpenAI.MessageStatus status,
             global::tryAGI.OpenAI.MessageRole role,
-            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ContentItem3> content,
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ContentItem9> content,
             global::tryAGI.OpenAI.MessagePhase2? phase,
-            global::tryAGI.OpenAI.MessageType type = global::tryAGI.OpenAI.MessageType.Message)
+            string type = "message")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

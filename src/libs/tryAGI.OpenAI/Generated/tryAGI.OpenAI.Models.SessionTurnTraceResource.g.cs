@@ -19,10 +19,9 @@ namespace tryAGI.OpenAI
         /// The object type, which is always `agent.session.trace`.<br/>
         /// Default Value: agent.session.trace
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionTurnTraceResourceObject.AgentSessionTrace</default>
+        /// <default>"agent.session.trace"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionTurnTraceResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.SessionTurnTraceResourceObject Object { get; set; } = global::tryAGI.OpenAI.SessionTurnTraceResourceObject.AgentSessionTrace;
+        public string Object { get; set; } = "agent.session.trace";
 
         /// <summary>
         /// The session that owns this trace.
@@ -79,7 +78,7 @@ namespace tryAGI.OpenAI
             string sessionId,
             global::System.DateTimeOffset createdAt,
             object otlp,
-            global::tryAGI.OpenAI.SessionTurnTraceResourceObject @object = global::tryAGI.OpenAI.SessionTurnTraceResourceObject.AgentSessionTrace)
+            string @object = "agent.session.trace")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

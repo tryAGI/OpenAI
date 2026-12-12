@@ -21,7 +21,7 @@ parameter for [listing Conversation items above](https://developers.openai.com/a
 ",
     };
 
-    private static Option<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputItem>> Items { get; } = new(
+    private static Option<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ConversationInputItem>> Items { get; } = new(
         name: @"--items")
     {
         Description = @"The items to add to the conversation. You may add up to 20 items at a time.

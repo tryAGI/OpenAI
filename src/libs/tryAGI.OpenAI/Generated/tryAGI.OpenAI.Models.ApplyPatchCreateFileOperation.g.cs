@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Create a new file with the provided diff.<br/>
         /// Default Value: create_file
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ApplyPatchCreateFileOperationType.CreateFile</default>
+        /// <default>"create_file"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ApplyPatchCreateFileOperationTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ApplyPatchCreateFileOperationType Type { get; set; } = global::tryAGI.OpenAI.ApplyPatchCreateFileOperationType.CreateFile;
+        public string Type { get; set; } = "create_file";
 
         /// <summary>
         /// Path of the file to create.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public ApplyPatchCreateFileOperation(
             string path,
             string diff,
-            global::tryAGI.OpenAI.ApplyPatchCreateFileOperationType type = global::tryAGI.OpenAI.ApplyPatchCreateFileOperationType.CreateFile)
+            string type = "create_file")
         {
             this.Type = type;
             this.Path = path ?? throw new global::System.ArgumentNullException(nameof(path));

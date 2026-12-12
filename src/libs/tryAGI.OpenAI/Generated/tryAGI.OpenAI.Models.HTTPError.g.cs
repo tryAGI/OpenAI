@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: http_error
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.HTTPErrorType.HttpError</default>
+        /// <default>"http_error"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.HTTPErrorTypeJsonConverter))]
-        public global::tryAGI.OpenAI.HTTPErrorType Type { get; set; } = global::tryAGI.OpenAI.HTTPErrorType.HttpError;
+        public string Type { get; set; } = "http_error";
 
         /// <summary>
         ///
@@ -50,7 +49,7 @@ namespace tryAGI.OpenAI
         public HTTPError(
             int code,
             string message,
-            global::tryAGI.OpenAI.HTTPErrorType type = global::tryAGI.OpenAI.HTTPErrorType.HttpError)
+            string type = "http_error")
         {
             this.Type = type;
             this.Code = code;

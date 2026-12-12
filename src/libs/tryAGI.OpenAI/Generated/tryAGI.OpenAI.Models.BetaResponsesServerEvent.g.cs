@@ -2409,6 +2409,117 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.BetaResponseInjectFailedEvent PickResponseInjectFailed() => ResponseInjectFailed is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'ResponseInjectFailed' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Acknowledges buffer creation and reports its expiration time.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent? ContentPartBufferCreated { get; init; }
+#else
+        public global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent? ContentPartBufferCreated { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ContentPartBufferCreated))]
+#endif
+        public bool IsContentPartBufferCreated => ContentPartBufferCreated != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickContentPartBufferCreated(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent? value)
+        {
+            value = ContentPartBufferCreated;
+            return IsContentPartBufferCreated;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent PickContentPartBufferCreated() => ContentPartBufferCreated is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ContentPartBufferCreated' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Acknowledges an append and reports the refreshed expiration time.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent? ContentPartBufferAppended { get; init; }
+#else
+        public global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent? ContentPartBufferAppended { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ContentPartBufferAppended))]
+#endif
+        public bool IsContentPartBufferAppended => ContentPartBufferAppended != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickContentPartBufferAppended(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent? value)
+        {
+            value = ContentPartBufferAppended;
+            return IsContentPartBufferAppended;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent PickContentPartBufferAppended() => ContentPartBufferAppended is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ContentPartBufferAppended' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Acknowledges deletion of an unused audio buffer.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent? ContentPartBufferDeleted { get; init; }
+#else
+        public global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent? ContentPartBufferDeleted { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ContentPartBufferDeleted))]
+#endif
+        public bool IsContentPartBufferDeleted => ContentPartBufferDeleted != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickContentPartBufferDeleted(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent? value)
+        {
+            value = ContentPartBufferDeleted;
+            return IsContentPartBufferDeleted;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent PickContentPartBufferDeleted() => ContentPartBufferDeleted is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ContentPartBufferDeleted' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -3884,6 +3995,75 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator BetaResponsesServerEvent(global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent value) => new BetaResponsesServerEvent((global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent?(BetaResponsesServerEvent @this) => @this.ContentPartBufferCreated;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaResponsesServerEvent(global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent? value)
+        {
+            ContentPartBufferCreated = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaResponsesServerEvent FromContentPartBufferCreated(global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent? value) => new BetaResponsesServerEvent(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator BetaResponsesServerEvent(global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent value) => new BetaResponsesServerEvent((global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent?(BetaResponsesServerEvent @this) => @this.ContentPartBufferAppended;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaResponsesServerEvent(global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent? value)
+        {
+            ContentPartBufferAppended = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaResponsesServerEvent FromContentPartBufferAppended(global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent? value) => new BetaResponsesServerEvent(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator BetaResponsesServerEvent(global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent value) => new BetaResponsesServerEvent((global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent?(BetaResponsesServerEvent @this) => @this.ContentPartBufferDeleted;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BetaResponsesServerEvent(global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent? value)
+        {
+            ContentPartBufferDeleted = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BetaResponsesServerEvent FromContentPartBufferDeleted(global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent? value) => new BetaResponsesServerEvent(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public BetaResponsesServerEvent(
             global::tryAGI.OpenAI.AllOf<global::tryAGI.OpenAI.BetaResponseAudioDeltaEvent, global::tryAGI.OpenAI.BetaResponsesServerEventBetaResponseAudioWsDelta2>? betaResponseAudioWsDelta,
             global::tryAGI.OpenAI.AllOf<global::tryAGI.OpenAI.BetaResponseAudioDoneEvent, global::tryAGI.OpenAI.BetaResponsesServerEventBetaResponseAudioWsDone2>? betaResponseAudioWsDone,
@@ -3948,7 +4128,10 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.BetaResponseSteerPendingEvent? responseSteerPending,
             global::tryAGI.OpenAI.BetaResponseSteerFailedEvent? responseSteerFailed,
             global::tryAGI.OpenAI.BetaResponseInjectCreatedEvent? responseInjectCreated,
-            global::tryAGI.OpenAI.BetaResponseInjectFailedEvent? responseInjectFailed
+            global::tryAGI.OpenAI.BetaResponseInjectFailedEvent? responseInjectFailed,
+            global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent? contentPartBufferCreated,
+            global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent? contentPartBufferAppended,
+            global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent? contentPartBufferDeleted
             )
         {
             BetaResponseAudioWsDelta = betaResponseAudioWsDelta;
@@ -4015,12 +4198,18 @@ namespace tryAGI.OpenAI
             ResponseSteerFailed = responseSteerFailed;
             ResponseInjectCreated = responseInjectCreated;
             ResponseInjectFailed = responseInjectFailed;
+            ContentPartBufferCreated = contentPartBufferCreated;
+            ContentPartBufferAppended = contentPartBufferAppended;
+            ContentPartBufferDeleted = contentPartBufferDeleted;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            ContentPartBufferDeleted as object ??
+            ContentPartBufferAppended as object ??
+            ContentPartBufferCreated as object ??
             ResponseInjectFailed as object ??
             ResponseInjectCreated as object ??
             ResponseSteerFailed as object ??
@@ -4154,7 +4343,10 @@ namespace tryAGI.OpenAI
             ResponseSteerPending?.ToString() ??
             ResponseSteerFailed?.ToString() ??
             ResponseInjectCreated?.ToString() ??
-            ResponseInjectFailed?.ToString()
+            ResponseInjectFailed?.ToString() ??
+            ContentPartBufferCreated?.ToString() ??
+            ContentPartBufferAppended?.ToString() ??
+            ContentPartBufferDeleted?.ToString()
             ;
 
         /// <summary>
@@ -4162,7 +4354,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsBetaResponseAudioWsDelta || IsBetaResponseAudioWsDone || IsBetaResponseAudioTranscriptWsDelta || IsBetaResponseAudioTranscriptWsDone || IsBetaResponseCodeInterpreterCallCodeWsDelta || IsBetaResponseCodeInterpreterCallCodeWsDone || IsBetaResponseCodeInterpreterCallWsCompleted || IsBetaResponseCodeInterpreterCallInWsProgress || IsBetaResponseCodeInterpreterCallWsInterpreting || IsBetaResponseCompactionWsCompacting || IsBetaResponseWsCompleted || IsBetaResponseContentPartWsAdded || IsBetaResponseContentPartWsDone || IsBetaResponseWsCreated || IsBetaResponseFileSearchCallWsCompleted || IsBetaResponseFileSearchCallInWsProgress || IsBetaResponseFileSearchCallWsSearching || IsBetaResponseFunctionCallArgumentsWsDelta || IsBetaResponseFunctionCallArgumentsWsDone || IsBetaResponseShellCallCommandWsAdded || IsBetaResponseShellCallCommandWsDelta || IsBetaResponseShellCallCommandWsDone || IsBetaResponseShellCallOutputContentWsDelta || IsBetaResponseShellCallOutputContentWsDone || IsBetaResponseInWsProgress || IsBetaResponseWsFailed || IsBetaResponseWsIncomplete || IsBetaResponseOutputItemWsAdded || IsBetaResponseOutputItemWsDone || IsBetaResponseReasoningSummaryPartWsAdded || IsBetaResponseReasoningSummaryPartWsDone || IsBetaResponseReasoningSummaryTextWsDelta || IsBetaResponseReasoningSummaryTextWsDone || IsBetaResponseReasoningTextWsDelta || IsBetaResponseReasoningTextWsDone || IsBetaResponseRefusalWsDelta || IsBetaResponseRefusalWsDone || IsBetaResponseTextWsDelta || IsBetaResponseTextWsDone || IsBetaResponseWebSearchCallWsCompleted || IsBetaResponseWebSearchCallInWsProgress || IsBetaResponseWebSearchCallWsSearching || IsBetaResponseImageGenCallWsCompleted || IsBetaResponseImageGenCallWsGenerating || IsBetaResponseImageGenCallInWsProgress || IsBetaResponseImageGenCallPartialWsImage || IsBetaResponseMcpCallArgumentsWsDelta || IsBetaResponseMcpCallArgumentsWsDone || IsBetaResponseMcpCallWsCompleted || IsBetaResponseMcpCallWsFailed || IsBetaResponseMcpCallInWsProgress || IsBetaResponseMcpListToolsWsCompleted || IsBetaResponseMcpListToolsWsFailed || IsBetaResponseMcpListToolsInWsProgress || IsBetaResponseOutputTextAnnotationWsAdded || IsBetaResponseWsQueued || IsBetaResponseCustomToolCallInputWsDelta || IsBetaResponseCustomToolCallInputWsDone || IsError || IsResponseSteerAccepted || IsResponseSteerPending || IsResponseSteerFailed || IsResponseInjectCreated || IsResponseInjectFailed;
+            return IsBetaResponseAudioWsDelta || IsBetaResponseAudioWsDone || IsBetaResponseAudioTranscriptWsDelta || IsBetaResponseAudioTranscriptWsDone || IsBetaResponseCodeInterpreterCallCodeWsDelta || IsBetaResponseCodeInterpreterCallCodeWsDone || IsBetaResponseCodeInterpreterCallWsCompleted || IsBetaResponseCodeInterpreterCallInWsProgress || IsBetaResponseCodeInterpreterCallWsInterpreting || IsBetaResponseCompactionWsCompacting || IsBetaResponseWsCompleted || IsBetaResponseContentPartWsAdded || IsBetaResponseContentPartWsDone || IsBetaResponseWsCreated || IsBetaResponseFileSearchCallWsCompleted || IsBetaResponseFileSearchCallInWsProgress || IsBetaResponseFileSearchCallWsSearching || IsBetaResponseFunctionCallArgumentsWsDelta || IsBetaResponseFunctionCallArgumentsWsDone || IsBetaResponseShellCallCommandWsAdded || IsBetaResponseShellCallCommandWsDelta || IsBetaResponseShellCallCommandWsDone || IsBetaResponseShellCallOutputContentWsDelta || IsBetaResponseShellCallOutputContentWsDone || IsBetaResponseInWsProgress || IsBetaResponseWsFailed || IsBetaResponseWsIncomplete || IsBetaResponseOutputItemWsAdded || IsBetaResponseOutputItemWsDone || IsBetaResponseReasoningSummaryPartWsAdded || IsBetaResponseReasoningSummaryPartWsDone || IsBetaResponseReasoningSummaryTextWsDelta || IsBetaResponseReasoningSummaryTextWsDone || IsBetaResponseReasoningTextWsDelta || IsBetaResponseReasoningTextWsDone || IsBetaResponseRefusalWsDelta || IsBetaResponseRefusalWsDone || IsBetaResponseTextWsDelta || IsBetaResponseTextWsDone || IsBetaResponseWebSearchCallWsCompleted || IsBetaResponseWebSearchCallInWsProgress || IsBetaResponseWebSearchCallWsSearching || IsBetaResponseImageGenCallWsCompleted || IsBetaResponseImageGenCallWsGenerating || IsBetaResponseImageGenCallInWsProgress || IsBetaResponseImageGenCallPartialWsImage || IsBetaResponseMcpCallArgumentsWsDelta || IsBetaResponseMcpCallArgumentsWsDone || IsBetaResponseMcpCallWsCompleted || IsBetaResponseMcpCallWsFailed || IsBetaResponseMcpCallInWsProgress || IsBetaResponseMcpListToolsWsCompleted || IsBetaResponseMcpListToolsWsFailed || IsBetaResponseMcpListToolsInWsProgress || IsBetaResponseOutputTextAnnotationWsAdded || IsBetaResponseWsQueued || IsBetaResponseCustomToolCallInputWsDelta || IsBetaResponseCustomToolCallInputWsDone || IsError || IsResponseSteerAccepted || IsResponseSteerPending || IsResponseSteerFailed || IsResponseInjectCreated || IsResponseInjectFailed || IsContentPartBufferCreated || IsContentPartBufferAppended || IsContentPartBufferDeleted;
         }
 
         /// <summary>
@@ -4233,6 +4425,9 @@ namespace tryAGI.OpenAI
             global::System.Func<global::tryAGI.OpenAI.BetaResponseSteerFailedEvent, TResult>? responseSteerFailed = null,
             global::System.Func<global::tryAGI.OpenAI.BetaResponseInjectCreatedEvent, TResult>? responseInjectCreated = null,
             global::System.Func<global::tryAGI.OpenAI.BetaResponseInjectFailedEvent, TResult>? responseInjectFailed = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent, TResult>? contentPartBufferCreated = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent, TResult>? contentPartBufferAppended = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent, TResult>? contentPartBufferDeleted = null,
             bool validate = true)
         {
             if (validate)
@@ -4496,6 +4691,18 @@ namespace tryAGI.OpenAI
             {
                 return responseInjectFailed(__value63);
             }
+            else if (ContentPartBufferCreated is { } __value64 && contentPartBufferCreated != null)
+            {
+                return contentPartBufferCreated(__value64);
+            }
+            else if (ContentPartBufferAppended is { } __value65 && contentPartBufferAppended != null)
+            {
+                return contentPartBufferAppended(__value65);
+            }
+            else if (ContentPartBufferDeleted is { } __value66 && contentPartBufferDeleted != null)
+            {
+                return contentPartBufferDeleted(__value66);
+            }
 
             return default(TResult);
         }
@@ -4631,6 +4838,12 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.BetaResponseInjectCreatedEvent>? responseInjectCreated = null,
 
             global::System.Action<global::tryAGI.OpenAI.BetaResponseInjectFailedEvent>? responseInjectFailed = null,
+
+            global::System.Action<global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent>? contentPartBufferCreated = null,
+
+            global::System.Action<global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent>? contentPartBufferAppended = null,
+
+            global::System.Action<global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent>? contentPartBufferDeleted = null,
             bool validate = true)
         {
             if (validate)
@@ -4893,6 +5106,18 @@ namespace tryAGI.OpenAI
             else if (ResponseInjectFailed is { } __value63)
             {
                 responseInjectFailed?.Invoke(__value63);
+            }
+            else if (ContentPartBufferCreated is { } __value64)
+            {
+                contentPartBufferCreated?.Invoke(__value64);
+            }
+            else if (ContentPartBufferAppended is { } __value65)
+            {
+                contentPartBufferAppended?.Invoke(__value65);
+            }
+            else if (ContentPartBufferDeleted is { } __value66)
+            {
+                contentPartBufferDeleted?.Invoke(__value66);
             }
         }
 
@@ -4964,6 +5189,9 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.BetaResponseSteerFailedEvent>? responseSteerFailed = null,
             global::System.Action<global::tryAGI.OpenAI.BetaResponseInjectCreatedEvent>? responseInjectCreated = null,
             global::System.Action<global::tryAGI.OpenAI.BetaResponseInjectFailedEvent>? responseInjectFailed = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent>? contentPartBufferCreated = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent>? contentPartBufferAppended = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent>? contentPartBufferDeleted = null,
             bool validate = true)
         {
             if (validate)
@@ -5226,6 +5454,18 @@ namespace tryAGI.OpenAI
             else if (ResponseInjectFailed is { } __value63)
             {
                 responseInjectFailed?.Invoke(__value63);
+            }
+            else if (ContentPartBufferCreated is { } __value64)
+            {
+                contentPartBufferCreated?.Invoke(__value64);
+            }
+            else if (ContentPartBufferAppended is { } __value65)
+            {
+                contentPartBufferAppended?.Invoke(__value65);
+            }
+            else if (ContentPartBufferDeleted is { } __value66)
+            {
+                contentPartBufferDeleted?.Invoke(__value66);
             }
         }
 
@@ -5364,6 +5604,12 @@ namespace tryAGI.OpenAI
                 typeof(global::tryAGI.OpenAI.BetaResponseInjectCreatedEvent),
                 ResponseInjectFailed,
                 typeof(global::tryAGI.OpenAI.BetaResponseInjectFailedEvent),
+                ContentPartBufferCreated,
+                typeof(global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent),
+                ContentPartBufferAppended,
+                typeof(global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent),
+                ContentPartBufferDeleted,
+                typeof(global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -5443,7 +5689,10 @@ namespace tryAGI.OpenAI
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaResponseSteerPendingEvent?>.Default.Equals(ResponseSteerPending, other.ResponseSteerPending) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaResponseSteerFailedEvent?>.Default.Equals(ResponseSteerFailed, other.ResponseSteerFailed) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaResponseInjectCreatedEvent?>.Default.Equals(ResponseInjectCreated, other.ResponseInjectCreated) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaResponseInjectFailedEvent?>.Default.Equals(ResponseInjectFailed, other.ResponseInjectFailed)
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaResponseInjectFailedEvent?>.Default.Equals(ResponseInjectFailed, other.ResponseInjectFailed) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaResponseContentPartBufferCreatedEvent?>.Default.Equals(ContentPartBufferCreated, other.ContentPartBufferCreated) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaResponseContentPartBufferAppendedEvent?>.Default.Equals(ContentPartBufferAppended, other.ContentPartBufferAppended) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaResponseContentPartBufferDeletedEvent?>.Default.Equals(ContentPartBufferDeleted, other.ContentPartBufferDeleted)
                 ;
         }
 

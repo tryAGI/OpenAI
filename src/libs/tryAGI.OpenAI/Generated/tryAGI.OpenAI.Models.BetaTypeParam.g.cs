@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Specifies the event type. For a type action, this property is always set to `type`.<br/>
         /// Default Value: type
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaTypeParamType.Type</default>
+        /// <default>"type"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaTypeParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaTypeParamType Type { get; set; } = global::tryAGI.OpenAI.BetaTypeParamType.Type;
+        public string Type { get; set; } = "type";
 
         /// <summary>
         /// The text to type.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public BetaTypeParam(
             string text,
-            global::tryAGI.OpenAI.BetaTypeParamType type = global::tryAGI.OpenAI.BetaTypeParamType.Type)
+            string type = "type")
         {
             this.Type = type;
             this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));

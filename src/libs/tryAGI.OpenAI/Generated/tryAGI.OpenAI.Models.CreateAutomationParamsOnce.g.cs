@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `once`.<br/>
         /// Default Value: once
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CreateAutomationParamsOnceType.Once</default>
+        /// <default>"once"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CreateAutomationParamsOnceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CreateAutomationParamsOnceType Type { get; set; } = global::tryAGI.OpenAI.CreateAutomationParamsOnceType.Once;
+        public string Type { get; set; } = "once";
 
         /// <summary>
         /// A human-readable name for the automation.
@@ -77,7 +76,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.AutomationTargetParam target,
             global::System.DateTimeOffset runAt,
             global::System.Collections.Generic.Dictionary<string, string>? metadata,
-            global::tryAGI.OpenAI.CreateAutomationParamsOnceType type = global::tryAGI.OpenAI.CreateAutomationParamsOnceType.Once)
+            string type = "once")
         {
             this.Type = type;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));

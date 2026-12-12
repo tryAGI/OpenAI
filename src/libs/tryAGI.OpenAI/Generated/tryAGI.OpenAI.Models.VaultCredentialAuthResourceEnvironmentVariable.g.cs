@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `environment_variable`.<br/>
         /// Default Value: environment_variable
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.VaultCredentialAuthResourceEnvironmentVariableType.EnvironmentVariable</default>
+        /// <default>"environment_variable"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.VaultCredentialAuthResourceEnvironmentVariableTypeJsonConverter))]
-        public global::tryAGI.OpenAI.VaultCredentialAuthResourceEnvironmentVariableType Type { get; set; } = global::tryAGI.OpenAI.VaultCredentialAuthResourceEnvironmentVariableType.EnvironmentVariable;
+        public string Type { get; set; } = "environment_variable";
 
         /// <summary>
         /// The environment variable name that receives the placeholder in the sandbox.
@@ -57,7 +56,7 @@ namespace tryAGI.OpenAI
         public VaultCredentialAuthResourceEnvironmentVariable(
             string secretName,
             global::tryAGI.OpenAI.VaultCredentialNetworkingResource networking,
-            global::tryAGI.OpenAI.VaultCredentialAuthResourceEnvironmentVariableType type = global::tryAGI.OpenAI.VaultCredentialAuthResourceEnvironmentVariableType.EnvironmentVariable)
+            string type = "environment_variable")
         {
             this.Type = type;
             this.SecretName = secretName ?? throw new global::System.ArgumentNullException(nameof(secretName));

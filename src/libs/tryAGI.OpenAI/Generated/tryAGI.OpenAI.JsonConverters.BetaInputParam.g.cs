@@ -50,13 +50,26 @@ namespace tryAGI.OpenAI.JsonConverters
                     }
                 }
             }
+            var __score2 = 0;
+            {
+                var __ti = typeInfoResolver.GetTypeInfo(typeof(global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>), options);
+                if (__ti != null && __ti.Kind == global::System.Text.Json.Serialization.Metadata.JsonTypeInfoKind.Object)
+                {
+                    foreach (var __prop in __ti.Properties)
+                    {
+                        if (__jsonProps.Contains(__prop.Name)) __score2++;
+                    }
+                }
+            }
             var __bestScore = 0;
             var __bestIndex = -1;
             if (__score0 > __bestScore) { __bestScore = __score0; __bestIndex = 0; }
             if (__score1 > __bestScore) { __bestScore = __score1; __bestIndex = 1; }
+            if (__score2 > __bestScore) { __bestScore = __score2; __bestIndex = 2; }
 
             string? textInput = default;
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>? inputItemList = default;
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>? mediaInputItemList = default;
             if (__bestIndex >= 0)
             {
                 if (__bestIndex == 0)
@@ -100,9 +113,30 @@ namespace tryAGI.OpenAI.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
+
+                else if (__bestIndex == 2)
+                {
+                    try
+                    {
+
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>).Name}");
+                        mediaInputItemList = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
             }
 
-            if (textInput == null && inputItemList == null)
+            if (textInput == null && inputItemList == null && mediaInputItemList == null)
             {
                 try
                 {
@@ -123,7 +157,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (textInput == null && inputItemList == null)
+            if (textInput == null && inputItemList == null && mediaInputItemList == null)
             {
                 try
                 {
@@ -144,10 +178,33 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
+            if (textInput == null && inputItemList == null && mediaInputItemList == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>).Name}");
+                    mediaInputItemList = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
             var __value = new global::tryAGI.OpenAI.BetaInputParam(
                 textInput,
 
-                inputItemList
+                inputItemList,
+
+                mediaInputItemList
                 );
 
             return __value;
@@ -174,6 +231,12 @@ namespace tryAGI.OpenAI.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickInputItemList(), typeInfo);
+            }
+            else if (value.IsMediaInputItemList)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMediaInputItemList(), typeInfo);
             }
         }
     }

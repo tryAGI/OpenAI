@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The provenance signal type. Always `c2pa`.<br/>
         /// Default Value: c2pa
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.C2PAProvenanceResultType.C2pa</default>
+        /// <default>"c2pa"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.C2PAProvenanceResultTypeJsonConverter))]
-        public global::tryAGI.OpenAI.C2PAProvenanceResultType Type { get; set; } = global::tryAGI.OpenAI.C2PAProvenanceResultType.C2pa;
+        public string Type { get; set; } = "c2pa";
 
         /// <summary>
         /// Whether a supported OpenAI C2PA provenance signal was detected.<br/>
@@ -84,7 +83,7 @@ namespace tryAGI.OpenAI
             string? issuer,
             string? model,
             string? generatedAt,
-            global::tryAGI.OpenAI.C2PAProvenanceResultType type = global::tryAGI.OpenAI.C2PAProvenanceResultType.C2pa)
+            string type = "c2pa")
         {
             this.Type = type;
             this.Outcome = outcome;

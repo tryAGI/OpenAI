@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the tool. Always `namespace`.<br/>
         /// Default Value: namespace
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaNamespaceToolParamType.Namespace</default>
+        /// <default>"namespace"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaNamespaceToolParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaNamespaceToolParamType Type { get; set; } = global::tryAGI.OpenAI.BetaNamespaceToolParamType.Namespace;
+        public string Type { get; set; } = "namespace";
 
         /// <summary>
         /// The namespace name used in tool calls (for example, `crm`).
@@ -36,7 +35,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ToolsItem18> Tools { get; set; }
+        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ToolsItem6> Tools { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -66,8 +65,8 @@ namespace tryAGI.OpenAI
         public BetaNamespaceToolParam(
             string name,
             string description,
-            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ToolsItem18> tools,
-            global::tryAGI.OpenAI.BetaNamespaceToolParamType type = global::tryAGI.OpenAI.BetaNamespaceToolParamType.Namespace)
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ToolsItem6> tools,
+            string type = "namespace")
         {
             this.Type = type;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));

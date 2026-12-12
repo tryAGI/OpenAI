@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the output text. Always `output_text`.<br/>
         /// Default Value: output_text
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaOutputTextContentType.OutputText</default>
+        /// <default>"output_text"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaOutputTextContentTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaOutputTextContentType Type { get; set; } = global::tryAGI.OpenAI.BetaOutputTextContentType.OutputText;
+        public string Type { get; set; } = "output_text";
 
         /// <summary>
         /// The text output from the model.
@@ -65,7 +64,7 @@ namespace tryAGI.OpenAI
             string text,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaAnnotation> annotations,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaLogProb> logprobs,
-            global::tryAGI.OpenAI.BetaOutputTextContentType type = global::tryAGI.OpenAI.BetaOutputTextContentType.OutputText)
+            string type = "output_text")
         {
             this.Type = type;
             this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));

@@ -11,18 +11,16 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: browser_authentication
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType.BrowserAuthentication</default>
+        /// <default>"browser_authentication"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType Type { get; set; } = global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType.BrowserAuthentication;
+        public string Type { get; set; } = "browser_authentication";
 
         /// <summary>
         /// Default Value: cancel
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction.Cancel</default>
+        /// <default>"cancel"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("action")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceActionJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction Action { get; set; } = global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction.Cancel;
+        public string Action { get; set; } = "cancel";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -43,8 +41,8 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(
-            global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType type = global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType.BrowserAuthentication,
-            global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction action = global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction.Cancel)
+            string type = "browser_authentication",
+            string action = "cancel")
         {
             this.Type = type;
             this.Action = action;

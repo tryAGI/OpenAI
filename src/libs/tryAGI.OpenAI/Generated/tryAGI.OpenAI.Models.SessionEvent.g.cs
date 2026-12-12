@@ -496,6 +496,43 @@ namespace tryAGI.OpenAI
             : throw new global::System.InvalidOperationException($"Expected union variant 'AgentSessionTurnItemAdded' but the value was {ToString()}.");
 
         /// <summary>
+        /// Emitted before the stream closes when the session expires.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.SessionEventAgentSessionExpired? AgentSessionExpired { get; init; }
+#else
+        public global::tryAGI.OpenAI.SessionEventAgentSessionExpired? AgentSessionExpired { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(AgentSessionExpired))]
+#endif
+        public bool IsAgentSessionExpired => AgentSessionExpired != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickAgentSessionExpired(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.SessionEventAgentSessionExpired? value)
+        {
+            value = AgentSessionExpired;
+            return IsAgentSessionExpired;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.SessionEventAgentSessionExpired PickAgentSessionExpired() => AgentSessionExpired is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'AgentSessionExpired' but the value was {ToString()}.");
+
+        /// <summary>
         /// Emitted when a session becomes idle.
         /// </summary>
 #if NET6_0_OR_GREATER
@@ -531,6 +568,43 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.SessionEventAgentSessionIdle PickAgentSessionIdle() => AgentSessionIdle is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'AgentSessionIdle' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Emitted when a session pauses because its spending limit was reached.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached? AgentSessionBudgetReached { get; init; }
+#else
+        public global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached? AgentSessionBudgetReached { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(AgentSessionBudgetReached))]
+#endif
+        public bool IsAgentSessionBudgetReached => AgentSessionBudgetReached != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickAgentSessionBudgetReached(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached? value)
+        {
+            value = AgentSessionBudgetReached;
+            return IsAgentSessionBudgetReached;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached PickAgentSessionBudgetReached() => AgentSessionBudgetReached is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'AgentSessionBudgetReached' but the value was {ToString()}.");
 
         /// <summary>
         /// Emitted when a session starts processing a turn.
@@ -1536,6 +1610,29 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator SessionEvent(global::tryAGI.OpenAI.SessionEventAgentSessionExpired value) => new SessionEvent((global::tryAGI.OpenAI.SessionEventAgentSessionExpired?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.SessionEventAgentSessionExpired?(SessionEvent @this) => @this.AgentSessionExpired;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public SessionEvent(global::tryAGI.OpenAI.SessionEventAgentSessionExpired? value)
+        {
+            AgentSessionExpired = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static SessionEvent FromAgentSessionExpired(global::tryAGI.OpenAI.SessionEventAgentSessionExpired? value) => new SessionEvent(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator SessionEvent(global::tryAGI.OpenAI.SessionEventAgentSessionIdle value) => new SessionEvent((global::tryAGI.OpenAI.SessionEventAgentSessionIdle?)value);
 
         /// <summary>
@@ -1555,6 +1652,29 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         public static SessionEvent FromAgentSessionIdle(global::tryAGI.OpenAI.SessionEventAgentSessionIdle? value) => new SessionEvent(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator SessionEvent(global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached value) => new SessionEvent((global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached?(SessionEvent @this) => @this.AgentSessionBudgetReached;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public SessionEvent(global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached? value)
+        {
+            AgentSessionBudgetReached = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static SessionEvent FromAgentSessionBudgetReached(global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached? value) => new SessionEvent(value);
 
         /// <summary>
         ///
@@ -2011,7 +2131,9 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.SessionEventAgentSessionTurnFailed? agentSessionTurnFailed,
             global::tryAGI.OpenAI.SessionEventAgentSessionTurnCancelled? agentSessionTurnCancelled,
             global::tryAGI.OpenAI.SessionEventAgentSessionTurnItemAdded? agentSessionTurnItemAdded,
+            global::tryAGI.OpenAI.SessionEventAgentSessionExpired? agentSessionExpired,
             global::tryAGI.OpenAI.SessionEventAgentSessionIdle? agentSessionIdle,
+            global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached? agentSessionBudgetReached,
             global::tryAGI.OpenAI.SessionEventAgentSessionInProgress? agentSessionInProgress,
             global::tryAGI.OpenAI.SessionEventAgentSessionRequiresAction? agentSessionRequiresAction,
             global::tryAGI.OpenAI.SessionEventAgentSessionFailed? agentSessionFailed,
@@ -2048,7 +2170,9 @@ namespace tryAGI.OpenAI
             AgentSessionTurnFailed = agentSessionTurnFailed;
             AgentSessionTurnCancelled = agentSessionTurnCancelled;
             AgentSessionTurnItemAdded = agentSessionTurnItemAdded;
+            AgentSessionExpired = agentSessionExpired;
             AgentSessionIdle = agentSessionIdle;
+            AgentSessionBudgetReached = agentSessionBudgetReached;
             AgentSessionInProgress = agentSessionInProgress;
             AgentSessionRequiresAction = agentSessionRequiresAction;
             AgentSessionFailed = agentSessionFailed;
@@ -2093,7 +2217,9 @@ namespace tryAGI.OpenAI
             AgentSessionFailed as object ??
             AgentSessionRequiresAction as object ??
             AgentSessionInProgress as object ??
+            AgentSessionBudgetReached as object ??
             AgentSessionIdle as object ??
+            AgentSessionExpired as object ??
             AgentSessionTurnItemAdded as object ??
             AgentSessionTurnCancelled as object ??
             AgentSessionTurnFailed as object ??
@@ -2126,7 +2252,9 @@ namespace tryAGI.OpenAI
             AgentSessionTurnFailed?.ToString() ??
             AgentSessionTurnCancelled?.ToString() ??
             AgentSessionTurnItemAdded?.ToString() ??
+            AgentSessionExpired?.ToString() ??
             AgentSessionIdle?.ToString() ??
+            AgentSessionBudgetReached?.ToString() ??
             AgentSessionInProgress?.ToString() ??
             AgentSessionRequiresAction?.ToString() ??
             AgentSessionFailed?.ToString() ??
@@ -2153,7 +2281,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionIdle && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && IsAgentSessionTurnReasoningSummaryTextDone;
+            return IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && IsAgentSessionTurnReasoningSummaryTextDelta && !IsAgentSessionTurnReasoningSummaryTextDone || !IsError && !IsAgentSessionEnvironmentReady && !IsAgentSessionEnvironmentSuspended && !IsAgentSessionEnvironmentExpired && !IsAgentSessionEnvironmentReset && !IsAgentOutputCommandExecutionOutputDelta && !IsAgentSessionCreated && !IsAgentSessionTurnCreated && !IsAgentSessionTurnInProgress && !IsAgentSessionTurnCompleted && !IsAgentSessionTurnFailed && !IsAgentSessionTurnCancelled && !IsAgentSessionTurnItemAdded && !IsAgentSessionExpired && !IsAgentSessionIdle && !IsAgentSessionBudgetReached && !IsAgentSessionInProgress && !IsAgentSessionRequiresAction && !IsAgentSessionFailed && !IsAgentSessionEnvironmentPending && !IsAgentSessionEnvironmentConnected && !IsAgentSessionEnvironmentDisconnected && !IsAgentSessionEnvironmentFailed && !IsAgentSessionSubagentCreated && !IsAgentSessionSubagentActive && !IsAgentSessionSubagentClosed && !IsAgentSessionTurnItemDone && !IsAgentSessionTurnContentPartAdded && !IsAgentSessionTurnContentPartDone && !IsAgentSessionTurnOutputTextDelta && !IsAgentSessionTurnOutputTextDone && !IsAgentSessionTurnReasoningSummaryPartAdded && !IsAgentSessionTurnReasoningSummaryPartDone && !IsAgentSessionTurnReasoningSummaryTextDelta && IsAgentSessionTurnReasoningSummaryTextDone;
         }
 
         /// <summary>
@@ -2173,7 +2301,9 @@ namespace tryAGI.OpenAI
             global::System.Func<global::tryAGI.OpenAI.SessionEventAgentSessionTurnFailed, TResult>? agentSessionTurnFailed = null,
             global::System.Func<global::tryAGI.OpenAI.SessionEventAgentSessionTurnCancelled, TResult>? agentSessionTurnCancelled = null,
             global::System.Func<global::tryAGI.OpenAI.SessionEventAgentSessionTurnItemAdded, TResult>? agentSessionTurnItemAdded = null,
+            global::System.Func<global::tryAGI.OpenAI.SessionEventAgentSessionExpired, TResult>? agentSessionExpired = null,
             global::System.Func<global::tryAGI.OpenAI.SessionEventAgentSessionIdle, TResult>? agentSessionIdle = null,
+            global::System.Func<global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached, TResult>? agentSessionBudgetReached = null,
             global::System.Func<global::tryAGI.OpenAI.SessionEventAgentSessionInProgress, TResult>? agentSessionInProgress = null,
             global::System.Func<global::tryAGI.OpenAI.SessionEventAgentSessionRequiresAction, TResult>? agentSessionRequiresAction = null,
             global::System.Func<global::tryAGI.OpenAI.SessionEventAgentSessionFailed, TResult>? agentSessionFailed = null,
@@ -2252,85 +2382,93 @@ namespace tryAGI.OpenAI
             {
                 return agentSessionTurnItemAdded(__value12);
             }
-            else if (AgentSessionIdle is { } __value13 && agentSessionIdle != null)
+            else if (AgentSessionExpired is { } __value13 && agentSessionExpired != null)
             {
-                return agentSessionIdle(__value13);
+                return agentSessionExpired(__value13);
             }
-            else if (AgentSessionInProgress is { } __value14 && agentSessionInProgress != null)
+            else if (AgentSessionIdle is { } __value14 && agentSessionIdle != null)
             {
-                return agentSessionInProgress(__value14);
+                return agentSessionIdle(__value14);
             }
-            else if (AgentSessionRequiresAction is { } __value15 && agentSessionRequiresAction != null)
+            else if (AgentSessionBudgetReached is { } __value15 && agentSessionBudgetReached != null)
             {
-                return agentSessionRequiresAction(__value15);
+                return agentSessionBudgetReached(__value15);
             }
-            else if (AgentSessionFailed is { } __value16 && agentSessionFailed != null)
+            else if (AgentSessionInProgress is { } __value16 && agentSessionInProgress != null)
             {
-                return agentSessionFailed(__value16);
+                return agentSessionInProgress(__value16);
             }
-            else if (AgentSessionEnvironmentPending is { } __value17 && agentSessionEnvironmentPending != null)
+            else if (AgentSessionRequiresAction is { } __value17 && agentSessionRequiresAction != null)
             {
-                return agentSessionEnvironmentPending(__value17);
+                return agentSessionRequiresAction(__value17);
             }
-            else if (AgentSessionEnvironmentConnected is { } __value18 && agentSessionEnvironmentConnected != null)
+            else if (AgentSessionFailed is { } __value18 && agentSessionFailed != null)
             {
-                return agentSessionEnvironmentConnected(__value18);
+                return agentSessionFailed(__value18);
             }
-            else if (AgentSessionEnvironmentDisconnected is { } __value19 && agentSessionEnvironmentDisconnected != null)
+            else if (AgentSessionEnvironmentPending is { } __value19 && agentSessionEnvironmentPending != null)
             {
-                return agentSessionEnvironmentDisconnected(__value19);
+                return agentSessionEnvironmentPending(__value19);
             }
-            else if (AgentSessionEnvironmentFailed is { } __value20 && agentSessionEnvironmentFailed != null)
+            else if (AgentSessionEnvironmentConnected is { } __value20 && agentSessionEnvironmentConnected != null)
             {
-                return agentSessionEnvironmentFailed(__value20);
+                return agentSessionEnvironmentConnected(__value20);
             }
-            else if (AgentSessionSubagentCreated is { } __value21 && agentSessionSubagentCreated != null)
+            else if (AgentSessionEnvironmentDisconnected is { } __value21 && agentSessionEnvironmentDisconnected != null)
             {
-                return agentSessionSubagentCreated(__value21);
+                return agentSessionEnvironmentDisconnected(__value21);
             }
-            else if (AgentSessionSubagentActive is { } __value22 && agentSessionSubagentActive != null)
+            else if (AgentSessionEnvironmentFailed is { } __value22 && agentSessionEnvironmentFailed != null)
             {
-                return agentSessionSubagentActive(__value22);
+                return agentSessionEnvironmentFailed(__value22);
             }
-            else if (AgentSessionSubagentClosed is { } __value23 && agentSessionSubagentClosed != null)
+            else if (AgentSessionSubagentCreated is { } __value23 && agentSessionSubagentCreated != null)
             {
-                return agentSessionSubagentClosed(__value23);
+                return agentSessionSubagentCreated(__value23);
             }
-            else if (AgentSessionTurnItemDone is { } __value24 && agentSessionTurnItemDone != null)
+            else if (AgentSessionSubagentActive is { } __value24 && agentSessionSubagentActive != null)
             {
-                return agentSessionTurnItemDone(__value24);
+                return agentSessionSubagentActive(__value24);
             }
-            else if (AgentSessionTurnContentPartAdded is { } __value25 && agentSessionTurnContentPartAdded != null)
+            else if (AgentSessionSubagentClosed is { } __value25 && agentSessionSubagentClosed != null)
             {
-                return agentSessionTurnContentPartAdded(__value25);
+                return agentSessionSubagentClosed(__value25);
             }
-            else if (AgentSessionTurnContentPartDone is { } __value26 && agentSessionTurnContentPartDone != null)
+            else if (AgentSessionTurnItemDone is { } __value26 && agentSessionTurnItemDone != null)
             {
-                return agentSessionTurnContentPartDone(__value26);
+                return agentSessionTurnItemDone(__value26);
             }
-            else if (AgentSessionTurnOutputTextDelta is { } __value27 && agentSessionTurnOutputTextDelta != null)
+            else if (AgentSessionTurnContentPartAdded is { } __value27 && agentSessionTurnContentPartAdded != null)
             {
-                return agentSessionTurnOutputTextDelta(__value27);
+                return agentSessionTurnContentPartAdded(__value27);
             }
-            else if (AgentSessionTurnOutputTextDone is { } __value28 && agentSessionTurnOutputTextDone != null)
+            else if (AgentSessionTurnContentPartDone is { } __value28 && agentSessionTurnContentPartDone != null)
             {
-                return agentSessionTurnOutputTextDone(__value28);
+                return agentSessionTurnContentPartDone(__value28);
             }
-            else if (AgentSessionTurnReasoningSummaryPartAdded is { } __value29 && agentSessionTurnReasoningSummaryPartAdded != null)
+            else if (AgentSessionTurnOutputTextDelta is { } __value29 && agentSessionTurnOutputTextDelta != null)
             {
-                return agentSessionTurnReasoningSummaryPartAdded(__value29);
+                return agentSessionTurnOutputTextDelta(__value29);
             }
-            else if (AgentSessionTurnReasoningSummaryPartDone is { } __value30 && agentSessionTurnReasoningSummaryPartDone != null)
+            else if (AgentSessionTurnOutputTextDone is { } __value30 && agentSessionTurnOutputTextDone != null)
             {
-                return agentSessionTurnReasoningSummaryPartDone(__value30);
+                return agentSessionTurnOutputTextDone(__value30);
             }
-            else if (AgentSessionTurnReasoningSummaryTextDelta is { } __value31 && agentSessionTurnReasoningSummaryTextDelta != null)
+            else if (AgentSessionTurnReasoningSummaryPartAdded is { } __value31 && agentSessionTurnReasoningSummaryPartAdded != null)
             {
-                return agentSessionTurnReasoningSummaryTextDelta(__value31);
+                return agentSessionTurnReasoningSummaryPartAdded(__value31);
             }
-            else if (AgentSessionTurnReasoningSummaryTextDone is { } __value32 && agentSessionTurnReasoningSummaryTextDone != null)
+            else if (AgentSessionTurnReasoningSummaryPartDone is { } __value32 && agentSessionTurnReasoningSummaryPartDone != null)
             {
-                return agentSessionTurnReasoningSummaryTextDone(__value32);
+                return agentSessionTurnReasoningSummaryPartDone(__value32);
+            }
+            else if (AgentSessionTurnReasoningSummaryTextDelta is { } __value33 && agentSessionTurnReasoningSummaryTextDelta != null)
+            {
+                return agentSessionTurnReasoningSummaryTextDelta(__value33);
+            }
+            else if (AgentSessionTurnReasoningSummaryTextDone is { } __value34 && agentSessionTurnReasoningSummaryTextDone != null)
+            {
+                return agentSessionTurnReasoningSummaryTextDone(__value34);
             }
 
             return default(TResult);
@@ -2366,7 +2504,11 @@ namespace tryAGI.OpenAI
 
             global::System.Action<global::tryAGI.OpenAI.SessionEventAgentSessionTurnItemAdded>? agentSessionTurnItemAdded = null,
 
+            global::System.Action<global::tryAGI.OpenAI.SessionEventAgentSessionExpired>? agentSessionExpired = null,
+
             global::System.Action<global::tryAGI.OpenAI.SessionEventAgentSessionIdle>? agentSessionIdle = null,
+
+            global::System.Action<global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached>? agentSessionBudgetReached = null,
 
             global::System.Action<global::tryAGI.OpenAI.SessionEventAgentSessionInProgress>? agentSessionInProgress = null,
 
@@ -2464,85 +2606,93 @@ namespace tryAGI.OpenAI
             {
                 agentSessionTurnItemAdded?.Invoke(__value12);
             }
-            else if (AgentSessionIdle is { } __value13)
+            else if (AgentSessionExpired is { } __value13)
             {
-                agentSessionIdle?.Invoke(__value13);
+                agentSessionExpired?.Invoke(__value13);
             }
-            else if (AgentSessionInProgress is { } __value14)
+            else if (AgentSessionIdle is { } __value14)
             {
-                agentSessionInProgress?.Invoke(__value14);
+                agentSessionIdle?.Invoke(__value14);
             }
-            else if (AgentSessionRequiresAction is { } __value15)
+            else if (AgentSessionBudgetReached is { } __value15)
             {
-                agentSessionRequiresAction?.Invoke(__value15);
+                agentSessionBudgetReached?.Invoke(__value15);
             }
-            else if (AgentSessionFailed is { } __value16)
+            else if (AgentSessionInProgress is { } __value16)
             {
-                agentSessionFailed?.Invoke(__value16);
+                agentSessionInProgress?.Invoke(__value16);
             }
-            else if (AgentSessionEnvironmentPending is { } __value17)
+            else if (AgentSessionRequiresAction is { } __value17)
             {
-                agentSessionEnvironmentPending?.Invoke(__value17);
+                agentSessionRequiresAction?.Invoke(__value17);
             }
-            else if (AgentSessionEnvironmentConnected is { } __value18)
+            else if (AgentSessionFailed is { } __value18)
             {
-                agentSessionEnvironmentConnected?.Invoke(__value18);
+                agentSessionFailed?.Invoke(__value18);
             }
-            else if (AgentSessionEnvironmentDisconnected is { } __value19)
+            else if (AgentSessionEnvironmentPending is { } __value19)
             {
-                agentSessionEnvironmentDisconnected?.Invoke(__value19);
+                agentSessionEnvironmentPending?.Invoke(__value19);
             }
-            else if (AgentSessionEnvironmentFailed is { } __value20)
+            else if (AgentSessionEnvironmentConnected is { } __value20)
             {
-                agentSessionEnvironmentFailed?.Invoke(__value20);
+                agentSessionEnvironmentConnected?.Invoke(__value20);
             }
-            else if (AgentSessionSubagentCreated is { } __value21)
+            else if (AgentSessionEnvironmentDisconnected is { } __value21)
             {
-                agentSessionSubagentCreated?.Invoke(__value21);
+                agentSessionEnvironmentDisconnected?.Invoke(__value21);
             }
-            else if (AgentSessionSubagentActive is { } __value22)
+            else if (AgentSessionEnvironmentFailed is { } __value22)
             {
-                agentSessionSubagentActive?.Invoke(__value22);
+                agentSessionEnvironmentFailed?.Invoke(__value22);
             }
-            else if (AgentSessionSubagentClosed is { } __value23)
+            else if (AgentSessionSubagentCreated is { } __value23)
             {
-                agentSessionSubagentClosed?.Invoke(__value23);
+                agentSessionSubagentCreated?.Invoke(__value23);
             }
-            else if (AgentSessionTurnItemDone is { } __value24)
+            else if (AgentSessionSubagentActive is { } __value24)
             {
-                agentSessionTurnItemDone?.Invoke(__value24);
+                agentSessionSubagentActive?.Invoke(__value24);
             }
-            else if (AgentSessionTurnContentPartAdded is { } __value25)
+            else if (AgentSessionSubagentClosed is { } __value25)
             {
-                agentSessionTurnContentPartAdded?.Invoke(__value25);
+                agentSessionSubagentClosed?.Invoke(__value25);
             }
-            else if (AgentSessionTurnContentPartDone is { } __value26)
+            else if (AgentSessionTurnItemDone is { } __value26)
             {
-                agentSessionTurnContentPartDone?.Invoke(__value26);
+                agentSessionTurnItemDone?.Invoke(__value26);
             }
-            else if (AgentSessionTurnOutputTextDelta is { } __value27)
+            else if (AgentSessionTurnContentPartAdded is { } __value27)
             {
-                agentSessionTurnOutputTextDelta?.Invoke(__value27);
+                agentSessionTurnContentPartAdded?.Invoke(__value27);
             }
-            else if (AgentSessionTurnOutputTextDone is { } __value28)
+            else if (AgentSessionTurnContentPartDone is { } __value28)
             {
-                agentSessionTurnOutputTextDone?.Invoke(__value28);
+                agentSessionTurnContentPartDone?.Invoke(__value28);
             }
-            else if (AgentSessionTurnReasoningSummaryPartAdded is { } __value29)
+            else if (AgentSessionTurnOutputTextDelta is { } __value29)
             {
-                agentSessionTurnReasoningSummaryPartAdded?.Invoke(__value29);
+                agentSessionTurnOutputTextDelta?.Invoke(__value29);
             }
-            else if (AgentSessionTurnReasoningSummaryPartDone is { } __value30)
+            else if (AgentSessionTurnOutputTextDone is { } __value30)
             {
-                agentSessionTurnReasoningSummaryPartDone?.Invoke(__value30);
+                agentSessionTurnOutputTextDone?.Invoke(__value30);
             }
-            else if (AgentSessionTurnReasoningSummaryTextDelta is { } __value31)
+            else if (AgentSessionTurnReasoningSummaryPartAdded is { } __value31)
             {
-                agentSessionTurnReasoningSummaryTextDelta?.Invoke(__value31);
+                agentSessionTurnReasoningSummaryPartAdded?.Invoke(__value31);
             }
-            else if (AgentSessionTurnReasoningSummaryTextDone is { } __value32)
+            else if (AgentSessionTurnReasoningSummaryPartDone is { } __value32)
             {
-                agentSessionTurnReasoningSummaryTextDone?.Invoke(__value32);
+                agentSessionTurnReasoningSummaryPartDone?.Invoke(__value32);
+            }
+            else if (AgentSessionTurnReasoningSummaryTextDelta is { } __value33)
+            {
+                agentSessionTurnReasoningSummaryTextDelta?.Invoke(__value33);
+            }
+            else if (AgentSessionTurnReasoningSummaryTextDone is { } __value34)
+            {
+                agentSessionTurnReasoningSummaryTextDone?.Invoke(__value34);
             }
         }
 
@@ -2563,7 +2713,9 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.SessionEventAgentSessionTurnFailed>? agentSessionTurnFailed = null,
             global::System.Action<global::tryAGI.OpenAI.SessionEventAgentSessionTurnCancelled>? agentSessionTurnCancelled = null,
             global::System.Action<global::tryAGI.OpenAI.SessionEventAgentSessionTurnItemAdded>? agentSessionTurnItemAdded = null,
+            global::System.Action<global::tryAGI.OpenAI.SessionEventAgentSessionExpired>? agentSessionExpired = null,
             global::System.Action<global::tryAGI.OpenAI.SessionEventAgentSessionIdle>? agentSessionIdle = null,
+            global::System.Action<global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached>? agentSessionBudgetReached = null,
             global::System.Action<global::tryAGI.OpenAI.SessionEventAgentSessionInProgress>? agentSessionInProgress = null,
             global::System.Action<global::tryAGI.OpenAI.SessionEventAgentSessionRequiresAction>? agentSessionRequiresAction = null,
             global::System.Action<global::tryAGI.OpenAI.SessionEventAgentSessionFailed>? agentSessionFailed = null,
@@ -2642,85 +2794,93 @@ namespace tryAGI.OpenAI
             {
                 agentSessionTurnItemAdded?.Invoke(__value12);
             }
-            else if (AgentSessionIdle is { } __value13)
+            else if (AgentSessionExpired is { } __value13)
             {
-                agentSessionIdle?.Invoke(__value13);
+                agentSessionExpired?.Invoke(__value13);
             }
-            else if (AgentSessionInProgress is { } __value14)
+            else if (AgentSessionIdle is { } __value14)
             {
-                agentSessionInProgress?.Invoke(__value14);
+                agentSessionIdle?.Invoke(__value14);
             }
-            else if (AgentSessionRequiresAction is { } __value15)
+            else if (AgentSessionBudgetReached is { } __value15)
             {
-                agentSessionRequiresAction?.Invoke(__value15);
+                agentSessionBudgetReached?.Invoke(__value15);
             }
-            else if (AgentSessionFailed is { } __value16)
+            else if (AgentSessionInProgress is { } __value16)
             {
-                agentSessionFailed?.Invoke(__value16);
+                agentSessionInProgress?.Invoke(__value16);
             }
-            else if (AgentSessionEnvironmentPending is { } __value17)
+            else if (AgentSessionRequiresAction is { } __value17)
             {
-                agentSessionEnvironmentPending?.Invoke(__value17);
+                agentSessionRequiresAction?.Invoke(__value17);
             }
-            else if (AgentSessionEnvironmentConnected is { } __value18)
+            else if (AgentSessionFailed is { } __value18)
             {
-                agentSessionEnvironmentConnected?.Invoke(__value18);
+                agentSessionFailed?.Invoke(__value18);
             }
-            else if (AgentSessionEnvironmentDisconnected is { } __value19)
+            else if (AgentSessionEnvironmentPending is { } __value19)
             {
-                agentSessionEnvironmentDisconnected?.Invoke(__value19);
+                agentSessionEnvironmentPending?.Invoke(__value19);
             }
-            else if (AgentSessionEnvironmentFailed is { } __value20)
+            else if (AgentSessionEnvironmentConnected is { } __value20)
             {
-                agentSessionEnvironmentFailed?.Invoke(__value20);
+                agentSessionEnvironmentConnected?.Invoke(__value20);
             }
-            else if (AgentSessionSubagentCreated is { } __value21)
+            else if (AgentSessionEnvironmentDisconnected is { } __value21)
             {
-                agentSessionSubagentCreated?.Invoke(__value21);
+                agentSessionEnvironmentDisconnected?.Invoke(__value21);
             }
-            else if (AgentSessionSubagentActive is { } __value22)
+            else if (AgentSessionEnvironmentFailed is { } __value22)
             {
-                agentSessionSubagentActive?.Invoke(__value22);
+                agentSessionEnvironmentFailed?.Invoke(__value22);
             }
-            else if (AgentSessionSubagentClosed is { } __value23)
+            else if (AgentSessionSubagentCreated is { } __value23)
             {
-                agentSessionSubagentClosed?.Invoke(__value23);
+                agentSessionSubagentCreated?.Invoke(__value23);
             }
-            else if (AgentSessionTurnItemDone is { } __value24)
+            else if (AgentSessionSubagentActive is { } __value24)
             {
-                agentSessionTurnItemDone?.Invoke(__value24);
+                agentSessionSubagentActive?.Invoke(__value24);
             }
-            else if (AgentSessionTurnContentPartAdded is { } __value25)
+            else if (AgentSessionSubagentClosed is { } __value25)
             {
-                agentSessionTurnContentPartAdded?.Invoke(__value25);
+                agentSessionSubagentClosed?.Invoke(__value25);
             }
-            else if (AgentSessionTurnContentPartDone is { } __value26)
+            else if (AgentSessionTurnItemDone is { } __value26)
             {
-                agentSessionTurnContentPartDone?.Invoke(__value26);
+                agentSessionTurnItemDone?.Invoke(__value26);
             }
-            else if (AgentSessionTurnOutputTextDelta is { } __value27)
+            else if (AgentSessionTurnContentPartAdded is { } __value27)
             {
-                agentSessionTurnOutputTextDelta?.Invoke(__value27);
+                agentSessionTurnContentPartAdded?.Invoke(__value27);
             }
-            else if (AgentSessionTurnOutputTextDone is { } __value28)
+            else if (AgentSessionTurnContentPartDone is { } __value28)
             {
-                agentSessionTurnOutputTextDone?.Invoke(__value28);
+                agentSessionTurnContentPartDone?.Invoke(__value28);
             }
-            else if (AgentSessionTurnReasoningSummaryPartAdded is { } __value29)
+            else if (AgentSessionTurnOutputTextDelta is { } __value29)
             {
-                agentSessionTurnReasoningSummaryPartAdded?.Invoke(__value29);
+                agentSessionTurnOutputTextDelta?.Invoke(__value29);
             }
-            else if (AgentSessionTurnReasoningSummaryPartDone is { } __value30)
+            else if (AgentSessionTurnOutputTextDone is { } __value30)
             {
-                agentSessionTurnReasoningSummaryPartDone?.Invoke(__value30);
+                agentSessionTurnOutputTextDone?.Invoke(__value30);
             }
-            else if (AgentSessionTurnReasoningSummaryTextDelta is { } __value31)
+            else if (AgentSessionTurnReasoningSummaryPartAdded is { } __value31)
             {
-                agentSessionTurnReasoningSummaryTextDelta?.Invoke(__value31);
+                agentSessionTurnReasoningSummaryPartAdded?.Invoke(__value31);
             }
-            else if (AgentSessionTurnReasoningSummaryTextDone is { } __value32)
+            else if (AgentSessionTurnReasoningSummaryPartDone is { } __value32)
             {
-                agentSessionTurnReasoningSummaryTextDone?.Invoke(__value32);
+                agentSessionTurnReasoningSummaryPartDone?.Invoke(__value32);
+            }
+            else if (AgentSessionTurnReasoningSummaryTextDelta is { } __value33)
+            {
+                agentSessionTurnReasoningSummaryTextDelta?.Invoke(__value33);
+            }
+            else if (AgentSessionTurnReasoningSummaryTextDone is { } __value34)
+            {
+                agentSessionTurnReasoningSummaryTextDone?.Invoke(__value34);
             }
         }
 
@@ -2757,8 +2917,12 @@ namespace tryAGI.OpenAI
                 typeof(global::tryAGI.OpenAI.SessionEventAgentSessionTurnCancelled),
                 AgentSessionTurnItemAdded,
                 typeof(global::tryAGI.OpenAI.SessionEventAgentSessionTurnItemAdded),
+                AgentSessionExpired,
+                typeof(global::tryAGI.OpenAI.SessionEventAgentSessionExpired),
                 AgentSessionIdle,
                 typeof(global::tryAGI.OpenAI.SessionEventAgentSessionIdle),
+                AgentSessionBudgetReached,
+                typeof(global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached),
                 AgentSessionInProgress,
                 typeof(global::tryAGI.OpenAI.SessionEventAgentSessionInProgress),
                 AgentSessionRequiresAction,
@@ -2826,7 +2990,9 @@ namespace tryAGI.OpenAI
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.SessionEventAgentSessionTurnFailed?>.Default.Equals(AgentSessionTurnFailed, other.AgentSessionTurnFailed) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.SessionEventAgentSessionTurnCancelled?>.Default.Equals(AgentSessionTurnCancelled, other.AgentSessionTurnCancelled) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.SessionEventAgentSessionTurnItemAdded?>.Default.Equals(AgentSessionTurnItemAdded, other.AgentSessionTurnItemAdded) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.SessionEventAgentSessionExpired?>.Default.Equals(AgentSessionExpired, other.AgentSessionExpired) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.SessionEventAgentSessionIdle?>.Default.Equals(AgentSessionIdle, other.AgentSessionIdle) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.SessionEventAgentSessionBudgetReached?>.Default.Equals(AgentSessionBudgetReached, other.AgentSessionBudgetReached) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.SessionEventAgentSessionInProgress?>.Default.Equals(AgentSessionInProgress, other.AgentSessionInProgress) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.SessionEventAgentSessionRequiresAction?>.Default.Equals(AgentSessionRequiresAction, other.AgentSessionRequiresAction) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.SessionEventAgentSessionFailed?>.Default.Equals(AgentSessionFailed, other.AgentSessionFailed) &&

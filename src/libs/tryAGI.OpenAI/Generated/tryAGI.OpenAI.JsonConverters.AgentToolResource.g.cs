@@ -64,6 +64,20 @@ namespace tryAGI.OpenAI.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.AgentToolResourceAutomations)}");
                 automations = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::tryAGI.OpenAI.AgentToolResourceMemory? memory = default;
+            if (discriminator?.Type == global::tryAGI.OpenAI.AgentToolResourceDiscriminatorType.Memory)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.AgentToolResourceMemory), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.AgentToolResourceMemory> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.AgentToolResourceMemory)}");
+                memory = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::tryAGI.OpenAI.AgentToolResourceHistory? history = default;
+            if (discriminator?.Type == global::tryAGI.OpenAI.AgentToolResourceDiscriminatorType.History)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.AgentToolResourceHistory), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.AgentToolResourceHistory> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.AgentToolResourceHistory)}");
+                history = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
 
             var __value = new global::tryAGI.OpenAI.AgentToolResource(
                 discriminator?.Type,
@@ -77,7 +91,11 @@ namespace tryAGI.OpenAI.JsonConverters
 
                 computerUse,
 
-                automations
+                automations,
+
+                memory,
+
+                history
                 );
 
             return __value;
@@ -128,6 +146,18 @@ namespace tryAGI.OpenAI.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.AgentToolResourceAutomations), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.AgentToolResourceAutomations?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.AgentToolResourceAutomations).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickAutomations(), typeInfo);
+            }
+            else if (value.IsMemory)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.AgentToolResourceMemory), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.AgentToolResourceMemory?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.AgentToolResourceMemory).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMemory(), typeInfo);
+            }
+            else if (value.IsHistory)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.AgentToolResourceHistory), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.AgentToolResourceHistory?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.AgentToolResourceHistory).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickHistory(), typeInfo);
             }
         }
     }

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.environment.reset`.<br/>
         /// Default Value: agent.session.environment.reset
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionEventAgentSessionEnvironmentResetType.AgentSessionEnvironmentReset</default>
+        /// <default>"agent.session.environment.reset"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionEventAgentSessionEnvironmentResetTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionEventAgentSessionEnvironmentResetType Type { get; set; } = global::tryAGI.OpenAI.SessionEventAgentSessionEnvironmentResetType.AgentSessionEnvironmentReset;
+        public string Type { get; set; } = "agent.session.environment.reset";
 
         /// <summary>
         /// The unique ID of the event.
@@ -52,6 +51,12 @@ namespace tryAGI.OpenAI
         public required long ResetCount { get; set; }
 
         /// <summary>
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("obfuscation")]
+        public string? Obfuscation { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -75,6 +80,9 @@ namespace tryAGI.OpenAI
         /// <param name="turnId">
         /// The associated turn, when applicable.
         /// </param>
+        /// <param name="obfuscation">
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `agent.session.environment.reset`.<br/>
         /// Default Value: agent.session.environment.reset
@@ -88,7 +96,8 @@ namespace tryAGI.OpenAI
             string environmentId,
             long resetCount,
             string? turnId,
-            global::tryAGI.OpenAI.SessionEventAgentSessionEnvironmentResetType type = global::tryAGI.OpenAI.SessionEventAgentSessionEnvironmentResetType.AgentSessionEnvironmentReset)
+            string? obfuscation,
+            string type = "agent.session.environment.reset")
         {
             this.Type = type;
             this.EventId = eventId ?? throw new global::System.ArgumentNullException(nameof(eventId));
@@ -96,6 +105,7 @@ namespace tryAGI.OpenAI
             this.TurnId = turnId;
             this.EnvironmentId = environmentId ?? throw new global::System.ArgumentNullException(nameof(environmentId));
             this.ResetCount = resetCount;
+            this.Obfuscation = obfuscation;
         }
 
         /// <summary>

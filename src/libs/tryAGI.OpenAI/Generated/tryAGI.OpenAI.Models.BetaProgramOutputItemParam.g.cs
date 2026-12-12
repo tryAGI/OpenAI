@@ -27,10 +27,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `program_output`.<br/>
         /// Default Value: program_output
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaProgramOutputItemParamType.ProgramOutput</default>
+        /// <default>"program_output"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaProgramOutputItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaProgramOutputItemParamType Type { get; set; } = global::tryAGI.OpenAI.BetaProgramOutputItemParamType.ProgramOutput;
+        public string Type { get; set; } = "program_output";
 
         /// <summary>
         /// The call ID of the program item.
@@ -90,7 +89,7 @@ namespace tryAGI.OpenAI
             string result,
             global::tryAGI.OpenAI.BetaProgramOutputItemStatus status,
             global::tryAGI.OpenAI.BetaAgentTagParam? agent,
-            global::tryAGI.OpenAI.BetaProgramOutputItemParamType type = global::tryAGI.OpenAI.BetaProgramOutputItemParamType.ProgramOutput)
+            string type = "program_output")
         {
             this.Agent = agent;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

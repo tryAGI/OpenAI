@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `automations`.<br/>
         /// Default Value: automations
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.PersistedAgentToolConfigParamAutomationsType.Automations</default>
+        /// <default>"automations"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.PersistedAgentToolConfigParamAutomationsTypeJsonConverter))]
-        public global::tryAGI.OpenAI.PersistedAgentToolConfigParamAutomationsType Type { get; set; } = global::tryAGI.OpenAI.PersistedAgentToolConfigParamAutomationsType.Automations;
+        public string Type { get; set; } = "automations";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public PersistedAgentToolConfigParamAutomations(
-            global::tryAGI.OpenAI.PersistedAgentToolConfigParamAutomationsType type = global::tryAGI.OpenAI.PersistedAgentToolConfigParamAutomationsType.Automations)
+            string type = "automations")
         {
             this.Type = type;
         }

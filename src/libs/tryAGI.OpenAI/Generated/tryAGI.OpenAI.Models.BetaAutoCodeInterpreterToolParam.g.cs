@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Always `auto`.<br/>
         /// Default Value: auto
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaAutoCodeInterpreterToolParamType.Auto</default>
+        /// <default>"auto"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaAutoCodeInterpreterToolParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaAutoCodeInterpreterToolParamType Type { get; set; } = global::tryAGI.OpenAI.BetaAutoCodeInterpreterToolParamType.Auto;
+        public string Type { get; set; } = "auto";
 
         /// <summary>
         /// An optional list of uploaded files to make available to your code.
@@ -63,7 +62,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<string>? fileIds,
             global::tryAGI.OpenAI.BetaContainerMemoryLimit? memoryLimit,
             global::tryAGI.OpenAI.NetworkPolicy5? networkPolicy,
-            global::tryAGI.OpenAI.BetaAutoCodeInterpreterToolParamType type = global::tryAGI.OpenAI.BetaAutoCodeInterpreterToolParamType.Auto)
+            string type = "auto")
         {
             this.Type = type;
             this.FileIds = fileIds;

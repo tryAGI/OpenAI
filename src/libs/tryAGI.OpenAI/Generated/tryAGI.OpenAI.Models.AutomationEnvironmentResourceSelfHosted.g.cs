@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `self_hosted`.<br/>
         /// Default Value: self_hosted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AutomationEnvironmentResourceSelfHostedType.SelfHosted</default>
+        /// <default>"self_hosted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationEnvironmentResourceSelfHostedTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AutomationEnvironmentResourceSelfHostedType Type { get; set; } = global::tryAGI.OpenAI.AutomationEnvironmentResourceSelfHostedType.SelfHosted;
+        public string Type { get; set; } = "self_hosted";
 
         /// <summary>
         /// An existing registration, or null to create a session-owned environment.
@@ -66,7 +65,7 @@ namespace tryAGI.OpenAI
             string workspaceDirectory,
             global::System.Collections.Generic.IList<string> capabilityDirectories,
             string? environmentId,
-            global::tryAGI.OpenAI.AutomationEnvironmentResourceSelfHostedType type = global::tryAGI.OpenAI.AutomationEnvironmentResourceSelfHostedType.SelfHosted)
+            string type = "self_hosted")
         {
             this.Type = type;
             this.EnvironmentId = environmentId;

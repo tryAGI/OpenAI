@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: output_text
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DecisionInputOutputTextType.OutputText</default>
+        /// <default>"output_text"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DecisionInputOutputTextTypeJsonConverter))]
-        public global::tryAGI.OpenAI.DecisionInputOutputTextType Type { get; set; } = global::tryAGI.OpenAI.DecisionInputOutputTextType.OutputText;
+        public string Type { get; set; } = "output_text";
 
         /// <summary>
         ///
@@ -41,7 +40,7 @@ namespace tryAGI.OpenAI
 #endif
         public DecisionInputOutputText(
             string text,
-            global::tryAGI.OpenAI.DecisionInputOutputTextType type = global::tryAGI.OpenAI.DecisionInputOutputTextType.OutputText)
+            string type = "output_text")
         {
             this.Type = type;
             this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));

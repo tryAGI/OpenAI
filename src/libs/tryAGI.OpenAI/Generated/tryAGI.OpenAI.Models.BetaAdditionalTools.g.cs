@@ -18,10 +18,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `additional_tools`.<br/>
         /// Default Value: additional_tools
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaAdditionalToolsType.AdditionalTools</default>
+        /// <default>"additional_tools"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaAdditionalToolsTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaAdditionalToolsType Type { get; set; } = global::tryAGI.OpenAI.BetaAdditionalToolsType.AdditionalTools;
+        public string Type { get; set; } = "additional_tools";
 
         /// <summary>
         /// The unique ID of the additional tools item.
@@ -43,7 +42,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaTool> Tools { get; set; }
+        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaReplayTool> Tools { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -76,9 +75,9 @@ namespace tryAGI.OpenAI
         public BetaAdditionalTools(
             string id,
             global::tryAGI.OpenAI.BetaMessageRole role,
-            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaTool> tools,
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaReplayTool> tools,
             global::tryAGI.OpenAI.BetaAgentTag? agent,
-            global::tryAGI.OpenAI.BetaAdditionalToolsType type = global::tryAGI.OpenAI.BetaAdditionalToolsType.AdditionalTools)
+            string type = "additional_tools")
         {
             this.Agent = agent;
             this.Type = type;

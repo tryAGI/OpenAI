@@ -23,7 +23,15 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        History,
+        /// <summary>
+        ///
+        /// </summary>
         Mcp,
+        /// <summary>
+        ///
+        /// </summary>
+        Memory,
         /// <summary>
         ///
         /// </summary>
@@ -49,7 +57,9 @@ namespace tryAGI.OpenAI
                 AgentToolResourceDiscriminatorType.Automations => "automations",
                 AgentToolResourceDiscriminatorType.ComputerUse => "computer_use",
                 AgentToolResourceDiscriminatorType.Function => "function",
+                AgentToolResourceDiscriminatorType.History => "history",
                 AgentToolResourceDiscriminatorType.Mcp => "mcp",
+                AgentToolResourceDiscriminatorType.Memory => "memory",
                 AgentToolResourceDiscriminatorType.ProgrammaticToolCalling => "programmatic_tool_calling",
                 AgentToolResourceDiscriminatorType.WebSearch => "web_search",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -65,7 +75,9 @@ namespace tryAGI.OpenAI
                 "automations" => AgentToolResourceDiscriminatorType.Automations,
                 "computer_use" => AgentToolResourceDiscriminatorType.ComputerUse,
                 "function" => AgentToolResourceDiscriminatorType.Function,
+                "history" => AgentToolResourceDiscriminatorType.History,
                 "mcp" => AgentToolResourceDiscriminatorType.Mcp,
+                "memory" => AgentToolResourceDiscriminatorType.Memory,
                 "programmatic_tool_calling" => AgentToolResourceDiscriminatorType.ProgrammaticToolCalling,
                 "web_search" => AgentToolResourceDiscriminatorType.WebSearch,
                 _ => null,

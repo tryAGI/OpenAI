@@ -38,10 +38,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: function_call_output
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DecisionInputFunctionCallOutputType.FunctionCallOutput</default>
+        /// <default>"function_call_output"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DecisionInputFunctionCallOutputTypeJsonConverter))]
-        public global::tryAGI.OpenAI.DecisionInputFunctionCallOutputType Type { get; set; } = global::tryAGI.OpenAI.DecisionInputFunctionCallOutputType.FunctionCallOutput;
+        public string Type { get; set; } = "function_call_output";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -69,7 +68,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.DecisionInputToolOutputContent output,
             string? id,
             global::tryAGI.OpenAI.FunctionCallStatusParam? status,
-            global::tryAGI.OpenAI.DecisionInputFunctionCallOutputType type = global::tryAGI.OpenAI.DecisionInputFunctionCallOutputType.FunctionCallOutput)
+            string type = "function_call_output")
         {
             this.Id = id;
             this.CallId = callId ?? throw new global::System.ArgumentNullException(nameof(callId));

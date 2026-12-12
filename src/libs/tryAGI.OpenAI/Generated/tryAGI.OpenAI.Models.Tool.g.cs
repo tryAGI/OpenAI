@@ -274,6 +274,43 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.ClockToolParam? Clock { get; init; }
+#else
+        public global::tryAGI.OpenAI.ClockToolParam? Clock { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Clock))]
+#endif
+        public bool IsClock => Clock != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickClock(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.ClockToolParam? value)
+        {
+            value = Clock;
+            return IsClock;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.ClockToolParam PickClock() => Clock is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Clock' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
         public global::tryAGI.OpenAI.ProgrammaticToolCallingParam? ProgrammaticToolCalling { get; init; }
 #else
         public global::tryAGI.OpenAI.ProgrammaticToolCallingParam? ProgrammaticToolCalling { get; }
@@ -343,43 +380,6 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.ImageGenTool PickImageGeneration() => ImageGeneration is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'ImageGeneration' but the value was {ToString()}.");
-
-        /// <summary>
-        /// A tool that allows the model to execute shell commands in a local environment.
-        /// </summary>
-#if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.LocalShellToolParam? LocalShell { get; init; }
-#else
-        public global::tryAGI.OpenAI.LocalShellToolParam? LocalShell { get; }
-#endif
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(LocalShell))]
-#endif
-        public bool IsLocalShell => LocalShell != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickLocalShell(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::tryAGI.OpenAI.LocalShellToolParam? value)
-        {
-            value = LocalShell;
-            return IsLocalShell;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public global::tryAGI.OpenAI.LocalShellToolParam PickLocalShell() => LocalShell is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'LocalShell' but the value was {ToString()}.");
 
         /// <summary>
         /// A tool that allows the model to execute shell commands.
@@ -602,6 +602,46 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.ApplyPatchToolParam PickApplyPatch() => ApplyPatch is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'ApplyPatch' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Reads metadata, frames, and audio from video references in user messages. Supply this tool once. Set `execution` on the tool and each new reference to the same value. With `server`, supply a Files API `file_id` on the reference. The service performs reads and includes calls and their outputs in the response. With `client`, supply a local `video_id` and fulfill the returned calls.<br/>
+        /// Hosted reads require unrestricted processing and cannot be combined with tools that require a client handoff. In the beta Responses API, hosted reads also cannot be combined with `multi_agent.enabled: true`. Both modes support response creation and compaction. Neither mode supports Conversations, signed assistant history, or input token counting. Background requests require `store: false` and inline history without `previous_response_id`.<br/>
+        /// For client reads with `store: true`, send the matching tool outputs with `previous_response_id` set to the response that requested them. With stateless HTTP, replay prior input and response items in order before appending the tool outputs. For hosted replay, include the original video reference and completed calls with their matching results in order. On a WebSocket connection, use `previous_response_id` on that same connection to continue an unstored response.<br/>
+        /// The combined inline image and audio data in `input`, including data URL prefixes and encoded bytes, must be less than 512 MiB per request.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.ResponseVideoReadTool? VideoRead { get; init; }
+#else
+        public global::tryAGI.OpenAI.ResponseVideoReadTool? VideoRead { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(VideoRead))]
+#endif
+        public bool IsVideoRead => VideoRead != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickVideoRead(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.ResponseVideoReadTool? value)
+        {
+            value = VideoRead;
+            return IsVideoRead;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.ResponseVideoReadTool PickVideoRead() => VideoRead is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'VideoRead' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -766,6 +806,29 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator Tool(global::tryAGI.OpenAI.ClockToolParam value) => new Tool((global::tryAGI.OpenAI.ClockToolParam?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.ClockToolParam?(Tool @this) => @this.Clock;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Tool(global::tryAGI.OpenAI.ClockToolParam? value)
+        {
+            Clock = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Tool FromClock(global::tryAGI.OpenAI.ClockToolParam? value) => new Tool(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator Tool(global::tryAGI.OpenAI.ProgrammaticToolCallingParam value) => new Tool((global::tryAGI.OpenAI.ProgrammaticToolCallingParam?)value);
 
         /// <summary>
@@ -808,29 +871,6 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         public static Tool FromImageGeneration(global::tryAGI.OpenAI.ImageGenTool? value) => new Tool(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Tool(global::tryAGI.OpenAI.LocalShellToolParam value) => new Tool((global::tryAGI.OpenAI.LocalShellToolParam?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.LocalShellToolParam?(Tool @this) => @this.LocalShell;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Tool(global::tryAGI.OpenAI.LocalShellToolParam? value)
-        {
-            LocalShell = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Tool FromLocalShell(global::tryAGI.OpenAI.LocalShellToolParam? value) => new Tool(value);
 
         /// <summary>
         ///
@@ -973,6 +1013,29 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator Tool(global::tryAGI.OpenAI.ResponseVideoReadTool value) => new Tool((global::tryAGI.OpenAI.ResponseVideoReadTool?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.ResponseVideoReadTool?(Tool @this) => @this.VideoRead;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Tool(global::tryAGI.OpenAI.ResponseVideoReadTool? value)
+        {
+            VideoRead = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Tool FromVideoRead(global::tryAGI.OpenAI.ResponseVideoReadTool? value) => new Tool(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public Tool(
             global::tryAGI.OpenAI.FunctionTool? function,
             global::tryAGI.OpenAI.FileSearchTool? fileSearch,
@@ -981,15 +1044,16 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.WebSearchTool? webSearch,
             global::tryAGI.OpenAI.MCPTool? mcp,
             global::tryAGI.OpenAI.CodeInterpreterTool? codeInterpreter,
+            global::tryAGI.OpenAI.ClockToolParam? clock,
             global::tryAGI.OpenAI.ProgrammaticToolCallingParam? programmaticToolCalling,
             global::tryAGI.OpenAI.ImageGenTool? imageGeneration,
-            global::tryAGI.OpenAI.LocalShellToolParam? localShell,
             global::tryAGI.OpenAI.FunctionShellToolParam? shell,
             global::tryAGI.OpenAI.CustomToolParam? custom,
             global::tryAGI.OpenAI.NamespaceToolParam? @namespace,
             global::tryAGI.OpenAI.ToolSearchToolParam? toolSearch,
             global::tryAGI.OpenAI.WebSearchPreviewTool? webSearchPreview,
-            global::tryAGI.OpenAI.ApplyPatchToolParam? applyPatch
+            global::tryAGI.OpenAI.ApplyPatchToolParam? applyPatch,
+            global::tryAGI.OpenAI.ResponseVideoReadTool? videoRead
             )
         {
             Function = function;
@@ -999,30 +1063,32 @@ namespace tryAGI.OpenAI
             WebSearch = webSearch;
             Mcp = mcp;
             CodeInterpreter = codeInterpreter;
+            Clock = clock;
             ProgrammaticToolCalling = programmaticToolCalling;
             ImageGeneration = imageGeneration;
-            LocalShell = localShell;
             Shell = shell;
             Custom = custom;
             Namespace = @namespace;
             ToolSearch = toolSearch;
             WebSearchPreview = webSearchPreview;
             ApplyPatch = applyPatch;
+            VideoRead = videoRead;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            VideoRead as object ??
             ApplyPatch as object ??
             WebSearchPreview as object ??
             ToolSearch as object ??
             Namespace as object ??
             Custom as object ??
             Shell as object ??
-            LocalShell as object ??
             ImageGeneration as object ??
             ProgrammaticToolCalling as object ??
+            Clock as object ??
             CodeInterpreter as object ??
             Mcp as object ??
             WebSearch as object ??
@@ -1043,15 +1109,16 @@ namespace tryAGI.OpenAI
             WebSearch?.ToString() ??
             Mcp?.ToString() ??
             CodeInterpreter?.ToString() ??
+            Clock?.ToString() ??
             ProgrammaticToolCalling?.ToString() ??
             ImageGeneration?.ToString() ??
-            LocalShell?.ToString() ??
             Shell?.ToString() ??
             Custom?.ToString() ??
             Namespace?.ToString() ??
             ToolSearch?.ToString() ??
             WebSearchPreview?.ToString() ??
-            ApplyPatch?.ToString()
+            ApplyPatch?.ToString() ??
+            VideoRead?.ToString()
             ;
 
         /// <summary>
@@ -1059,7 +1126,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && IsApplyPatch;
+            return IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && IsMcp && !IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsClock && IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && IsImageGeneration && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && !IsCustom && IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && !IsCustom && !IsNamespace && IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsClock && !IsProgrammaticToolCalling && !IsImageGeneration && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && IsVideoRead;
         }
 
         /// <summary>
@@ -1073,15 +1140,16 @@ namespace tryAGI.OpenAI
             global::System.Func<global::tryAGI.OpenAI.WebSearchTool, TResult>? webSearch = null,
             global::System.Func<global::tryAGI.OpenAI.MCPTool, TResult>? mcp = null,
             global::System.Func<global::tryAGI.OpenAI.CodeInterpreterTool, TResult>? codeInterpreter = null,
+            global::System.Func<global::tryAGI.OpenAI.ClockToolParam, TResult>? clock = null,
             global::System.Func<global::tryAGI.OpenAI.ProgrammaticToolCallingParam, TResult>? programmaticToolCalling = null,
             global::System.Func<global::tryAGI.OpenAI.ImageGenTool, TResult>? imageGeneration = null,
-            global::System.Func<global::tryAGI.OpenAI.LocalShellToolParam, TResult>? localShell = null,
             global::System.Func<global::tryAGI.OpenAI.FunctionShellToolParam, TResult>? shell = null,
             global::System.Func<global::tryAGI.OpenAI.CustomToolParam, TResult>? custom = null,
             global::System.Func<global::tryAGI.OpenAI.NamespaceToolParam, TResult>? @namespace = null,
             global::System.Func<global::tryAGI.OpenAI.ToolSearchToolParam, TResult>? toolSearch = null,
             global::System.Func<global::tryAGI.OpenAI.WebSearchPreviewTool, TResult>? webSearchPreview = null,
             global::System.Func<global::tryAGI.OpenAI.ApplyPatchToolParam, TResult>? applyPatch = null,
+            global::System.Func<global::tryAGI.OpenAI.ResponseVideoReadTool, TResult>? videoRead = null,
             bool validate = true)
         {
             if (validate)
@@ -1117,17 +1185,17 @@ namespace tryAGI.OpenAI
             {
                 return codeInterpreter(__value6);
             }
-            else if (ProgrammaticToolCalling is { } __value7 && programmaticToolCalling != null)
+            else if (Clock is { } __value7 && clock != null)
             {
-                return programmaticToolCalling(__value7);
+                return clock(__value7);
             }
-            else if (ImageGeneration is { } __value8 && imageGeneration != null)
+            else if (ProgrammaticToolCalling is { } __value8 && programmaticToolCalling != null)
             {
-                return imageGeneration(__value8);
+                return programmaticToolCalling(__value8);
             }
-            else if (LocalShell is { } __value9 && localShell != null)
+            else if (ImageGeneration is { } __value9 && imageGeneration != null)
             {
-                return localShell(__value9);
+                return imageGeneration(__value9);
             }
             else if (Shell is { } __value10 && shell != null)
             {
@@ -1153,6 +1221,10 @@ namespace tryAGI.OpenAI
             {
                 return applyPatch(__value15);
             }
+            else if (VideoRead is { } __value16 && videoRead != null)
+            {
+                return videoRead(__value16);
+            }
 
             return default(TResult);
         }
@@ -1175,11 +1247,11 @@ namespace tryAGI.OpenAI
 
             global::System.Action<global::tryAGI.OpenAI.CodeInterpreterTool>? codeInterpreter = null,
 
+            global::System.Action<global::tryAGI.OpenAI.ClockToolParam>? clock = null,
+
             global::System.Action<global::tryAGI.OpenAI.ProgrammaticToolCallingParam>? programmaticToolCalling = null,
 
             global::System.Action<global::tryAGI.OpenAI.ImageGenTool>? imageGeneration = null,
-
-            global::System.Action<global::tryAGI.OpenAI.LocalShellToolParam>? localShell = null,
 
             global::System.Action<global::tryAGI.OpenAI.FunctionShellToolParam>? shell = null,
 
@@ -1192,6 +1264,8 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.WebSearchPreviewTool>? webSearchPreview = null,
 
             global::System.Action<global::tryAGI.OpenAI.ApplyPatchToolParam>? applyPatch = null,
+
+            global::System.Action<global::tryAGI.OpenAI.ResponseVideoReadTool>? videoRead = null,
             bool validate = true)
         {
             if (validate)
@@ -1227,17 +1301,17 @@ namespace tryAGI.OpenAI
             {
                 codeInterpreter?.Invoke(__value6);
             }
-            else if (ProgrammaticToolCalling is { } __value7)
+            else if (Clock is { } __value7)
             {
-                programmaticToolCalling?.Invoke(__value7);
+                clock?.Invoke(__value7);
             }
-            else if (ImageGeneration is { } __value8)
+            else if (ProgrammaticToolCalling is { } __value8)
             {
-                imageGeneration?.Invoke(__value8);
+                programmaticToolCalling?.Invoke(__value8);
             }
-            else if (LocalShell is { } __value9)
+            else if (ImageGeneration is { } __value9)
             {
-                localShell?.Invoke(__value9);
+                imageGeneration?.Invoke(__value9);
             }
             else if (Shell is { } __value10)
             {
@@ -1262,6 +1336,10 @@ namespace tryAGI.OpenAI
             else if (ApplyPatch is { } __value15)
             {
                 applyPatch?.Invoke(__value15);
+            }
+            else if (VideoRead is { } __value16)
+            {
+                videoRead?.Invoke(__value16);
             }
         }
 
@@ -1276,15 +1354,16 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.WebSearchTool>? webSearch = null,
             global::System.Action<global::tryAGI.OpenAI.MCPTool>? mcp = null,
             global::System.Action<global::tryAGI.OpenAI.CodeInterpreterTool>? codeInterpreter = null,
+            global::System.Action<global::tryAGI.OpenAI.ClockToolParam>? clock = null,
             global::System.Action<global::tryAGI.OpenAI.ProgrammaticToolCallingParam>? programmaticToolCalling = null,
             global::System.Action<global::tryAGI.OpenAI.ImageGenTool>? imageGeneration = null,
-            global::System.Action<global::tryAGI.OpenAI.LocalShellToolParam>? localShell = null,
             global::System.Action<global::tryAGI.OpenAI.FunctionShellToolParam>? shell = null,
             global::System.Action<global::tryAGI.OpenAI.CustomToolParam>? custom = null,
             global::System.Action<global::tryAGI.OpenAI.NamespaceToolParam>? @namespace = null,
             global::System.Action<global::tryAGI.OpenAI.ToolSearchToolParam>? toolSearch = null,
             global::System.Action<global::tryAGI.OpenAI.WebSearchPreviewTool>? webSearchPreview = null,
             global::System.Action<global::tryAGI.OpenAI.ApplyPatchToolParam>? applyPatch = null,
+            global::System.Action<global::tryAGI.OpenAI.ResponseVideoReadTool>? videoRead = null,
             bool validate = true)
         {
             if (validate)
@@ -1320,17 +1399,17 @@ namespace tryAGI.OpenAI
             {
                 codeInterpreter?.Invoke(__value6);
             }
-            else if (ProgrammaticToolCalling is { } __value7)
+            else if (Clock is { } __value7)
             {
-                programmaticToolCalling?.Invoke(__value7);
+                clock?.Invoke(__value7);
             }
-            else if (ImageGeneration is { } __value8)
+            else if (ProgrammaticToolCalling is { } __value8)
             {
-                imageGeneration?.Invoke(__value8);
+                programmaticToolCalling?.Invoke(__value8);
             }
-            else if (LocalShell is { } __value9)
+            else if (ImageGeneration is { } __value9)
             {
-                localShell?.Invoke(__value9);
+                imageGeneration?.Invoke(__value9);
             }
             else if (Shell is { } __value10)
             {
@@ -1355,6 +1434,10 @@ namespace tryAGI.OpenAI
             else if (ApplyPatch is { } __value15)
             {
                 applyPatch?.Invoke(__value15);
+            }
+            else if (VideoRead is { } __value16)
+            {
+                videoRead?.Invoke(__value16);
             }
         }
 
@@ -1379,12 +1462,12 @@ namespace tryAGI.OpenAI
                 typeof(global::tryAGI.OpenAI.MCPTool),
                 CodeInterpreter,
                 typeof(global::tryAGI.OpenAI.CodeInterpreterTool),
+                Clock,
+                typeof(global::tryAGI.OpenAI.ClockToolParam),
                 ProgrammaticToolCalling,
                 typeof(global::tryAGI.OpenAI.ProgrammaticToolCallingParam),
                 ImageGeneration,
                 typeof(global::tryAGI.OpenAI.ImageGenTool),
-                LocalShell,
-                typeof(global::tryAGI.OpenAI.LocalShellToolParam),
                 Shell,
                 typeof(global::tryAGI.OpenAI.FunctionShellToolParam),
                 Custom,
@@ -1397,6 +1480,8 @@ namespace tryAGI.OpenAI
                 typeof(global::tryAGI.OpenAI.WebSearchPreviewTool),
                 ApplyPatch,
                 typeof(global::tryAGI.OpenAI.ApplyPatchToolParam),
+                VideoRead,
+                typeof(global::tryAGI.OpenAI.ResponseVideoReadTool),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -1420,15 +1505,16 @@ namespace tryAGI.OpenAI
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.WebSearchTool?>.Default.Equals(WebSearch, other.WebSearch) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.MCPTool?>.Default.Equals(Mcp, other.Mcp) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.CodeInterpreterTool?>.Default.Equals(CodeInterpreter, other.CodeInterpreter) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ClockToolParam?>.Default.Equals(Clock, other.Clock) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ProgrammaticToolCallingParam?>.Default.Equals(ProgrammaticToolCalling, other.ProgrammaticToolCalling) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ImageGenTool?>.Default.Equals(ImageGeneration, other.ImageGeneration) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.LocalShellToolParam?>.Default.Equals(LocalShell, other.LocalShell) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.FunctionShellToolParam?>.Default.Equals(Shell, other.Shell) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.CustomToolParam?>.Default.Equals(Custom, other.Custom) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.NamespaceToolParam?>.Default.Equals(Namespace, other.Namespace) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ToolSearchToolParam?>.Default.Equals(ToolSearch, other.ToolSearch) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.WebSearchPreviewTool?>.Default.Equals(WebSearchPreview, other.WebSearchPreview) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ApplyPatchToolParam?>.Default.Equals(ApplyPatch, other.ApplyPatch)
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ApplyPatchToolParam?>.Default.Equals(ApplyPatch, other.ApplyPatch) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ResponseVideoReadTool?>.Default.Equals(VideoRead, other.VideoRead)
                 ;
         }
 

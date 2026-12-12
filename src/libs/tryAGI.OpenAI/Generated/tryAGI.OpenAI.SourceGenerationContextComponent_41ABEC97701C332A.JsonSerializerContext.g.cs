@@ -9,7 +9,7 @@ namespace tryAGI.OpenAI
         internal static readonly global::tryAGI.OpenAI.SourceGenerationContextMetadataScope MetadataScope = new(
                 new SharedMetadataResolver(),
                 new global::System.Func<global::tryAGI.OpenAI.SourceGenerationContextMetadataScope>[] {
-                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_1AB52D2A0FE1E018.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_2F0444ED5D85407F.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_77DD11DEDBBD15DB.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_B56EC42721D770FC.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_B760F44FA5965C24.MetadataScope,
+                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_1AB52D2A0FE1E018.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_2F0444ED5D85407F.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_5D0601242F2C095C.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_77DD11DEDBBD15DB.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_B56EC42721D770FC.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_B760F44FA5965C24.MetadataScope,                    static () => global::tryAGI.OpenAI.SourceGenerationContextComponent_DE670AF0C77647A9.MetadataScope,
                 }, ContributeConverters);
         internal static global::System.Text.Json.Serialization.JsonSerializerContext Default => MetadataScope.Default;
 
@@ -31,7 +31,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.WebSearchTool))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0579.Create_WebSearchTool(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0481.Create_WebSearchTool(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

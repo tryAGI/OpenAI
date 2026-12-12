@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the file citation. Always `file_citation`.<br/>
         /// Default Value: file_citation
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.FileCitationBodyType.FileCitation</default>
+        /// <default>"file_citation"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.FileCitationBodyTypeJsonConverter))]
-        public global::tryAGI.OpenAI.FileCitationBodyType Type { get; set; } = global::tryAGI.OpenAI.FileCitationBodyType.FileCitation;
+        public string Type { get; set; } = "file_citation";
 
         /// <summary>
         /// The ID of the file.
@@ -67,7 +66,7 @@ namespace tryAGI.OpenAI
             string fileId,
             int index,
             string filename,
-            global::tryAGI.OpenAI.FileCitationBodyType type = global::tryAGI.OpenAI.FileCitationBodyType.FileCitation)
+            string type = "file_citation")
         {
             this.Type = type;
             this.FileId = fileId ?? throw new global::System.ArgumentNullException(nameof(fileId));

@@ -13,17 +13,15 @@ namespace tryAGI.OpenAI
         /// Default Value: message
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InputMessageParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.InputMessageParamType? Type { get; set; }
+        public string? Type { get; set; }
 
         /// <summary>
         /// The role of the message author. Always `user`.<br/>
         /// Default Value: user
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.InputMessageParamRole.User</default>
+        /// <default>"user"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("role")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InputMessageParamRoleJsonConverter))]
-        public global::tryAGI.OpenAI.InputMessageParamRole Role { get; set; } = global::tryAGI.OpenAI.InputMessageParamRole.User;
+        public string Role { get; set; } = "user";
 
         /// <summary>
         /// The content of the message.
@@ -57,8 +55,8 @@ namespace tryAGI.OpenAI
 #endif
         public InputMessageParam(
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputContentParam> content,
-            global::tryAGI.OpenAI.InputMessageParamType? type,
-            global::tryAGI.OpenAI.InputMessageParamRole role = global::tryAGI.OpenAI.InputMessageParamRole.User)
+            string? type,
+            string role = "user")
         {
             this.Type = type;
             this.Role = role;

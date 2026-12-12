@@ -26,10 +26,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `function_call_output`.<br/>
         /// Default Value: function_call_output
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.FunctionCallOutputItemResourceType.FunctionCallOutput</default>
+        /// <default>"function_call_output"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.FunctionCallOutputItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.FunctionCallOutputItemResourceType Type { get; set; } = global::tryAGI.OpenAI.FunctionCallOutputItemResourceType.FunctionCallOutput;
+        public string Type { get; set; } = "function_call_output";
 
         /// <summary>
         /// The ID of the function call that produced this output.
@@ -99,7 +98,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.FunctionCallStatusResource status,
             global::tryAGI.OpenAI.FunctionCallOutputResource? output,
             string? error,
-            global::tryAGI.OpenAI.FunctionCallOutputItemResourceType type = global::tryAGI.OpenAI.FunctionCallOutputItemResourceType.FunctionCallOutput)
+            string type = "function_call_output")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.TurnId = turnId ?? throw new global::System.ArgumentNullException(nameof(turnId));

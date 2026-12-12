@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.created`.<br/>
         /// Default Value: agent.session.created
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionEventAgentSessionCreatedType.AgentSessionCreated</default>
+        /// <default>"agent.session.created"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionEventAgentSessionCreatedTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionEventAgentSessionCreatedType Type { get; set; } = global::tryAGI.OpenAI.SessionEventAgentSessionCreatedType.AgentSessionCreated;
+        public string Type { get; set; } = "agent.session.created";
 
         /// <summary>
         /// The unique ID of the event.
@@ -32,6 +31,12 @@ namespace tryAGI.OpenAI
         public required global::tryAGI.OpenAI.SessionResource Session { get; set; }
 
         /// <summary>
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("obfuscation")]
+        public string? Obfuscation { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -46,6 +51,9 @@ namespace tryAGI.OpenAI
         /// <param name="session">
         /// The session that was created.
         /// </param>
+        /// <param name="obfuscation">
+        /// Random alphanumeric padding. Present when stream obfuscation is enabled.
+        /// </param>
         /// <param name="type">
         /// The type of the object. Always `agent.session.created`.<br/>
         /// Default Value: agent.session.created
@@ -56,11 +64,13 @@ namespace tryAGI.OpenAI
         public SessionEventAgentSessionCreated(
             string eventId,
             global::tryAGI.OpenAI.SessionResource session,
-            global::tryAGI.OpenAI.SessionEventAgentSessionCreatedType type = global::tryAGI.OpenAI.SessionEventAgentSessionCreatedType.AgentSessionCreated)
+            string? obfuscation,
+            string type = "agent.session.created")
         {
             this.Type = type;
             this.EventId = eventId ?? throw new global::System.ArgumentNullException(nameof(eventId));
             this.Session = session ?? throw new global::System.ArgumentNullException(nameof(session));
+            this.Obfuscation = obfuscation;
         }
 
         /// <summary>

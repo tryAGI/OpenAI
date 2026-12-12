@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `client_secret_basic`.<br/>
         /// Default Value: client_secret_basic
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType.ClientSecretBasic</default>
+        /// <default>"client_secret_basic"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CreateMcpOauthTokenEndpointAuthParamClientSecretBasicTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType Type { get; set; } = global::tryAGI.OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType.ClientSecretBasic;
+        public string Type { get; set; } = "client_secret_basic";
 
         /// <summary>
         /// The OAuth client secret to store. Never returned in credential resources.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public CreateMcpOauthTokenEndpointAuthParamClientSecretBasic(
             string clientSecret,
-            global::tryAGI.OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType type = global::tryAGI.OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType.ClientSecretBasic)
+            string type = "client_secret_basic")
         {
             this.Type = type;
             this.ClientSecret = clientSecret ?? throw new global::System.ArgumentNullException(nameof(clientSecret));

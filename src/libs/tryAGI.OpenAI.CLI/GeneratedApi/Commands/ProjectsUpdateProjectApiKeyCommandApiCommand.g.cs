@@ -19,6 +19,12 @@ internal static partial class ProjectsUpdateProjectApiKeyCommandApiCommand
         Description = @"The ID of the API key.",
     };
 
+    private static Option<global::tryAGI.OpenAI.UpdateProjectKeySpendLimitParams?> SpendLimit { get; } = new(
+        name: @"--spend-limit")
+    {
+        Description = @"",
+    };
+
     private static Option<int?> ExpiresInSeconds { get; } = new(
         name: @"--expires-in-seconds")
     {
@@ -72,11 +78,12 @@ internal static partial class ProjectsUpdateProjectApiKeyCommandApiCommand
     public static Command Create(string? commandName = null)
     {
         var command = new Command(commandName ?? @"update-project-api-key", @"Update project API key
-Updates the scopes and/or expiration of an existing API key in the project, including a
-service-account-owned key. Requires permission to write project API keys.
+Updates the scopes, expiration, or monthly hard spend limit of an existing
+project API key, including keys owned by service accounts. Requires
+permission to write project API keys.
 
-Provide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay
-unchanged; neither field accepts `null`. Both changes are saved together.
+Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`.
+Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.
 
 `scopes` replaces the key's scope restrictions using the same scope identifiers
 as the dashboard. An empty array means All permissions, subject to the owner's
@@ -92,6 +99,7 @@ the new request. The response contains only the redacted key, not its secret.
 ");
                         command.Arguments.Add(ProjectId);
                         command.Arguments.Add(ApiKeyId);
+                        command.Options.Add(SpendLimit);
                         command.Options.Add(ExpiresInSeconds);
                         command.Options.Add(Scopes);
           command.Options.Add(Input);
@@ -121,6 +129,7 @@ the new request. The response contains only the redacted key, not its secret.
                             cancellationToken).ConfigureAwait(false);
                         var projectId = parseResult.GetRequiredValue(ProjectId);
                         var apiKeyId = parseResult.GetRequiredValue(ApiKeyId);
+                        var spendLimit = CliRuntime.WasSpecified(parseResult, SpendLimit) ? parseResult.GetValue(SpendLimit) : (__requestBase is { } __SpendLimitBaseValue ? __SpendLimitBaseValue.SpendLimit : default);
                         var expiresInSeconds = CliRuntime.WasSpecified(parseResult, ExpiresInSeconds) ? parseResult.GetValue(ExpiresInSeconds) : (__requestBase is { } __ExpiresInSecondsBaseValue ? __ExpiresInSecondsBaseValue.ExpiresInSeconds : default);
                         var scopes = CliRuntime.WasSpecified(parseResult, Scopes) ? parseResult.GetValue(Scopes) : (__requestBase is { } __ScopesBaseValue ? __ScopesBaseValue.Scopes : default);
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
@@ -129,6 +138,7 @@ the new request. The response contains only the redacted key, not its secret.
                                 var response = await client.Projects.UpdateProjectApiKeyAsync(
                                     projectId: projectId,
                                     apiKeyId: apiKeyId,
+                                    spendLimit: spendLimit,
                                     expiresInSeconds: expiresInSeconds,
                                     scopes: scopes,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);

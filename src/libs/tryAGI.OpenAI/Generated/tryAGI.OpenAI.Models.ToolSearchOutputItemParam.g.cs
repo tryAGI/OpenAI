@@ -24,10 +24,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `tool_search_output`.<br/>
         /// Default Value: tool_search_output
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ToolSearchOutputItemParamType.ToolSearchOutput</default>
+        /// <default>"tool_search_output"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ToolSearchOutputItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ToolSearchOutputItemParamType Type { get; set; } = global::tryAGI.OpenAI.ToolSearchOutputItemParamType.ToolSearchOutput;
+        public string Type { get; set; } = "tool_search_output";
 
         /// <summary>
         /// Whether tool search was executed by the server or by the client.
@@ -80,7 +79,7 @@ namespace tryAGI.OpenAI
             string? callId,
             global::tryAGI.OpenAI.ToolSearchExecutionType? execution,
             global::tryAGI.OpenAI.FunctionCallItemStatus? status,
-            global::tryAGI.OpenAI.ToolSearchOutputItemParamType type = global::tryAGI.OpenAI.ToolSearchOutputItemParamType.ToolSearchOutput)
+            string type = "tool_search_output")
         {
             this.Id = id;
             this.CallId = callId;

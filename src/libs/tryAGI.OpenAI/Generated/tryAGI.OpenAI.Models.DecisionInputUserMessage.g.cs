@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: user
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DecisionInputUserMessageRole.User</default>
+        /// <default>"user"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("role")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DecisionInputUserMessageRoleJsonConverter))]
-        public global::tryAGI.OpenAI.DecisionInputUserMessageRole Role { get; set; } = global::tryAGI.OpenAI.DecisionInputUserMessageRole.User;
+        public string Role { get; set; } = "user";
 
         /// <summary>
         /// A text string or an ordered list of text, image, and JSON parts.
@@ -28,8 +27,7 @@ namespace tryAGI.OpenAI
         /// Default Value: message
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DecisionInputUserMessageTypeJsonConverter))]
-        public global::tryAGI.OpenAI.DecisionInputUserMessageType? Type { get; set; }
+        public string? Type { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -54,8 +52,8 @@ namespace tryAGI.OpenAI
 #endif
         public DecisionInputUserMessage(
             global::tryAGI.OpenAI.DecisionInputContent content,
-            global::tryAGI.OpenAI.DecisionInputUserMessageType? type,
-            global::tryAGI.OpenAI.DecisionInputUserMessageRole role = global::tryAGI.OpenAI.DecisionInputUserMessageRole.User)
+            string? type,
+            string role = "user")
         {
             this.Role = role;
             this.Content = content;

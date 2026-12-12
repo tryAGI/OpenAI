@@ -15,6 +15,10 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        Clock,
+        /// <summary>
+        ///
+        /// </summary>
         CodeInterpreter,
         /// <summary>
         ///
@@ -43,10 +47,6 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        LocalShell,
-        /// <summary>
-        ///
-        /// </summary>
         Mcp,
         /// <summary>
         ///
@@ -64,6 +64,10 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         ToolSearch,
+        /// <summary>
+        ///
+        /// </summary>
+        VideoRead,
     }
 
     /// <summary>
@@ -79,6 +83,7 @@ namespace tryAGI.OpenAI
             return value switch
             {
                 ToolDiscriminatorType.ApplyPatch => "apply_patch",
+                ToolDiscriminatorType.Clock => "clock",
                 ToolDiscriminatorType.CodeInterpreter => "code_interpreter",
                 ToolDiscriminatorType.Computer => "computer",
                 ToolDiscriminatorType.ComputerUsePreview => "computer_use_preview",
@@ -86,12 +91,12 @@ namespace tryAGI.OpenAI
                 ToolDiscriminatorType.FileSearch => "file_search",
                 ToolDiscriminatorType.Function => "function",
                 ToolDiscriminatorType.ImageGeneration => "image_generation",
-                ToolDiscriminatorType.LocalShell => "local_shell",
                 ToolDiscriminatorType.Mcp => "mcp",
                 ToolDiscriminatorType.Namespace => "namespace",
                 ToolDiscriminatorType.ProgrammaticToolCalling => "programmatic_tool_calling",
                 ToolDiscriminatorType.Shell => "shell",
                 ToolDiscriminatorType.ToolSearch => "tool_search",
+                ToolDiscriminatorType.VideoRead => "video_read",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -103,6 +108,7 @@ namespace tryAGI.OpenAI
             return value switch
             {
                 "apply_patch" => ToolDiscriminatorType.ApplyPatch,
+                "clock" => ToolDiscriminatorType.Clock,
                 "code_interpreter" => ToolDiscriminatorType.CodeInterpreter,
                 "computer" => ToolDiscriminatorType.Computer,
                 "computer_use_preview" => ToolDiscriminatorType.ComputerUsePreview,
@@ -110,12 +116,12 @@ namespace tryAGI.OpenAI
                 "file_search" => ToolDiscriminatorType.FileSearch,
                 "function" => ToolDiscriminatorType.Function,
                 "image_generation" => ToolDiscriminatorType.ImageGeneration,
-                "local_shell" => ToolDiscriminatorType.LocalShell,
                 "mcp" => ToolDiscriminatorType.Mcp,
                 "namespace" => ToolDiscriminatorType.Namespace,
                 "programmatic_tool_calling" => ToolDiscriminatorType.ProgrammaticToolCalling,
                 "shell" => ToolDiscriminatorType.Shell,
                 "tool_search" => ToolDiscriminatorType.ToolSearch,
+                "video_read" => ToolDiscriminatorType.VideoRead,
                 _ => null,
             };
         }

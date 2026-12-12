@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the input item. Always `input_text`.<br/>
         /// Default Value: input_text
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.InputTextContentParamType.InputText</default>
+        /// <default>"input_text"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InputTextContentParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.InputTextContentParamType Type { get; set; } = global::tryAGI.OpenAI.InputTextContentParamType.InputText;
+        public string Type { get; set; } = "input_text";
 
         /// <summary>
         /// The text input to the model.
@@ -53,7 +52,7 @@ namespace tryAGI.OpenAI
         public InputTextContentParam(
             string text,
             global::tryAGI.OpenAI.PromptCacheBreakpointParam? promptCacheBreakpoint,
-            global::tryAGI.OpenAI.InputTextContentParamType type = global::tryAGI.OpenAI.InputTextContentParamType.InputText)
+            string type = "input_text")
         {
             this.Type = type;
             this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));

@@ -24,10 +24,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `agent_message`.<br/>
         /// Default Value: agent_message
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaAgentMessageItemParamType.AgentMessage</default>
+        /// <default>"agent_message"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaAgentMessageItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaAgentMessageItemParamType Type { get; set; } = global::tryAGI.OpenAI.BetaAgentMessageItemParamType.AgentMessage;
+        public string Type { get; set; } = "agent_message";
 
         /// <summary>
         /// The sending agent identity.
@@ -83,7 +82,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ContentItem6> content,
             global::tryAGI.OpenAI.BetaAgentTagParam? agent,
             string? id,
-            global::tryAGI.OpenAI.BetaAgentMessageItemParamType type = global::tryAGI.OpenAI.BetaAgentMessageItemParamType.AgentMessage)
+            string type = "agent_message")
         {
             this.Agent = agent;
             this.Id = id;

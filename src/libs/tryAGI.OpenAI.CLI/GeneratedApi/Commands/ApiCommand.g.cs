@@ -29,7 +29,6 @@ internal static partial class ApiCommand
                          command.Subcommands.Add(DecisionsApiGroupCommand.Create());
                          command.Subcommands.Add(DefaultApiGroupCommand.Create());
                          command.Subcommands.Add(EmbeddingsApiGroupCommand.Create());
-                         command.Subcommands.Add(EvalsApiGroupCommand.Create());
                          command.Subcommands.Add(FilesApiGroupCommand.Create());
                          command.Subcommands.Add(FineTuningApiGroupCommand.Create());
                          command.Subcommands.Add(GroupOrganizationRoleAssignmentsApiGroupCommand.Create());

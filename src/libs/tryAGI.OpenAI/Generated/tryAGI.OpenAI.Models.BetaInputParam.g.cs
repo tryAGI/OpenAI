@@ -5,19 +5,17 @@
 namespace tryAGI.OpenAI
 {
     /// <summary>
-    /// Text, image, or file inputs to the model, used to generate a response.<br/>
-    /// Learn more:<br/>
-    /// - [Text inputs and outputs](https://developers.openai.com/api/docs/guides/text)<br/>
-    /// - [Image inputs](https://developers.openai.com/api/docs/guides/images-vision)<br/>
-    /// - [File inputs](https://developers.openai.com/api/docs/guides/file-inputs)<br/>
-    /// - [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state)<br/>
-    /// - [Function calling](https://developers.openai.com/api/docs/guides/function-calling)
+    /// Text, image, file, audio, or video inputs used to generate a response. Audio parts are<br/>
+    /// accepted only in a user message's content array. For each `input_audio` part,<br/>
+    /// supply exactly one of `audio_url` (a base64 data URL) or `file_id` (an uploaded<br/>
+    /// audio file). Remote audio URLs are not supported. For video, set the same<br/>
+    /// `execution` on `video_read` and each new `input_video_reference`. Use `file_id`<br/>
+    /// for server execution or `video_id` for client execution.
     /// </summary>
     public readonly partial struct BetaInputParam : global::System.IEquatable<BetaInputParam>
     {
         /// <summary>
-        /// A text input to the model, equivalent to a text input with the<br/>
-        /// `user` role.
+        ///
         /// </summary>
 #if NET6_0_OR_GREATER
         public string? TextInput { get; init; }
@@ -54,8 +52,7 @@ namespace tryAGI.OpenAI
             : throw new global::System.InvalidOperationException($"Expected union variant 'TextInput' but the value was {ToString()}.");
 
         /// <summary>
-        /// A list of one or many input items to the model, containing<br/>
-        /// different content types.
+        ///
         /// </summary>
 #if NET6_0_OR_GREATER
         public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>? InputItemList { get; init; }
@@ -90,6 +87,43 @@ namespace tryAGI.OpenAI
         public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem> PickInputItemList() => InputItemList is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'InputItemList' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>? MediaInputItemList { get; init; }
+#else
+        public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>? MediaInputItemList { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(MediaInputItemList))]
+#endif
+        public bool IsMediaInputItemList => MediaInputItemList != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickMediaInputItemList(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>? value)
+        {
+            value = MediaInputItemList;
+            return IsMediaInputItemList;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem> PickMediaInputItemList() => MediaInputItemList is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'MediaInputItemList' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -118,17 +152,20 @@ namespace tryAGI.OpenAI
         /// </summary>
         public BetaInputParam(
             string? textInput,
-            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>? inputItemList
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>? inputItemList,
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>? mediaInputItemList
             )
         {
             TextInput = textInput;
             InputItemList = inputItemList;
+            MediaInputItemList = mediaInputItemList;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            MediaInputItemList as object ??
             InputItemList as object ??
             TextInput as object
             ;
@@ -138,7 +175,8 @@ namespace tryAGI.OpenAI
         /// </summary>
         public override string? ToString() =>
             TextInput?.ToString() ??
-            InputItemList?.ToString()
+            InputItemList?.ToString() ??
+            MediaInputItemList?.ToString()
             ;
 
         /// <summary>
@@ -146,7 +184,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsTextInput && !IsInputItemList || !IsTextInput && IsInputItemList;
+            return IsTextInput || IsInputItemList || IsMediaInputItemList;
         }
 
         /// <summary>
@@ -155,6 +193,7 @@ namespace tryAGI.OpenAI
         public TResult? Match<TResult>(
             global::System.Func<string, TResult>? textInput = null,
             global::System.Func<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>, TResult>? inputItemList = null,
+            global::System.Func<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>, TResult>? mediaInputItemList = null,
             bool validate = true)
         {
             if (validate)
@@ -170,6 +209,10 @@ namespace tryAGI.OpenAI
             {
                 return inputItemList(__value1);
             }
+            else if (MediaInputItemList is { } __value2 && mediaInputItemList != null)
+            {
+                return mediaInputItemList(__value2);
+            }
 
             return default(TResult);
         }
@@ -181,6 +224,8 @@ namespace tryAGI.OpenAI
             global::System.Action<string>? textInput = null,
 
             global::System.Action<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>>? inputItemList = null,
+
+            global::System.Action<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>>? mediaInputItemList = null,
             bool validate = true)
         {
             if (validate)
@@ -195,6 +240,10 @@ namespace tryAGI.OpenAI
             else if (InputItemList is { } __value1)
             {
                 inputItemList?.Invoke(__value1);
+            }
+            else if (MediaInputItemList is { } __value2)
+            {
+                mediaInputItemList?.Invoke(__value2);
             }
         }
 
@@ -204,6 +253,7 @@ namespace tryAGI.OpenAI
         public void Switch(
             global::System.Action<string>? textInput = null,
             global::System.Action<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>>? inputItemList = null,
+            global::System.Action<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>>? mediaInputItemList = null,
             bool validate = true)
         {
             if (validate)
@@ -218,6 +268,10 @@ namespace tryAGI.OpenAI
             else if (InputItemList is { } __value1)
             {
                 inputItemList?.Invoke(__value1);
+            }
+            else if (MediaInputItemList is { } __value2)
+            {
+                mediaInputItemList?.Invoke(__value2);
             }
         }
 
@@ -232,6 +286,8 @@ namespace tryAGI.OpenAI
                 typeof(string),
                 InputItemList,
                 typeof(global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>),
+                MediaInputItemList,
+                typeof(global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -249,7 +305,8 @@ namespace tryAGI.OpenAI
         {
             return
                 global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(TextInput, other.TextInput) &&
-                global::System.Collections.Generic.EqualityComparer<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>?>.Default.Equals(InputItemList, other.InputItemList)
+                global::System.Collections.Generic.EqualityComparer<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaInputItem>?>.Default.Equals(InputItemList, other.InputItemList) &&
+                global::System.Collections.Generic.EqualityComparer<global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaResponsesAudioInputItem>?>.Default.Equals(MediaInputItemList, other.MediaInputItemList)
                 ;
         }
 

@@ -31,10 +31,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `shell_call`.<br/>
         /// Default Value: shell_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.FunctionShellCallItemParamType.ShellCall</default>
+        /// <default>"shell_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.FunctionShellCallItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.FunctionShellCallItemParamType Type { get; set; } = global::tryAGI.OpenAI.FunctionShellCallItemParamType.ShellCall;
+        public string Type { get; set; } = "shell_call";
 
         /// <summary>
         /// The shell commands and limits that describe how to run the tool call.
@@ -53,7 +52,7 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("environment")]
-        public global::tryAGI.OpenAI.EnvironmentVariant13? Environment { get; set; }
+        public global::tryAGI.OpenAI.EnvironmentVariant15? Environment { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -87,8 +86,8 @@ namespace tryAGI.OpenAI
             string? id,
             global::tryAGI.OpenAI.ToolCallCallerParam? caller,
             global::tryAGI.OpenAI.FunctionShellCallItemStatus? status,
-            global::tryAGI.OpenAI.EnvironmentVariant13? environment,
-            global::tryAGI.OpenAI.FunctionShellCallItemParamType type = global::tryAGI.OpenAI.FunctionShellCallItemParamType.ShellCall)
+            global::tryAGI.OpenAI.EnvironmentVariant15? environment,
+            string type = "shell_call")
         {
             this.Id = id;
             this.CallId = callId ?? throw new global::System.ArgumentNullException(nameof(callId));

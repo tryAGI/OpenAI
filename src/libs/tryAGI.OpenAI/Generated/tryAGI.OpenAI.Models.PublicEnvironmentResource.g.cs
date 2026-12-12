@@ -27,10 +27,9 @@ namespace tryAGI.OpenAI
         /// The object type. Always `agent.environment`.<br/>
         /// Default Value: agent.environment
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.PublicEnvironmentResourceObject.AgentEnvironment</default>
+        /// <default>"agent.environment"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.PublicEnvironmentResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.PublicEnvironmentResourceObject Object { get; set; } = global::tryAGI.OpenAI.PublicEnvironmentResourceObject.AgentEnvironment;
+        public string Object { get; set; } = "agent.environment";
 
         /// <summary>
         /// The current environment connection status.
@@ -102,7 +101,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.HostedEnvironmentFileResource> files,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.HostedSkillResource> skills,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.HostedPluginResource> plugins,
-            global::tryAGI.OpenAI.PublicEnvironmentResourceObject @object = global::tryAGI.OpenAI.PublicEnvironmentResourceObject.AgentEnvironment)
+            string @object = "agent.environment")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

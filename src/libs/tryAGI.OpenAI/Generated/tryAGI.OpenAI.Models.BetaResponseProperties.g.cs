@@ -15,13 +15,13 @@ namespace tryAGI.OpenAI
         public string? PreviousResponseId { get; set; }
 
         /// <summary>
-        /// Model ID used to generate the response, like `gpt-6-astra`. OpenAI<br/>
+        /// Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI<br/>
         /// offers a wide range of models with different capabilities, performance<br/>
         /// characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)<br/>
         /// to browse and compare available models.<br/>
-        /// Example: gpt-6-astra
+        /// Example: gpt-6.3-astra
         /// </summary>
-        /// <example>gpt-6-astra</example>
+        /// <example>gpt-6.3-astra</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("model")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaModelIdsResponsesJsonConverter))]
         public global::tryAGI.OpenAI.BetaModelIdsResponses? Model { get; set; }
@@ -93,11 +93,11 @@ namespace tryAGI.OpenAI
         /// </summary>
         /// <param name="previousResponseId"></param>
         /// <param name="model">
-        /// Model ID used to generate the response, like `gpt-6-astra`. OpenAI<br/>
+        /// Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI<br/>
         /// offers a wide range of models with different capabilities, performance<br/>
         /// characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)<br/>
         /// to browse and compare available models.<br/>
-        /// Example: gpt-6-astra
+        /// Example: gpt-6.3-astra
         /// </param>
         /// <param name="background"></param>
         /// <param name="maxToolCalls"></param>
@@ -129,7 +129,6 @@ namespace tryAGI.OpenAI
         /// a response. See the `tools` parameter to see how to specify which tools<br/>
         /// the model can call.
         /// </param>
-        /// <param name="prompt"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -140,8 +139,7 @@ namespace tryAGI.OpenAI
             int? maxToolCalls,
             global::tryAGI.OpenAI.BetaResponseTextParam? text,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaTool>? tools,
-            global::tryAGI.OpenAI.BetaToolChoiceParam? toolChoice,
-            global::tryAGI.OpenAI.BetaPromptVariant1? prompt)
+            global::tryAGI.OpenAI.BetaToolChoiceParam? toolChoice)
         {
             this.PreviousResponseId = previousResponseId;
             this.Model = model;
@@ -150,7 +148,6 @@ namespace tryAGI.OpenAI
             this.Text = text;
             this.Tools = tools;
             this.ToolChoice = toolChoice;
-            this.Prompt = prompt;
         }
 
         /// <summary>

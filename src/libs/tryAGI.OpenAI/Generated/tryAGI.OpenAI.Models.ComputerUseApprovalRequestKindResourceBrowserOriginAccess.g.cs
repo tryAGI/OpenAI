@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `browser_origin_access`.<br/>
         /// Default Value: browser_origin_access
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccessType.BrowserOriginAccess</default>
+        /// <default>"browser_origin_access"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerUseApprovalRequestKindResourceBrowserOriginAccessTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccessType Type { get; set; } = global::tryAGI.OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccessType.BrowserOriginAccess;
+        public string Type { get; set; } = "browser_origin_access";
 
         /// <summary>
         /// The browser's explanation for this request, or null when unavailable.
@@ -55,7 +54,7 @@ namespace tryAGI.OpenAI
         public ComputerUseApprovalRequestKindResourceBrowserOriginAccess(
             string origin,
             string? reason,
-            global::tryAGI.OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccessType type = global::tryAGI.OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccessType.BrowserOriginAccess)
+            string type = "browser_origin_access")
         {
             this.Type = type;
             this.Reason = reason;

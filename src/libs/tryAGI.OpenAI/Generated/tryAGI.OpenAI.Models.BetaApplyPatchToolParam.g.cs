@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the tool. Always `apply_patch`.<br/>
         /// Default Value: apply_patch
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaApplyPatchToolParamType.ApplyPatch</default>
+        /// <default>"apply_patch"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaApplyPatchToolParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaApplyPatchToolParamType Type { get; set; } = global::tryAGI.OpenAI.BetaApplyPatchToolParamType.ApplyPatch;
+        public string Type { get; set; } = "apply_patch";
 
         /// <summary>
         ///
@@ -42,7 +41,7 @@ namespace tryAGI.OpenAI
 #endif
         public BetaApplyPatchToolParam(
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaCallableToolAllowedCaller>? allowedCallers,
-            global::tryAGI.OpenAI.BetaApplyPatchToolParamType type = global::tryAGI.OpenAI.BetaApplyPatchToolParamType.ApplyPatch)
+            string type = "apply_patch")
         {
             this.Type = type;
             this.AllowedCallers = allowedCallers;

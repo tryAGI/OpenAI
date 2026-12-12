@@ -12,16 +12,15 @@ namespace tryAGI.OpenAI
         /// The type of the shell tool. Always `shell`.<br/>
         /// Default Value: shell
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaFunctionShellToolParamType.Shell</default>
+        /// <default>"shell"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaFunctionShellToolParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaFunctionShellToolParamType Type { get; set; } = global::tryAGI.OpenAI.BetaFunctionShellToolParamType.Shell;
+        public string Type { get; set; } = "shell";
 
         /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("environment")]
-        public global::tryAGI.OpenAI.EnvironmentVariant15? Environment { get; set; }
+        public global::tryAGI.OpenAI.EnvironmentVariant14? Environment { get; set; }
 
         /// <summary>
         ///
@@ -48,9 +47,9 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaFunctionShellToolParam(
-            global::tryAGI.OpenAI.EnvironmentVariant15? environment,
+            global::tryAGI.OpenAI.EnvironmentVariant14? environment,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaCallableToolAllowedCaller>? allowedCallers,
-            global::tryAGI.OpenAI.BetaFunctionShellToolParamType type = global::tryAGI.OpenAI.BetaFunctionShellToolParamType.Shell)
+            string type = "shell")
         {
             this.Type = type;
             this.Environment = environment;

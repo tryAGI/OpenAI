@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `computer_use_approval_request`.<br/>
         /// Default Value: computer_use_approval_request
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionRequiredActionResourceComputerUseApprovalRequestType.ComputerUseApprovalRequest</default>
+        /// <default>"computer_use_approval_request"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionRequiredActionResourceComputerUseApprovalRequestTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionRequiredActionResourceComputerUseApprovalRequestType Type { get; set; } = global::tryAGI.OpenAI.SessionRequiredActionResourceComputerUseApprovalRequestType.ComputerUseApprovalRequest;
+        public string Type { get; set; } = "computer_use_approval_request";
 
         /// <summary>
         /// The turn that requested approval.
@@ -68,7 +67,7 @@ namespace tryAGI.OpenAI
             string turnId,
             string requestId,
             global::tryAGI.OpenAI.ComputerUseApprovalRequestKindResource request,
-            global::tryAGI.OpenAI.SessionRequiredActionResourceComputerUseApprovalRequestType type = global::tryAGI.OpenAI.SessionRequiredActionResourceComputerUseApprovalRequestType.ComputerUseApprovalRequest)
+            string type = "computer_use_approval_request")
         {
             this.Type = type;
             this.TurnId = turnId ?? throw new global::System.ArgumentNullException(nameof(turnId));

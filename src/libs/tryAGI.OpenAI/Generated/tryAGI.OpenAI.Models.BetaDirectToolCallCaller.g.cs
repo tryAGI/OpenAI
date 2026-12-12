@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: direct
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaDirectToolCallCallerType.Direct</default>
+        /// <default>"direct"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaDirectToolCallCallerTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaDirectToolCallCallerType Type { get; set; } = global::tryAGI.OpenAI.BetaDirectToolCallCallerType.Direct;
+        public string Type { get; set; } = "direct";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -32,7 +31,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaDirectToolCallCaller(
-            global::tryAGI.OpenAI.BetaDirectToolCallCallerType type = global::tryAGI.OpenAI.BetaDirectToolCallCallerType.Direct)
+            string type = "direct")
         {
             this.Type = type;
         }

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `mcp`.<br/>
         /// Default Value: mcp
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.PersistedAgentToolConfigParamMcpType.Mcp</default>
+        /// <default>"mcp"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.PersistedAgentToolConfigParamMcpTypeJsonConverter))]
-        public global::tryAGI.OpenAI.PersistedAgentToolConfigParamMcpType Type { get; set; } = global::tryAGI.OpenAI.PersistedAgentToolConfigParamMcpType.Mcp;
+        public string Type { get; set; } = "mcp";
 
         /// <summary>
         /// A label used to identify the MCP server in tool calls.
@@ -109,7 +108,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<string>? allowedTools,
             bool? required,
             global::tryAGI.OpenAI.McpConnectionOriginParam? connectionOrigin,
-            global::tryAGI.OpenAI.PersistedAgentToolConfigParamMcpType type = global::tryAGI.OpenAI.PersistedAgentToolConfigParamMcpType.Mcp)
+            string type = "mcp")
         {
             this.Type = type;
             this.ServerLabel = serverLabel ?? throw new global::System.ArgumentNullException(nameof(serverLabel));

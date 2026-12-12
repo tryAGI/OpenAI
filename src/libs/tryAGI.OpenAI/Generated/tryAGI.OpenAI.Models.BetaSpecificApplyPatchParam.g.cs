@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The tool to call. Always `apply_patch`.<br/>
         /// Default Value: apply_patch
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaSpecificApplyPatchParamType.ApplyPatch</default>
+        /// <default>"apply_patch"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaSpecificApplyPatchParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaSpecificApplyPatchParamType Type { get; set; } = global::tryAGI.OpenAI.BetaSpecificApplyPatchParamType.ApplyPatch;
+        public string Type { get; set; } = "apply_patch";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaSpecificApplyPatchParam(
-            global::tryAGI.OpenAI.BetaSpecificApplyPatchParamType type = global::tryAGI.OpenAI.BetaSpecificApplyPatchParamType.ApplyPatch)
+            string type = "apply_patch")
         {
             this.Type = type;
         }

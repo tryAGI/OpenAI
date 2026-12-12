@@ -24,26 +24,24 @@ namespace tryAGI.OpenAI
         /// The item type. Always `additional_tools`.<br/>
         /// Default Value: additional_tools
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaAdditionalToolsItemParamType.AdditionalTools</default>
+        /// <default>"additional_tools"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaAdditionalToolsItemParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaAdditionalToolsItemParamType Type { get; set; } = global::tryAGI.OpenAI.BetaAdditionalToolsItemParamType.AdditionalTools;
+        public string Type { get; set; } = "additional_tools";
 
         /// <summary>
         /// The role that provided the additional tools. Only `developer` is supported.<br/>
         /// Default Value: developer
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaAdditionalToolsItemParamRole.Developer</default>
+        /// <default>"developer"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("role")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaAdditionalToolsItemParamRoleJsonConverter))]
-        public global::tryAGI.OpenAI.BetaAdditionalToolsItemParamRole Role { get; set; } = global::tryAGI.OpenAI.BetaAdditionalToolsItemParamRole.Developer;
+        public string Role { get; set; } = "developer";
 
         /// <summary>
         /// A list of additional tools made available at this item.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaTool> Tools { get; set; }
+        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaReplayTool> Tools { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -71,11 +69,11 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaAdditionalToolsItemParam(
-            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaTool> tools,
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaReplayTool> tools,
             global::tryAGI.OpenAI.BetaAgentTagParam? agent,
             string? id,
-            global::tryAGI.OpenAI.BetaAdditionalToolsItemParamType type = global::tryAGI.OpenAI.BetaAdditionalToolsItemParamType.AdditionalTools,
-            global::tryAGI.OpenAI.BetaAdditionalToolsItemParamRole role = global::tryAGI.OpenAI.BetaAdditionalToolsItemParamRole.Developer)
+            string type = "additional_tools",
+            string role = "developer")
         {
             this.Agent = agent;
             this.Id = id;

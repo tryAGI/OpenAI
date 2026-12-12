@@ -11,18 +11,16 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: browser_authentication
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType.BrowserAuthentication</default>
+        /// <default>"browser_authentication"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType Type { get; set; } = global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType.BrowserAuthentication;
+        public string Type { get; set; } = "browser_authentication";
 
         /// <summary>
         /// Default Value: submit
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction.Submit</default>
+        /// <default>"submit"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("action")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceActionJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction Action { get; set; } = global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction.Submit;
+        public string Action { get; set; } = "submit";
 
         /// <summary>
         /// The chosen sign-in method, or null when no options were offered.
@@ -53,8 +51,8 @@ namespace tryAGI.OpenAI
 #endif
         public ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(
             string? selectedOption,
-            global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType type = global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType.BrowserAuthentication,
-            global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction action = global::tryAGI.OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction.Submit)
+            string type = "browser_authentication",
+            string action = "submit")
         {
             this.Type = type;
             this.Action = action;

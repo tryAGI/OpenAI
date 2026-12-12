@@ -19,10 +19,9 @@ namespace tryAGI.OpenAI
         /// The object type. Always `vault.credential.deleted`.<br/>
         /// Default Value: vault.credential.deleted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DeletedVaultCredentialResourceObject.VaultCredentialDeleted</default>
+        /// <default>"vault.credential.deleted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DeletedVaultCredentialResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.DeletedVaultCredentialResourceObject Object { get; set; } = global::tryAGI.OpenAI.DeletedVaultCredentialResourceObject.VaultCredentialDeleted;
+        public string Object { get; set; } = "vault.credential.deleted";
 
         /// <summary>
         /// Whether the resource was deleted. Always `true`.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public DeletedVaultCredentialResource(
             string id,
             bool deleted,
-            global::tryAGI.OpenAI.DeletedVaultCredentialResourceObject @object = global::tryAGI.OpenAI.DeletedVaultCredentialResourceObject.VaultCredentialDeleted)
+            string @object = "vault.credential.deleted")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `web_search`.<br/>
         /// Default Value: web_search
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AgentToolResourceWebSearchType.WebSearch</default>
+        /// <default>"web_search"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AgentToolResourceWebSearchTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AgentToolResourceWebSearchType Type { get; set; } = global::tryAGI.OpenAI.AgentToolResourceWebSearchType.WebSearch;
+        public string Type { get; set; } = "web_search";
 
         /// <summary>
         /// The source used for web search results.
@@ -78,7 +77,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.WebSearchContextSizeResource contextSize,
             global::System.Collections.Generic.IList<string>? allowedDomains,
             global::tryAGI.OpenAI.WebSearchLocationResource? location,
-            global::tryAGI.OpenAI.AgentToolResourceWebSearchType type = global::tryAGI.OpenAI.AgentToolResourceWebSearchType.WebSearch)
+            string type = "web_search")
         {
             this.Type = type;
             this.Mode = mode;

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `tool_search`.<br/>
         /// Default Value: tool_search
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.PersistedAgentToolResourceToolSearchType.ToolSearch</default>
+        /// <default>"tool_search"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.PersistedAgentToolResourceToolSearchTypeJsonConverter))]
-        public global::tryAGI.OpenAI.PersistedAgentToolResourceToolSearchType Type { get; set; } = global::tryAGI.OpenAI.PersistedAgentToolResourceToolSearchType.ToolSearch;
+        public string Type { get; set; } = "tool_search";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public PersistedAgentToolResourceToolSearch(
-            global::tryAGI.OpenAI.PersistedAgentToolResourceToolSearchType type = global::tryAGI.OpenAI.PersistedAgentToolResourceToolSearchType.ToolSearch)
+            string type = "tool_search")
         {
             this.Type = type;
         }

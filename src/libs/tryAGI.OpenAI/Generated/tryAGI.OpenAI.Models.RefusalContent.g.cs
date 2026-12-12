@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the refusal. Always `refusal`.<br/>
         /// Default Value: refusal
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.RefusalContentType.Refusal</default>
+        /// <default>"refusal"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.RefusalContentTypeJsonConverter))]
-        public global::tryAGI.OpenAI.RefusalContentType Type { get; set; } = global::tryAGI.OpenAI.RefusalContentType.Refusal;
+        public string Type { get; set; } = "refusal";
 
         /// <summary>
         /// The refusal explanation from the model.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public RefusalContent(
             string refusal,
-            global::tryAGI.OpenAI.RefusalContentType type = global::tryAGI.OpenAI.RefusalContentType.Refusal)
+            string type = "refusal")
         {
             this.Type = type;
             this.Refusal = refusal ?? throw new global::System.ArgumentNullException(nameof(refusal));

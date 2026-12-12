@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The operation type. Always `create_file`.<br/>
         /// Default Value: create_file
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaApplyPatchCreateFileOperationParamType.CreateFile</default>
+        /// <default>"create_file"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaApplyPatchCreateFileOperationParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaApplyPatchCreateFileOperationParamType Type { get; set; } = global::tryAGI.OpenAI.BetaApplyPatchCreateFileOperationParamType.CreateFile;
+        public string Type { get; set; } = "create_file";
 
         /// <summary>
         /// Path of the file to create relative to the workspace root.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public BetaApplyPatchCreateFileOperationParam(
             string path,
             string diff,
-            global::tryAGI.OpenAI.BetaApplyPatchCreateFileOperationParamType type = global::tryAGI.OpenAI.BetaApplyPatchCreateFileOperationParamType.CreateFile)
+            string type = "create_file")
         {
             this.Type = type;
             this.Path = path ?? throw new global::System.ArgumentNullException(nameof(path));

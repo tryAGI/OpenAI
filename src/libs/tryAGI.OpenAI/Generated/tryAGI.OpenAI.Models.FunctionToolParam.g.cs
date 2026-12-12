@@ -36,10 +36,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: function
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.FunctionToolParamType.Function</default>
+        /// <default>"function"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.FunctionToolParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.FunctionToolParamType Type { get; set; } = global::tryAGI.OpenAI.FunctionToolParamType.Function;
+        public string Type { get; set; } = "function";
 
         /// <summary>
         /// Whether the tool response can be returned asynchronously versus immediately returned on next response creation.
@@ -101,7 +100,7 @@ namespace tryAGI.OpenAI
             object? outputSchema,
             bool? deferLoading,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.CallableToolAllowedCaller>? allowedCallers,
-            global::tryAGI.OpenAI.FunctionToolParamType type = global::tryAGI.OpenAI.FunctionToolParamType.Function)
+            string type = "function")
         {
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.Description = description;

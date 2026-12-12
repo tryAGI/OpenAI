@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: cache_hit
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaPromptCacheHitDiagnosticsBodyType.CacheHit</default>
+        /// <default>"cache_hit"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaPromptCacheHitDiagnosticsBodyTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaPromptCacheHitDiagnosticsBodyType Type { get; set; } = global::tryAGI.OpenAI.BetaPromptCacheHitDiagnosticsBodyType.CacheHit;
+        public string Type { get; set; } = "cache_hit";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -32,7 +31,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaPromptCacheHitDiagnosticsBody(
-            global::tryAGI.OpenAI.BetaPromptCacheHitDiagnosticsBodyType type = global::tryAGI.OpenAI.BetaPromptCacheHitDiagnosticsBodyType.CacheHit)
+            string type = "cache_hit")
         {
             this.Type = type;
         }

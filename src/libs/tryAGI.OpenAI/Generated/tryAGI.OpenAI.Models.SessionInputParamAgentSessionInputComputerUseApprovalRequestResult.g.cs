@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `agent.session.input.computer_use_approval_request_result`.<br/>
         /// Default Value: agent.session.input.computer_use_approval_request_result
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType.AgentSessionInputComputerUseApprovalRequestResult</default>
+        /// <default>"agent.session.input.computer_use_approval_request_result"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.SessionInputParamAgentSessionInputComputerUseApprovalRequestResultTypeJsonConverter))]
-        public global::tryAGI.OpenAI.SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType Type { get; set; } = global::tryAGI.OpenAI.SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType.AgentSessionInputComputerUseApprovalRequestResult;
+        public string Type { get; set; } = "agent.session.input.computer_use_approval_request_result";
 
         /// <summary>
         /// The registered request ID from the required action.
@@ -57,7 +56,7 @@ namespace tryAGI.OpenAI
         public SessionInputParamAgentSessionInputComputerUseApprovalRequestResult(
             string requestId,
             global::tryAGI.OpenAI.ComputerUseApprovalResponseParam response,
-            global::tryAGI.OpenAI.SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType type = global::tryAGI.OpenAI.SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType.AgentSessionInputComputerUseApprovalRequestResult)
+            string type = "agent.session.input.computer_use_approval_request_result")
         {
             this.Type = type;
             this.RequestId = requestId ?? throw new global::System.ArgumentNullException(nameof(requestId));

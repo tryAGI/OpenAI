@@ -18,10 +18,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `tool_search_output`.<br/>
         /// Default Value: tool_search_output
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaToolSearchOutputType.ToolSearchOutput</default>
+        /// <default>"tool_search_output"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaToolSearchOutputTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaToolSearchOutputType Type { get; set; } = global::tryAGI.OpenAI.BetaToolSearchOutputType.ToolSearchOutput;
+        public string Type { get; set; } = "tool_search_output";
 
         /// <summary>
         /// The unique ID of the tool search output item.
@@ -49,7 +48,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaTool> Tools { get; set; }
+        public required global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaReplayTool> Tools { get; set; }
 
         /// <summary>
         /// The status of the tool search output item that was recorded.
@@ -103,12 +102,12 @@ namespace tryAGI.OpenAI
         public BetaToolSearchOutput(
             string id,
             global::tryAGI.OpenAI.BetaToolSearchExecutionType execution,
-            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaTool> tools,
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.BetaReplayTool> tools,
             global::tryAGI.OpenAI.BetaFunctionCallOutputStatusEnum status,
             global::tryAGI.OpenAI.BetaAgentTag? agent,
             string? callId,
             string? createdBy,
-            global::tryAGI.OpenAI.BetaToolSearchOutputType type = global::tryAGI.OpenAI.BetaToolSearchOutputType.ToolSearchOutput)
+            string type = "tool_search_output")
         {
             this.Agent = agent;
             this.Type = type;

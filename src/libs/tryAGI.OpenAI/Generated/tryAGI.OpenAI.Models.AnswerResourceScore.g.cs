@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `score`.<br/>
         /// Default Value: score
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AnswerResourceScoreType.Score</default>
+        /// <default>"score"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AnswerResourceScoreTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AnswerResourceScoreType Type { get; set; } = global::tryAGI.OpenAI.AnswerResourceScoreType.Score;
+        public string Type { get; set; } = "score";
 
         /// <summary>
         ///
@@ -69,7 +68,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ScoreProbabilityResource> probabilities,
             double confidence,
             string? name,
-            global::tryAGI.OpenAI.AnswerResourceScoreType type = global::tryAGI.OpenAI.AnswerResourceScoreType.Score)
+            string type = "score")
         {
             this.Type = type;
             this.Name = name;

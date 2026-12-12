@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `static_bearer`.<br/>
         /// Default Value: static_bearer
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.RotateVaultCredentialAuthParamStaticBearerType.StaticBearer</default>
+        /// <default>"static_bearer"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.RotateVaultCredentialAuthParamStaticBearerTypeJsonConverter))]
-        public global::tryAGI.OpenAI.RotateVaultCredentialAuthParamStaticBearerType Type { get; set; } = global::tryAGI.OpenAI.RotateVaultCredentialAuthParamStaticBearerType.StaticBearer;
+        public string Type { get; set; } = "static_bearer";
 
         /// <summary>
         /// The replacement bearer token. This secret is never returned in credential resources.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public RotateVaultCredentialAuthParamStaticBearer(
             string token,
-            global::tryAGI.OpenAI.RotateVaultCredentialAuthParamStaticBearerType type = global::tryAGI.OpenAI.RotateVaultCredentialAuthParamStaticBearerType.StaticBearer)
+            string type = "static_bearer")
         {
             this.Type = type;
             this.Token = token ?? throw new global::System.ArgumentNullException(nameof(token));

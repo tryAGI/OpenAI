@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `openai_hosted`.<br/>
         /// Default Value: openai_hosted
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CreateEnvironmentParamOpenaiHostedType.OpenaiHosted</default>
+        /// <default>"openai_hosted"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CreateEnvironmentParamOpenaiHostedTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CreateEnvironmentParamOpenaiHostedType Type { get; set; } = global::tryAGI.OpenAI.CreateEnvironmentParamOpenaiHostedType.OpenaiHosted;
+        public string Type { get; set; } = "openai_hosted";
 
         /// <summary>
         /// Packages to install in the environment. Defaults to empty package lists.
@@ -134,7 +133,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.HostedPluginParam>? plugins,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.HostedEnvironmentFileParam>? files,
             string? environmentTemplateId,
-            global::tryAGI.OpenAI.CreateEnvironmentParamOpenaiHostedType type = global::tryAGI.OpenAI.CreateEnvironmentParamOpenaiHostedType.OpenaiHosted)
+            string type = "openai_hosted")
         {
             this.Type = type;
             this.Packages = packages;

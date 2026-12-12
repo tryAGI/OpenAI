@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: browser_origin_access
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserOriginAccessParamType.BrowserOriginAccess</default>
+        /// <default>"browser_origin_access"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ComputerUseApprovalResponseParamBrowserOriginAccessParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserOriginAccessParamType Type { get; set; } = global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserOriginAccessParamType.BrowserOriginAccess;
+        public string Type { get; set; } = "browser_origin_access";
 
         /// <summary>
         /// Whether to allow, deny, or cancel the requested origin access.
@@ -44,7 +43,7 @@ namespace tryAGI.OpenAI
 #endif
         public ComputerUseApprovalResponseParamBrowserOriginAccessParam(
             global::tryAGI.OpenAI.BrowserOriginAccessDecisionParam decision,
-            global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserOriginAccessParamType type = global::tryAGI.OpenAI.ComputerUseApprovalResponseParamBrowserOriginAccessParamType.BrowserOriginAccess)
+            string type = "browser_origin_access")
         {
             this.Type = type;
             this.Decision = decision;

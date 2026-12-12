@@ -8,8 +8,12 @@ namespace tryAGI.OpenAI
         /// Costs<br/>
         /// Get costs details for the organization.
         /// </summary>
-        /// <param name="startTime"></param>
-        /// <param name="endTime"></param>
+        /// <param name="startTime">
+        /// Example: 1796256000
+        /// </param>
+        /// <param name="endTime">
+        /// Example: 1796342400
+        /// </param>
         /// <param name="bucketWidth">
         /// Default Value: 1d
         /// </param>
@@ -24,7 +28,7 @@ namespace tryAGI.OpenAI
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::tryAGI.OpenAI.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::tryAGI.OpenAI.UsageResponse> UsageCostsAsync(
+        global::System.Threading.Tasks.Task<global::tryAGI.OpenAI.PublicOrganizationCostsResource> UsageCostsAsync(
             int startTime,
             int? endTime = default,
             global::tryAGI.OpenAI.UsageCostsBucketWidth? bucketWidth = default,
@@ -40,8 +44,12 @@ namespace tryAGI.OpenAI
         /// Costs<br/>
         /// Get costs details for the organization.
         /// </summary>
-        /// <param name="startTime"></param>
-        /// <param name="endTime"></param>
+        /// <param name="startTime">
+        /// Example: 1796256000
+        /// </param>
+        /// <param name="endTime">
+        /// Example: 1796342400
+        /// </param>
         /// <param name="bucketWidth">
         /// Default Value: 1d
         /// </param>
@@ -56,7 +64,7 @@ namespace tryAGI.OpenAI
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::tryAGI.OpenAI.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::tryAGI.OpenAI.AutoSDKHttpResponse<global::tryAGI.OpenAI.UsageResponse>> UsageCostsAsResponseAsync(
+        global::System.Threading.Tasks.Task<global::tryAGI.OpenAI.AutoSDKHttpResponse<global::tryAGI.OpenAI.PublicOrganizationCostsResource>> UsageCostsAsResponseAsync(
             int startTime,
             int? endTime = default,
             global::tryAGI.OpenAI.UsageCostsBucketWidth? bucketWidth = default,
@@ -70,10 +78,14 @@ namespace tryAGI.OpenAI
             global::System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Wraps UsageCostsAsync as an IAsyncEnumerable&lt;global::tryAGI.OpenAI.UsageTimeBucket&gt; that auto-pages over the response.
+        /// Wraps UsageCostsAsync as an IAsyncEnumerable&lt;global::tryAGI.OpenAI.PublicOrganizationCostBucketModel&gt; that auto-pages over the response.
         /// </summary>
-        /// <param name="startTime"></param>
-        /// <param name="endTime"></param>
+        /// <param name="startTime">
+        /// Example: 1796256000
+        /// </param>
+        /// <param name="endTime">
+        /// Example: 1796342400
+        /// </param>
         /// <param name="bucketWidth">
         /// Default Value: 1d
         /// </param>
@@ -86,7 +98,7 @@ namespace tryAGI.OpenAI
         /// </param>
         /// <param name="page">Initial cursor to start enumerating from. Defaults to null (first page).</param>
         /// <param name="cancellationToken"></param>
-        global::System.Collections.Generic.IAsyncEnumerable<global::tryAGI.OpenAI.UsageTimeBucket> UsageCostsAutoPagingAsync(
+        global::System.Collections.Generic.IAsyncEnumerable<global::tryAGI.OpenAI.PublicOrganizationCostBucketModel> UsageCostsAutoPagingAsync(
             int startTime,             int? endTime = default,
             global::tryAGI.OpenAI.UsageCostsBucketWidth? bucketWidth = default,
             global::System.Collections.Generic.IList<string>? projectIds = default,

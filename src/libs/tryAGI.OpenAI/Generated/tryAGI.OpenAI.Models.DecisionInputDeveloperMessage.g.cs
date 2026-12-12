@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: developer
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.DecisionInputDeveloperMessageRole.Developer</default>
+        /// <default>"developer"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("role")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DecisionInputDeveloperMessageRoleJsonConverter))]
-        public global::tryAGI.OpenAI.DecisionInputDeveloperMessageRole Role { get; set; } = global::tryAGI.OpenAI.DecisionInputDeveloperMessageRole.Developer;
+        public string Role { get; set; } = "developer";
 
         /// <summary>
         /// A text string or an ordered list of input text parts.
@@ -28,8 +27,7 @@ namespace tryAGI.OpenAI
         /// Default Value: message
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.DecisionInputDeveloperMessageTypeJsonConverter))]
-        public global::tryAGI.OpenAI.DecisionInputDeveloperMessageType? Type { get; set; }
+        public string? Type { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -54,8 +52,8 @@ namespace tryAGI.OpenAI
 #endif
         public DecisionInputDeveloperMessage(
             global::tryAGI.OpenAI.DecisionInputDeveloperContent content,
-            global::tryAGI.OpenAI.DecisionInputDeveloperMessageType? type,
-            global::tryAGI.OpenAI.DecisionInputDeveloperMessageRole role = global::tryAGI.OpenAI.DecisionInputDeveloperMessageRole.Developer)
+            string? type,
+            string role = "developer")
         {
             this.Role = role;
             this.Content = content;

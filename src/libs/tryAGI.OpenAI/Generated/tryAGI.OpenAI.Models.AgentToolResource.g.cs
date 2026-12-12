@@ -235,6 +235,80 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.AgentToolResourceAutomations PickAutomations() => Automations is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Automations' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Enables notes in a project-owned memory store.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.AgentToolResourceMemory? Memory { get; init; }
+#else
+        public global::tryAGI.OpenAI.AgentToolResourceMemory? Memory { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Memory))]
+#endif
+        public bool IsMemory => Memory != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickMemory(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.AgentToolResourceMemory? value)
+        {
+            value = Memory;
+            return IsMemory;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.AgentToolResourceMemory PickMemory() => Memory is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Memory' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Search, list, and read indexed session history.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.AgentToolResourceHistory? History { get; init; }
+#else
+        public global::tryAGI.OpenAI.AgentToolResourceHistory? History { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(History))]
+#endif
+        public bool IsHistory => History != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickHistory(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.AgentToolResourceHistory? value)
+        {
+            value = History;
+            return IsHistory;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.AgentToolResourceHistory PickHistory() => History is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'History' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -376,6 +450,52 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator AgentToolResource(global::tryAGI.OpenAI.AgentToolResourceMemory value) => new AgentToolResource((global::tryAGI.OpenAI.AgentToolResourceMemory?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.AgentToolResourceMemory?(AgentToolResource @this) => @this.Memory;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public AgentToolResource(global::tryAGI.OpenAI.AgentToolResourceMemory? value)
+        {
+            Memory = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static AgentToolResource FromMemory(global::tryAGI.OpenAI.AgentToolResourceMemory? value) => new AgentToolResource(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator AgentToolResource(global::tryAGI.OpenAI.AgentToolResourceHistory value) => new AgentToolResource((global::tryAGI.OpenAI.AgentToolResourceHistory?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.AgentToolResourceHistory?(AgentToolResource @this) => @this.History;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public AgentToolResource(global::tryAGI.OpenAI.AgentToolResourceHistory? value)
+        {
+            History = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static AgentToolResource FromHistory(global::tryAGI.OpenAI.AgentToolResourceHistory? value) => new AgentToolResource(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public AgentToolResource(
             global::tryAGI.OpenAI.AgentToolResourceDiscriminatorType? type,
             global::tryAGI.OpenAI.AgentToolResourceFunction? function,
@@ -383,7 +503,9 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.AgentToolResourceMcp? mcp,
             global::tryAGI.OpenAI.AgentToolResourceWebSearch? webSearch,
             global::tryAGI.OpenAI.AgentToolResourceComputerUse? computerUse,
-            global::tryAGI.OpenAI.AgentToolResourceAutomations? automations
+            global::tryAGI.OpenAI.AgentToolResourceAutomations? automations,
+            global::tryAGI.OpenAI.AgentToolResourceMemory? memory,
+            global::tryAGI.OpenAI.AgentToolResourceHistory? history
             )
         {
             Type = type;
@@ -394,12 +516,16 @@ namespace tryAGI.OpenAI
             WebSearch = webSearch;
             ComputerUse = computerUse;
             Automations = automations;
+            Memory = memory;
+            History = history;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            History as object ??
+            Memory as object ??
             Automations as object ??
             ComputerUse as object ??
             WebSearch as object ??
@@ -417,7 +543,9 @@ namespace tryAGI.OpenAI
             Mcp?.ToString() ??
             WebSearch?.ToString() ??
             ComputerUse?.ToString() ??
-            Automations?.ToString()
+            Automations?.ToString() ??
+            Memory?.ToString() ??
+            History?.ToString()
             ;
 
         /// <summary>
@@ -425,7 +553,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsFunction && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations || !IsFunction && IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations || !IsFunction && !IsProgrammaticToolCalling && IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations || !IsFunction && !IsProgrammaticToolCalling && !IsMcp && IsWebSearch && !IsComputerUse && !IsAutomations || !IsFunction && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && IsComputerUse && !IsAutomations || !IsFunction && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && IsAutomations;
+            return IsFunction && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations && !IsMemory && !IsHistory || !IsFunction && IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations && !IsMemory && !IsHistory || !IsFunction && !IsProgrammaticToolCalling && IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations && !IsMemory && !IsHistory || !IsFunction && !IsProgrammaticToolCalling && !IsMcp && IsWebSearch && !IsComputerUse && !IsAutomations && !IsMemory && !IsHistory || !IsFunction && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && IsComputerUse && !IsAutomations && !IsMemory && !IsHistory || !IsFunction && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && IsAutomations && !IsMemory && !IsHistory || !IsFunction && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations && IsMemory && !IsHistory || !IsFunction && !IsProgrammaticToolCalling && !IsMcp && !IsWebSearch && !IsComputerUse && !IsAutomations && !IsMemory && IsHistory;
         }
 
         /// <summary>
@@ -438,6 +566,8 @@ namespace tryAGI.OpenAI
             global::System.Func<global::tryAGI.OpenAI.AgentToolResourceWebSearch, TResult>? webSearch = null,
             global::System.Func<global::tryAGI.OpenAI.AgentToolResourceComputerUse, TResult>? computerUse = null,
             global::System.Func<global::tryAGI.OpenAI.AgentToolResourceAutomations, TResult>? automations = null,
+            global::System.Func<global::tryAGI.OpenAI.AgentToolResourceMemory, TResult>? memory = null,
+            global::System.Func<global::tryAGI.OpenAI.AgentToolResourceHistory, TResult>? history = null,
             bool validate = true)
         {
             if (validate)
@@ -469,6 +599,14 @@ namespace tryAGI.OpenAI
             {
                 return automations(__value5);
             }
+            else if (Memory is { } __value6 && memory != null)
+            {
+                return memory(__value6);
+            }
+            else if (History is { } __value7 && history != null)
+            {
+                return history(__value7);
+            }
 
             return default(TResult);
         }
@@ -488,6 +626,10 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.AgentToolResourceComputerUse>? computerUse = null,
 
             global::System.Action<global::tryAGI.OpenAI.AgentToolResourceAutomations>? automations = null,
+
+            global::System.Action<global::tryAGI.OpenAI.AgentToolResourceMemory>? memory = null,
+
+            global::System.Action<global::tryAGI.OpenAI.AgentToolResourceHistory>? history = null,
             bool validate = true)
         {
             if (validate)
@@ -518,6 +660,14 @@ namespace tryAGI.OpenAI
             else if (Automations is { } __value5)
             {
                 automations?.Invoke(__value5);
+            }
+            else if (Memory is { } __value6)
+            {
+                memory?.Invoke(__value6);
+            }
+            else if (History is { } __value7)
+            {
+                history?.Invoke(__value7);
             }
         }
 
@@ -531,6 +681,8 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.AgentToolResourceWebSearch>? webSearch = null,
             global::System.Action<global::tryAGI.OpenAI.AgentToolResourceComputerUse>? computerUse = null,
             global::System.Action<global::tryAGI.OpenAI.AgentToolResourceAutomations>? automations = null,
+            global::System.Action<global::tryAGI.OpenAI.AgentToolResourceMemory>? memory = null,
+            global::System.Action<global::tryAGI.OpenAI.AgentToolResourceHistory>? history = null,
             bool validate = true)
         {
             if (validate)
@@ -561,6 +713,14 @@ namespace tryAGI.OpenAI
             else if (Automations is { } __value5)
             {
                 automations?.Invoke(__value5);
+            }
+            else if (Memory is { } __value6)
+            {
+                memory?.Invoke(__value6);
+            }
+            else if (History is { } __value7)
+            {
+                history?.Invoke(__value7);
             }
         }
 
@@ -583,6 +743,10 @@ namespace tryAGI.OpenAI
                 typeof(global::tryAGI.OpenAI.AgentToolResourceComputerUse),
                 Automations,
                 typeof(global::tryAGI.OpenAI.AgentToolResourceAutomations),
+                Memory,
+                typeof(global::tryAGI.OpenAI.AgentToolResourceMemory),
+                History,
+                typeof(global::tryAGI.OpenAI.AgentToolResourceHistory),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -604,7 +768,9 @@ namespace tryAGI.OpenAI
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.AgentToolResourceMcp?>.Default.Equals(Mcp, other.Mcp) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.AgentToolResourceWebSearch?>.Default.Equals(WebSearch, other.WebSearch) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.AgentToolResourceComputerUse?>.Default.Equals(ComputerUse, other.ComputerUse) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.AgentToolResourceAutomations?>.Default.Equals(Automations, other.Automations)
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.AgentToolResourceAutomations?>.Default.Equals(Automations, other.Automations) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.AgentToolResourceMemory?>.Default.Equals(Memory, other.Memory) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.AgentToolResourceHistory?>.Default.Equals(History, other.History)
                 ;
         }
 

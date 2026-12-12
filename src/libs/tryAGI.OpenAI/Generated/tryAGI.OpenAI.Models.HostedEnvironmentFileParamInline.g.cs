@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `inline`.<br/>
         /// Default Value: inline
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.HostedEnvironmentFileParamInlineType.Inline</default>
+        /// <default>"inline"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.HostedEnvironmentFileParamInlineTypeJsonConverter))]
-        public global::tryAGI.OpenAI.HostedEnvironmentFileParamInlineType Type { get; set; } = global::tryAGI.OpenAI.HostedEnvironmentFileParamInlineType.Inline;
+        public string Type { get; set; } = "inline";
 
         /// <summary>
         /// The standard-base64-encoded file contents.
@@ -56,7 +55,7 @@ namespace tryAGI.OpenAI
         public HostedEnvironmentFileParamInline(
             string data,
             string path,
-            global::tryAGI.OpenAI.HostedEnvironmentFileParamInlineType type = global::tryAGI.OpenAI.HostedEnvironmentFileParamInlineType.Inline)
+            string type = "inline")
         {
             this.Type = type;
             this.Data = data ?? throw new global::System.ArgumentNullException(nameof(data));

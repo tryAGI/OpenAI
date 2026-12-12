@@ -12,19 +12,17 @@ namespace tryAGI.OpenAI
         /// The type of the inline skill source. Must be `base64`.<br/>
         /// Default Value: base64
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.InlineSkillSourceParamType.Base64</default>
+        /// <default>"base64"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InlineSkillSourceParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.InlineSkillSourceParamType Type { get; set; } = global::tryAGI.OpenAI.InlineSkillSourceParamType.Base64;
+        public string Type { get; set; } = "base64";
 
         /// <summary>
         /// The media type of the inline skill payload. Must be `application/zip`.<br/>
         /// Default Value: application/zip
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.InlineSkillSourceParamMediaType.ApplicationZip</default>
+        /// <default>"application/zip"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("media_type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.InlineSkillSourceParamMediaTypeJsonConverter))]
-        public global::tryAGI.OpenAI.InlineSkillSourceParamMediaType MediaType { get; set; } = global::tryAGI.OpenAI.InlineSkillSourceParamMediaType.ApplicationZip;
+        public string MediaType { get; set; } = "application/zip";
 
         /// <summary>
         /// Base64-encoded skill zip bundle.
@@ -58,8 +56,8 @@ namespace tryAGI.OpenAI
 #endif
         public InlineSkillSourceParam(
             string data,
-            global::tryAGI.OpenAI.InlineSkillSourceParamType type = global::tryAGI.OpenAI.InlineSkillSourceParamType.Base64,
-            global::tryAGI.OpenAI.InlineSkillSourceParamMediaType mediaType = global::tryAGI.OpenAI.InlineSkillSourceParamMediaType.ApplicationZip)
+            string type = "base64",
+            string mediaType = "application/zip")
         {
             this.Type = type;
             this.MediaType = mediaType;

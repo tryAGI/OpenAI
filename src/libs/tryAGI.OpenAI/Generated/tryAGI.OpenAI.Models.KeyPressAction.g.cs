@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// Specifies the event type. For a keypress action, this property is always set to `keypress`.<br/>
         /// Default Value: keypress
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.KeyPressActionType.Keypress</default>
+        /// <default>"keypress"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.KeyPressActionTypeJsonConverter))]
-        public global::tryAGI.OpenAI.KeyPressActionType Type { get; set; } = global::tryAGI.OpenAI.KeyPressActionType.Keypress;
+        public string Type { get; set; } = "keypress";
 
         /// <summary>
         /// The combination of keys the model is requesting to be pressed. This is an array of strings, each representing a key.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public KeyPressAction(
             global::System.Collections.Generic.IList<string> keys,
-            global::tryAGI.OpenAI.KeyPressActionType type = global::tryAGI.OpenAI.KeyPressActionType.Keypress)
+            string type = "keypress")
         {
             this.Type = type;
             this.Keys = keys ?? throw new global::System.ArgumentNullException(nameof(keys));

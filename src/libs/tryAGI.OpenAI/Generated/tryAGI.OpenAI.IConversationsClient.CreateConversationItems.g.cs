@@ -58,7 +58,7 @@ namespace tryAGI.OpenAI
         /// <exception cref="global::System.InvalidOperationException"></exception>
         global::System.Threading.Tasks.Task<global::tryAGI.OpenAI.ConversationItemList> CreateConversationItemsAsync(
             string conversationId,
-            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.InputItem> items,
+            global::System.Collections.Generic.IList<global::tryAGI.OpenAI.ConversationInputItem> items,
             global::System.Collections.Generic.IList<global::tryAGI.OpenAI.IncludeEnum>? include = default,
             global::tryAGI.OpenAI.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);

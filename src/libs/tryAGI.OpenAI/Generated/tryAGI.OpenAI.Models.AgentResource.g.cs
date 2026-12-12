@@ -19,10 +19,9 @@ namespace tryAGI.OpenAI
         /// The object type. Always `agent`.<br/>
         /// Default Value: agent
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AgentResourceObject.Agent</default>
+        /// <default>"agent"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AgentResourceObjectJsonConverter))]
-        public global::tryAGI.OpenAI.AgentResourceObject Object { get; set; } = global::tryAGI.OpenAI.AgentResourceObject.Agent;
+        public string Object { get; set; } = "agent";
 
         /// <summary>
         /// The Unix timestamp, in seconds, when the agent was created.
@@ -103,6 +102,18 @@ namespace tryAGI.OpenAI
         public required global::tryAGI.OpenAI.MultiAgentConfigResource MultiAgent { get; set; }
 
         /// <summary>
+        /// The effective context compaction settings.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("compaction")]
+        public global::tryAGI.OpenAI.CompactionResource? Compaction { get; set; }
+
+        /// <summary>
+        /// The effective experimental settings for the agent.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("experimental")]
+        public global::tryAGI.OpenAI.ExperimentalConfigResource? Experimental { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -147,6 +158,12 @@ namespace tryAGI.OpenAI
         /// <param name="instructions">
         /// Custom instructions appended to the agent's default base instructions.
         /// </param>
+        /// <param name="compaction">
+        /// The effective context compaction settings.
+        /// </param>
+        /// <param name="experimental">
+        /// The effective experimental settings for the agent.
+        /// </param>
         /// <param name="object">
         /// The object type. Always `agent`.<br/>
         /// Default Value: agent
@@ -167,7 +184,9 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.MultiAgentConfigResource multiAgent,
             string? name,
             string? instructions,
-            global::tryAGI.OpenAI.AgentResourceObject @object = global::tryAGI.OpenAI.AgentResourceObject.Agent)
+            global::tryAGI.OpenAI.CompactionResource? compaction,
+            global::tryAGI.OpenAI.ExperimentalConfigResource? experimental,
+            string @object = "agent")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Object = @object;
@@ -182,6 +201,8 @@ namespace tryAGI.OpenAI
             this.Instructions = instructions;
             this.Tools = tools ?? throw new global::System.ArgumentNullException(nameof(tools));
             this.MultiAgent = multiAgent ?? throw new global::System.ArgumentNullException(nameof(multiAgent));
+            this.Compaction = compaction;
+            this.Experimental = experimental;
         }
 
         /// <summary>

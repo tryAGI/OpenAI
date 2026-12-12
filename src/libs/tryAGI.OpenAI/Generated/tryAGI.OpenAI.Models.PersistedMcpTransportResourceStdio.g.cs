@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `stdio`.<br/>
         /// Default Value: stdio
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.PersistedMcpTransportResourceStdioType.Stdio</default>
+        /// <default>"stdio"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.PersistedMcpTransportResourceStdioTypeJsonConverter))]
-        public global::tryAGI.OpenAI.PersistedMcpTransportResourceStdioType Type { get; set; } = global::tryAGI.OpenAI.PersistedMcpTransportResourceStdioType.Stdio;
+        public string Type { get; set; } = "stdio";
 
         /// <summary>
         /// The command used to start the MCP server.
@@ -78,7 +77,7 @@ namespace tryAGI.OpenAI
             global::System.Collections.Generic.IList<string> args,
             string cwd,
             global::System.Collections.Generic.IList<string> envVars,
-            global::tryAGI.OpenAI.PersistedMcpTransportResourceStdioType type = global::tryAGI.OpenAI.PersistedMcpTransportResourceStdioType.Stdio)
+            string type = "stdio")
         {
             this.Type = type;
             this.Command = command ?? throw new global::System.ArgumentNullException(nameof(command));

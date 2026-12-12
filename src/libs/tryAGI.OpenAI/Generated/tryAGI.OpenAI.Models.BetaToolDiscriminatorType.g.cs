@@ -15,6 +15,10 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        Clock,
+        /// <summary>
+        ///
+        /// </summary>
         CodeInterpreter,
         /// <summary>
         ///
@@ -43,10 +47,6 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        LocalShell,
-        /// <summary>
-        ///
-        /// </summary>
         Mcp,
         /// <summary>
         ///
@@ -64,6 +64,10 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         ToolSearch,
+        /// <summary>
+        ///
+        /// </summary>
+        VideoRead,
     }
 
     /// <summary>
@@ -79,6 +83,7 @@ namespace tryAGI.OpenAI
             return value switch
             {
                 BetaToolDiscriminatorType.ApplyPatch => "apply_patch",
+                BetaToolDiscriminatorType.Clock => "clock",
                 BetaToolDiscriminatorType.CodeInterpreter => "code_interpreter",
                 BetaToolDiscriminatorType.Computer => "computer",
                 BetaToolDiscriminatorType.ComputerUsePreview => "computer_use_preview",
@@ -86,12 +91,12 @@ namespace tryAGI.OpenAI
                 BetaToolDiscriminatorType.FileSearch => "file_search",
                 BetaToolDiscriminatorType.Function => "function",
                 BetaToolDiscriminatorType.ImageGeneration => "image_generation",
-                BetaToolDiscriminatorType.LocalShell => "local_shell",
                 BetaToolDiscriminatorType.Mcp => "mcp",
                 BetaToolDiscriminatorType.Namespace => "namespace",
                 BetaToolDiscriminatorType.ProgrammaticToolCalling => "programmatic_tool_calling",
                 BetaToolDiscriminatorType.Shell => "shell",
                 BetaToolDiscriminatorType.ToolSearch => "tool_search",
+                BetaToolDiscriminatorType.VideoRead => "video_read",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -103,6 +108,7 @@ namespace tryAGI.OpenAI
             return value switch
             {
                 "apply_patch" => BetaToolDiscriminatorType.ApplyPatch,
+                "clock" => BetaToolDiscriminatorType.Clock,
                 "code_interpreter" => BetaToolDiscriminatorType.CodeInterpreter,
                 "computer" => BetaToolDiscriminatorType.Computer,
                 "computer_use_preview" => BetaToolDiscriminatorType.ComputerUsePreview,
@@ -110,12 +116,12 @@ namespace tryAGI.OpenAI
                 "file_search" => BetaToolDiscriminatorType.FileSearch,
                 "function" => BetaToolDiscriminatorType.Function,
                 "image_generation" => BetaToolDiscriminatorType.ImageGeneration,
-                "local_shell" => BetaToolDiscriminatorType.LocalShell,
                 "mcp" => BetaToolDiscriminatorType.Mcp,
                 "namespace" => BetaToolDiscriminatorType.Namespace,
                 "programmatic_tool_calling" => BetaToolDiscriminatorType.ProgrammaticToolCalling,
                 "shell" => BetaToolDiscriminatorType.Shell,
                 "tool_search" => BetaToolDiscriminatorType.ToolSearch,
+                "video_read" => BetaToolDiscriminatorType.VideoRead,
                 _ => null,
             };
         }

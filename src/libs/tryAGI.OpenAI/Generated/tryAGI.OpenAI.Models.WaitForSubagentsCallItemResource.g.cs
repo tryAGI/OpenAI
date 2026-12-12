@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `wait_for_subagents_call`.<br/>
         /// Default Value: wait_for_subagents_call
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.WaitForSubagentsCallItemResourceType.WaitForSubagentsCall</default>
+        /// <default>"wait_for_subagents_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.WaitForSubagentsCallItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.WaitForSubagentsCallItemResourceType Type { get; set; } = global::tryAGI.OpenAI.WaitForSubagentsCallItemResourceType.WaitForSubagentsCall;
+        public string Type { get; set; } = "wait_for_subagents_call";
 
         /// <summary>
         /// The ID of the tool call item.
@@ -90,7 +89,7 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.FunctionCallStatusResource status,
             string senderAgentId,
             global::System.Collections.Generic.IList<string> recipientAgentIds,
-            global::tryAGI.OpenAI.WaitForSubagentsCallItemResourceType type = global::tryAGI.OpenAI.WaitForSubagentsCallItemResourceType.WaitForSubagentsCall)
+            string type = "wait_for_subagents_call")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The tool to call. Always `shell`.<br/>
         /// Default Value: shell
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaSpecificFunctionShellParamType.Shell</default>
+        /// <default>"shell"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaSpecificFunctionShellParamTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaSpecificFunctionShellParamType Type { get; set; } = global::tryAGI.OpenAI.BetaSpecificFunctionShellParamType.Shell;
+        public string Type { get; set; } = "shell";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaSpecificFunctionShellParam(
-            global::tryAGI.OpenAI.BetaSpecificFunctionShellParamType type = global::tryAGI.OpenAI.BetaSpecificFunctionShellParamType.Shell)
+            string type = "shell")
         {
             this.Type = type;
         }

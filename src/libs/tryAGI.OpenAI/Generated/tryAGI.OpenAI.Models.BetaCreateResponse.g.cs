@@ -13,46 +13,9 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.BetaCreateModelResponseProperties? ModelProperties { get; init; }
+        public global::tryAGI.OpenAI.BetaCreateResponseProperties? Properties { get; init; }
 #else
-        public global::tryAGI.OpenAI.BetaCreateModelResponseProperties? ModelProperties { get; }
-#endif
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ModelProperties))]
-#endif
-        public bool IsModelProperties => ModelProperties != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickModelProperties(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::tryAGI.OpenAI.BetaCreateModelResponseProperties? value)
-        {
-            value = ModelProperties;
-            return IsModelProperties;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public global::tryAGI.OpenAI.BetaCreateModelResponseProperties PickModelProperties() => ModelProperties is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'ModelProperties' but the value was {ToString()}.");
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.BetaResponseProperties? Properties { get; init; }
-#else
-        public global::tryAGI.OpenAI.BetaResponseProperties? Properties { get; }
+        public global::tryAGI.OpenAI.BetaCreateResponseProperties? Properties { get; }
 #endif
 
         /// <summary>
@@ -70,7 +33,7 @@ namespace tryAGI.OpenAI
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::tryAGI.OpenAI.BetaResponseProperties? value)
+            out global::tryAGI.OpenAI.BetaCreateResponseProperties? value)
         {
             value = Properties;
             return IsProperties;
@@ -79,7 +42,7 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public global::tryAGI.OpenAI.BetaResponseProperties PickProperties() => Properties is { } value
+        public global::tryAGI.OpenAI.BetaCreateResponseProperties PickProperties() => Properties is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Properties' but the value was {ToString()}.");
 
@@ -87,75 +50,52 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::tryAGI.OpenAI.BetaCreateResponseVariant3? BetaCreateResponseVariant3 { get; init; }
+        public global::tryAGI.OpenAI.BetaCreateResponseVariant2? BetaCreateResponseVariant2 { get; init; }
 #else
-        public global::tryAGI.OpenAI.BetaCreateResponseVariant3? BetaCreateResponseVariant3 { get; }
+        public global::tryAGI.OpenAI.BetaCreateResponseVariant2? BetaCreateResponseVariant2 { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(BetaCreateResponseVariant3))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(BetaCreateResponseVariant2))]
 #endif
-        public bool IsBetaCreateResponseVariant3 => BetaCreateResponseVariant3 != null;
+        public bool IsBetaCreateResponseVariant2 => BetaCreateResponseVariant2 != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickBetaCreateResponseVariant3(
+        public bool TryPickBetaCreateResponseVariant2(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::tryAGI.OpenAI.BetaCreateResponseVariant3? value)
+            out global::tryAGI.OpenAI.BetaCreateResponseVariant2? value)
         {
-            value = BetaCreateResponseVariant3;
-            return IsBetaCreateResponseVariant3;
+            value = BetaCreateResponseVariant2;
+            return IsBetaCreateResponseVariant2;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::tryAGI.OpenAI.BetaCreateResponseVariant3 PickBetaCreateResponseVariant3() => BetaCreateResponseVariant3 is { } value
+        public global::tryAGI.OpenAI.BetaCreateResponseVariant2 PickBetaCreateResponseVariant2() => BetaCreateResponseVariant2 is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'BetaCreateResponseVariant3' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'BetaCreateResponseVariant2' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator BetaCreateResponse(global::tryAGI.OpenAI.BetaCreateModelResponseProperties value) => new BetaCreateResponse((global::tryAGI.OpenAI.BetaCreateModelResponseProperties?)value);
+        public static implicit operator BetaCreateResponse(global::tryAGI.OpenAI.BetaCreateResponseProperties value) => new BetaCreateResponse((global::tryAGI.OpenAI.BetaCreateResponseProperties?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.BetaCreateModelResponseProperties?(BetaCreateResponse @this) => @this.ModelProperties;
+        public static implicit operator global::tryAGI.OpenAI.BetaCreateResponseProperties?(BetaCreateResponse @this) => @this.Properties;
 
         /// <summary>
         ///
         /// </summary>
-        public BetaCreateResponse(global::tryAGI.OpenAI.BetaCreateModelResponseProperties? value)
-        {
-            ModelProperties = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static BetaCreateResponse FromModelProperties(global::tryAGI.OpenAI.BetaCreateModelResponseProperties? value) => new BetaCreateResponse(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator BetaCreateResponse(global::tryAGI.OpenAI.BetaResponseProperties value) => new BetaCreateResponse((global::tryAGI.OpenAI.BetaResponseProperties?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.BetaResponseProperties?(BetaCreateResponse @this) => @this.Properties;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public BetaCreateResponse(global::tryAGI.OpenAI.BetaResponseProperties? value)
+        public BetaCreateResponse(global::tryAGI.OpenAI.BetaCreateResponseProperties? value)
         {
             Properties = value;
         }
@@ -163,61 +103,57 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
-        public static BetaCreateResponse FromProperties(global::tryAGI.OpenAI.BetaResponseProperties? value) => new BetaCreateResponse(value);
+        public static BetaCreateResponse FromProperties(global::tryAGI.OpenAI.BetaCreateResponseProperties? value) => new BetaCreateResponse(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator BetaCreateResponse(global::tryAGI.OpenAI.BetaCreateResponseVariant3 value) => new BetaCreateResponse((global::tryAGI.OpenAI.BetaCreateResponseVariant3?)value);
+        public static implicit operator BetaCreateResponse(global::tryAGI.OpenAI.BetaCreateResponseVariant2 value) => new BetaCreateResponse((global::tryAGI.OpenAI.BetaCreateResponseVariant2?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::tryAGI.OpenAI.BetaCreateResponseVariant3?(BetaCreateResponse @this) => @this.BetaCreateResponseVariant3;
+        public static implicit operator global::tryAGI.OpenAI.BetaCreateResponseVariant2?(BetaCreateResponse @this) => @this.BetaCreateResponseVariant2;
 
         /// <summary>
         ///
         /// </summary>
-        public BetaCreateResponse(global::tryAGI.OpenAI.BetaCreateResponseVariant3? value)
+        public BetaCreateResponse(global::tryAGI.OpenAI.BetaCreateResponseVariant2? value)
         {
-            BetaCreateResponseVariant3 = value;
+            BetaCreateResponseVariant2 = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public static BetaCreateResponse FromBetaCreateResponseVariant3(global::tryAGI.OpenAI.BetaCreateResponseVariant3? value) => new BetaCreateResponse(value);
+        public static BetaCreateResponse FromBetaCreateResponseVariant2(global::tryAGI.OpenAI.BetaCreateResponseVariant2? value) => new BetaCreateResponse(value);
 
         /// <summary>
         ///
         /// </summary>
         public BetaCreateResponse(
-            global::tryAGI.OpenAI.BetaCreateModelResponseProperties? modelProperties,
-            global::tryAGI.OpenAI.BetaResponseProperties? properties,
-            global::tryAGI.OpenAI.BetaCreateResponseVariant3? betaCreateResponseVariant3
+            global::tryAGI.OpenAI.BetaCreateResponseProperties? properties,
+            global::tryAGI.OpenAI.BetaCreateResponseVariant2? betaCreateResponseVariant2
             )
         {
-            ModelProperties = modelProperties;
             Properties = properties;
-            BetaCreateResponseVariant3 = betaCreateResponseVariant3;
+            BetaCreateResponseVariant2 = betaCreateResponseVariant2;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
-            BetaCreateResponseVariant3 as object ??
-            Properties as object ??
-            ModelProperties as object
+            BetaCreateResponseVariant2 as object ??
+            Properties as object
             ;
 
         /// <summary>
         ///
         /// </summary>
         public override string? ToString() =>
-            ModelProperties?.ToString() ??
             Properties?.ToString() ??
-            BetaCreateResponseVariant3?.ToString()
+            BetaCreateResponseVariant2?.ToString()
             ;
 
         /// <summary>
@@ -225,16 +161,15 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsModelProperties && IsProperties && IsBetaCreateResponseVariant3;
+            return IsProperties && IsBetaCreateResponseVariant2;
         }
 
         /// <summary>
         ///
         /// </summary>
         public TResult? Match<TResult>(
-            global::System.Func<global::tryAGI.OpenAI.BetaCreateModelResponseProperties?, TResult>? modelProperties = null,
-            global::System.Func<global::tryAGI.OpenAI.BetaResponseProperties, TResult>? properties = null,
-            global::System.Func<global::tryAGI.OpenAI.BetaCreateResponseVariant3, TResult>? betaCreateResponseVariant3 = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaCreateResponseProperties?, TResult>? properties = null,
+            global::System.Func<global::tryAGI.OpenAI.BetaCreateResponseVariant2, TResult>? betaCreateResponseVariant2 = null,
             bool validate = true)
         {
             if (validate)
@@ -242,17 +177,13 @@ namespace tryAGI.OpenAI
                 Validate();
             }
 
-            if (ModelProperties is { } __value0 && modelProperties != null)
+            if (Properties is { } __value0 && properties != null)
             {
-                return modelProperties(__value0);
+                return properties(__value0);
             }
-            else if (Properties is { } __value1 && properties != null)
+            else if (BetaCreateResponseVariant2 is { } __value1 && betaCreateResponseVariant2 != null)
             {
-                return properties(__value1);
-            }
-            else if (BetaCreateResponseVariant3 is { } __value2 && betaCreateResponseVariant3 != null)
-            {
-                return betaCreateResponseVariant3(__value2);
+                return betaCreateResponseVariant2(__value1);
             }
 
             return default(TResult);
@@ -262,11 +193,9 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         public void Match(
-            global::System.Action<global::tryAGI.OpenAI.BetaCreateModelResponseProperties?>? modelProperties = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaCreateResponseProperties?>? properties = null,
 
-            global::System.Action<global::tryAGI.OpenAI.BetaResponseProperties>? properties = null,
-
-            global::System.Action<global::tryAGI.OpenAI.BetaCreateResponseVariant3>? betaCreateResponseVariant3 = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaCreateResponseVariant2>? betaCreateResponseVariant2 = null,
             bool validate = true)
         {
             if (validate)
@@ -274,17 +203,13 @@ namespace tryAGI.OpenAI
                 Validate();
             }
 
-            if (ModelProperties is { } __value0)
+            if (Properties is { } __value0)
             {
-                modelProperties?.Invoke(__value0);
+                properties?.Invoke(__value0);
             }
-            else if (Properties is { } __value1)
+            else if (BetaCreateResponseVariant2 is { } __value1)
             {
-                properties?.Invoke(__value1);
-            }
-            else if (BetaCreateResponseVariant3 is { } __value2)
-            {
-                betaCreateResponseVariant3?.Invoke(__value2);
+                betaCreateResponseVariant2?.Invoke(__value1);
             }
         }
 
@@ -292,9 +217,8 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         public void Switch(
-            global::System.Action<global::tryAGI.OpenAI.BetaCreateModelResponseProperties?>? modelProperties = null,
-            global::System.Action<global::tryAGI.OpenAI.BetaResponseProperties>? properties = null,
-            global::System.Action<global::tryAGI.OpenAI.BetaCreateResponseVariant3>? betaCreateResponseVariant3 = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaCreateResponseProperties?>? properties = null,
+            global::System.Action<global::tryAGI.OpenAI.BetaCreateResponseVariant2>? betaCreateResponseVariant2 = null,
             bool validate = true)
         {
             if (validate)
@@ -302,17 +226,13 @@ namespace tryAGI.OpenAI
                 Validate();
             }
 
-            if (ModelProperties is { } __value0)
+            if (Properties is { } __value0)
             {
-                modelProperties?.Invoke(__value0);
+                properties?.Invoke(__value0);
             }
-            else if (Properties is { } __value1)
+            else if (BetaCreateResponseVariant2 is { } __value1)
             {
-                properties?.Invoke(__value1);
-            }
-            else if (BetaCreateResponseVariant3 is { } __value2)
-            {
-                betaCreateResponseVariant3?.Invoke(__value2);
+                betaCreateResponseVariant2?.Invoke(__value1);
             }
         }
 
@@ -323,12 +243,10 @@ namespace tryAGI.OpenAI
         {
             var fields = new object?[]
             {
-                ModelProperties,
-                typeof(global::tryAGI.OpenAI.BetaCreateModelResponseProperties),
                 Properties,
-                typeof(global::tryAGI.OpenAI.BetaResponseProperties),
-                BetaCreateResponseVariant3,
-                typeof(global::tryAGI.OpenAI.BetaCreateResponseVariant3),
+                typeof(global::tryAGI.OpenAI.BetaCreateResponseProperties),
+                BetaCreateResponseVariant2,
+                typeof(global::tryAGI.OpenAI.BetaCreateResponseVariant2),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -345,9 +263,8 @@ namespace tryAGI.OpenAI
         public bool Equals(BetaCreateResponse other)
         {
             return
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaCreateModelResponseProperties?>.Default.Equals(ModelProperties, other.ModelProperties) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaResponseProperties?>.Default.Equals(Properties, other.Properties) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaCreateResponseVariant3?>.Default.Equals(BetaCreateResponseVariant3, other.BetaCreateResponseVariant3)
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaCreateResponseProperties?>.Default.Equals(Properties, other.Properties) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.BetaCreateResponseVariant2?>.Default.Equals(BetaCreateResponseVariant2, other.BetaCreateResponseVariant2)
                 ;
         }
 

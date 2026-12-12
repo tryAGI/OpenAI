@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The item type. Always `command_execution`.<br/>
         /// Default Value: command_execution
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CommandExecutionItemResourceType.CommandExecution</default>
+        /// <default>"command_execution"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CommandExecutionItemResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CommandExecutionItemResourceType Type { get; set; } = global::tryAGI.OpenAI.CommandExecutionItemResourceType.CommandExecution;
+        public string Type { get; set; } = "command_execution";
 
         /// <summary>
         /// The ID of the command execution item.
@@ -119,7 +118,7 @@ namespace tryAGI.OpenAI
             string? output,
             long? exitCode,
             long? durationMs,
-            global::tryAGI.OpenAI.CommandExecutionItemResourceType type = global::tryAGI.OpenAI.CommandExecutionItemResourceType.CommandExecution)
+            string type = "command_execution")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

@@ -9,6 +9,12 @@ namespace tryAGI.OpenAI
     public sealed partial class UpdateProjectApiKeyBody
     {
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("spend_limit")]
+        public global::tryAGI.OpenAI.UpdateProjectKeySpendLimitParams? SpendLimit { get; set; }
+
+        /// <summary>
         /// Number of seconds from this request until the API key expires. Must comply with the organization and project expiry policies. Expired keys cannot be updated. Retrying resets the expiry relative to the new request. Omit to keep the current expiration.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("expires_in_seconds")]
@@ -29,6 +35,7 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateProjectApiKeyBody" /> class.
         /// </summary>
+        /// <param name="spendLimit"></param>
         /// <param name="expiresInSeconds">
         /// Number of seconds from this request until the API key expires. Must comply with the organization and project expiry policies. Expired keys cannot be updated. Retrying resets the expiry relative to the new request. Omit to keep the current expiration.
         /// </param>
@@ -39,9 +46,11 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public UpdateProjectApiKeyBody(
+            global::tryAGI.OpenAI.UpdateProjectKeySpendLimitParams? spendLimit,
             int? expiresInSeconds,
             global::System.Collections.Generic.IList<string>? scopes)
         {
+            this.SpendLimit = spendLimit;
             this.ExpiresInSeconds = expiresInSeconds;
             this.Scopes = scopes;
         }

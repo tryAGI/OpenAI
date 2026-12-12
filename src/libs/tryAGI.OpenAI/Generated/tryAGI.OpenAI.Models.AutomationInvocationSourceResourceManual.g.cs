@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `manual`.<br/>
         /// Default Value: manual
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.AutomationInvocationSourceResourceManualType.Manual</default>
+        /// <default>"manual"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.AutomationInvocationSourceResourceManualTypeJsonConverter))]
-        public global::tryAGI.OpenAI.AutomationInvocationSourceResourceManualType Type { get; set; } = global::tryAGI.OpenAI.AutomationInvocationSourceResourceManualType.Manual;
+        public string Type { get; set; } = "manual";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public AutomationInvocationSourceResourceManual(
-            global::tryAGI.OpenAI.AutomationInvocationSourceResourceManualType type = global::tryAGI.OpenAI.AutomationInvocationSourceResourceManualType.Manual)
+            string type = "manual")
         {
             this.Type = type;
         }

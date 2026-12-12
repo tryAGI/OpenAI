@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `mcp_oauth`.<br/>
         /// Default Value: mcp_oauth
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.RotateVaultCredentialAuthParamMcpOauthType.McpOauth</default>
+        /// <default>"mcp_oauth"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.RotateVaultCredentialAuthParamMcpOauthTypeJsonConverter))]
-        public global::tryAGI.OpenAI.RotateVaultCredentialAuthParamMcpOauthType Type { get; set; } = global::tryAGI.OpenAI.RotateVaultCredentialAuthParamMcpOauthType.McpOauth;
+        public string Type { get; set; } = "mcp_oauth";
 
         /// <summary>
         /// A write-only replacement OAuth access token.
@@ -64,7 +63,7 @@ namespace tryAGI.OpenAI
             string? accessToken,
             string? expiresAt,
             global::tryAGI.OpenAI.RotateMcpOauthRefreshParam? refresh,
-            global::tryAGI.OpenAI.RotateVaultCredentialAuthParamMcpOauthType type = global::tryAGI.OpenAI.RotateVaultCredentialAuthParamMcpOauthType.McpOauth)
+            string type = "mcp_oauth")
         {
             this.Type = type;
             this.AccessToken = accessToken;

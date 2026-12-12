@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The environment type. Always `local`.<br/>
         /// Default Value: local
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.LocalEnvironmentResourceType.Local</default>
+        /// <default>"local"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.LocalEnvironmentResourceTypeJsonConverter))]
-        public global::tryAGI.OpenAI.LocalEnvironmentResourceType Type { get; set; } = global::tryAGI.OpenAI.LocalEnvironmentResourceType.Local;
+        public string Type { get; set; } = "local";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -34,7 +33,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public LocalEnvironmentResource(
-            global::tryAGI.OpenAI.LocalEnvironmentResourceType type = global::tryAGI.OpenAI.LocalEnvironmentResourceType.Local)
+            string type = "local")
         {
             this.Type = type;
         }

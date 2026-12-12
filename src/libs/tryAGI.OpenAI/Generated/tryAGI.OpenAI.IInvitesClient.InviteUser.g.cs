@@ -6,7 +6,8 @@ namespace tryAGI.OpenAI
     {
         /// <summary>
         /// Create invite<br/>
-        /// Create an invite for a user to the organization. The invite must be accepted by the user before they have access to the organization.
+        /// Create an invite for a user to the organization. The invite must be accepted by the user before they have access to the organization.<br/>
+        /// Admin API keys currently cannot create invites with `role=owner`, even if the key has all permissions and was created by an organization owner. To invite an organization owner, use the [Members page](https://platform.openai.com/settings/organization/team) while signed in as an organization owner.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -19,7 +20,8 @@ namespace tryAGI.OpenAI
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create invite<br/>
-        /// Create an invite for a user to the organization. The invite must be accepted by the user before they have access to the organization.
+        /// Create an invite for a user to the organization. The invite must be accepted by the user before they have access to the organization.<br/>
+        /// Admin API keys currently cannot create invites with `role=owner`, even if the key has all permissions and was created by an organization owner. To invite an organization owner, use the [Members page](https://platform.openai.com/settings/organization/team) while signed in as an organization owner.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -32,7 +34,8 @@ namespace tryAGI.OpenAI
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create invite<br/>
-        /// Create an invite for a user to the organization. The invite must be accepted by the user before they have access to the organization.
+        /// Create an invite for a user to the organization. The invite must be accepted by the user before they have access to the organization.<br/>
+        /// Admin API keys currently cannot create invites with `role=owner`, even if the key has all permissions and was created by an organization owner. To invite an organization owner, use the [Members page](https://platform.openai.com/settings/organization/team) while signed in as an organization owner.
         /// </summary>
         /// <param name="email">
         /// Send an email to this address

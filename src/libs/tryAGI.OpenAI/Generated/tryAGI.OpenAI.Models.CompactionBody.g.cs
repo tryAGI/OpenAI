@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the item. Always `compaction`.<br/>
         /// Default Value: compaction
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.CompactionBodyType.Compaction</default>
+        /// <default>"compaction"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.CompactionBodyTypeJsonConverter))]
-        public global::tryAGI.OpenAI.CompactionBodyType Type { get; set; } = global::tryAGI.OpenAI.CompactionBodyType.Compaction;
+        public string Type { get; set; } = "compaction";
 
         /// <summary>
         /// The unique ID of the compaction item.
@@ -66,7 +65,7 @@ namespace tryAGI.OpenAI
             string id,
             string encryptedContent,
             string? createdBy,
-            global::tryAGI.OpenAI.CompactionBodyType type = global::tryAGI.OpenAI.CompactionBodyType.Compaction)
+            string type = "compaction")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

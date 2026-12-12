@@ -12,10 +12,9 @@ namespace tryAGI.OpenAI
         /// The type of the object. Always `json_schema`.<br/>
         /// Default Value: json_schema
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.TextFormatResourceJsonSchemaType.JsonSchema</default>
+        /// <default>"json_schema"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.TextFormatResourceJsonSchemaTypeJsonConverter))]
-        public global::tryAGI.OpenAI.TextFormatResourceJsonSchemaType Type { get; set; } = global::tryAGI.OpenAI.TextFormatResourceJsonSchemaType.JsonSchema;
+        public string Type { get; set; } = "json_schema";
 
         /// <summary>
         /// The JSON Schema that generated text must match.
@@ -45,7 +44,7 @@ namespace tryAGI.OpenAI
 #endif
         public TextFormatResourceJsonSchema(
             object schema,
-            global::tryAGI.OpenAI.TextFormatResourceJsonSchemaType type = global::tryAGI.OpenAI.TextFormatResourceJsonSchemaType.JsonSchema)
+            string type = "json_schema")
         {
             this.Type = type;
             this.Schema = schema ?? throw new global::System.ArgumentNullException(nameof(schema));

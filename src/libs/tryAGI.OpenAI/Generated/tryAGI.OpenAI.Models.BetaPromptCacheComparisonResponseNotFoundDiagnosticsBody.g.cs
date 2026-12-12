@@ -11,10 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// Default Value: comparison_response_not_found
         /// </summary>
-        /// <default>global::tryAGI.OpenAI.BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType.ComparisonResponseNotFound</default>
+        /// <default>"comparison_response_not_found"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyTypeJsonConverter))]
-        public global::tryAGI.OpenAI.BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType Type { get; set; } = global::tryAGI.OpenAI.BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType.ComparisonResponseNotFound;
+        public string Type { get; set; } = "comparison_response_not_found";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -32,7 +31,7 @@ namespace tryAGI.OpenAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody(
-            global::tryAGI.OpenAI.BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType type = global::tryAGI.OpenAI.BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType.ComparisonResponseNotFound)
+            string type = "comparison_response_not_found")
         {
             this.Type = type;
         }

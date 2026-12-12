@@ -11,9 +11,9 @@ namespace tryAGI.OpenAI
         /// <summary>
         /// The type of the image generation call. Always `image_generation_call`.
         /// </summary>
+        /// <default>"image_generation_call"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::tryAGI.OpenAI.JsonConverters.ImageGenToolCallTypeJsonConverter))]
-        public global::tryAGI.OpenAI.ImageGenToolCallType Type { get; set; }
+        public string Type { get; set; } = "image_generation_call";
 
         /// <summary>
         /// The unique ID of the image generation call.
@@ -75,6 +75,12 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("svg_usage")]
+        public global::tryAGI.OpenAI.SvgUsage? SvgUsage { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("revised_prompt")]
         public string? RevisedPrompt { get; set; }
 
@@ -93,9 +99,6 @@ namespace tryAGI.OpenAI
         /// <param name="status">
         /// The status of the image generation call.
         /// </param>
-        /// <param name="type">
-        /// The type of the image generation call. Always `image_generation_call`.
-        /// </param>
         /// <param name="result"></param>
         /// <param name="error">
         /// Details of a moderation failure, when available.
@@ -105,14 +108,17 @@ namespace tryAGI.OpenAI
         /// <param name="action"></param>
         /// <param name="background"></param>
         /// <param name="outputFormat"></param>
+        /// <param name="svgUsage"></param>
         /// <param name="revisedPrompt"></param>
+        /// <param name="type">
+        /// The type of the image generation call. Always `image_generation_call`.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ImageGenToolCall(
             string id,
             global::tryAGI.OpenAI.ImageGenToolCallStatus status,
-            global::tryAGI.OpenAI.ImageGenToolCallType type,
             string? result,
             global::tryAGI.OpenAI.ImageGenToolCallError? error,
             global::tryAGI.OpenAI.AnyOf<string, global::tryAGI.OpenAI.ImageGenToolCallSizeVariant1?>? size,
@@ -120,7 +126,9 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.ImageGenActionEnum? action,
             global::tryAGI.OpenAI.ImageBackground? background,
             global::tryAGI.OpenAI.ImageOutputFormat? outputFormat,
-            string? revisedPrompt)
+            global::tryAGI.OpenAI.SvgUsage? svgUsage,
+            string? revisedPrompt,
+            string type = "image_generation_call")
         {
             this.Type = type;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
@@ -132,6 +140,7 @@ namespace tryAGI.OpenAI
             this.Action = action;
             this.Background = background;
             this.OutputFormat = outputFormat;
+            this.SvgUsage = svgUsage;
             this.RevisedPrompt = revisedPrompt;
         }
 
