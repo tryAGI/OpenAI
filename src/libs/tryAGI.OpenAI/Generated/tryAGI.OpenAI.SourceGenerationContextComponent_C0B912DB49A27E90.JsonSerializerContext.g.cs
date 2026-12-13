@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.PromptCacheTTLEnum))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0389.Create_PromptCacheTTLEnum2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0390.Create_PromptCacheTTLEnum2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.PromptCacheTTLEnum?))
                 {

@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.ResponseMCPListToolsFailedEventType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0431.Create_ResponseMCPListToolsFailedEventType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0432.Create_ResponseMCPListToolsFailedEventType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.ResponseMCPListToolsFailedEventType?))
                 {

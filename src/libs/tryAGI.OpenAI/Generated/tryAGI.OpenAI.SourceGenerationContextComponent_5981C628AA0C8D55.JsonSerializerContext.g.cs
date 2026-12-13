@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.ResponseVariant3Truncation))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0438.Create_ResponseVariant3Truncation2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0439.Create_ResponseVariant3Truncation2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.ResponseVariant3Truncation?))
                 {

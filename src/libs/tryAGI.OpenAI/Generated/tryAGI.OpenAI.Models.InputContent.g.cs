@@ -161,6 +161,43 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.InputAudioContent PickInputAudio() => InputAudio is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'InputAudio' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.ResponseHostedVideoReference? InputVideoReference { get; init; }
+#else
+        public global::tryAGI.OpenAI.ResponseHostedVideoReference? InputVideoReference { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(InputVideoReference))]
+#endif
+        public bool IsInputVideoReference => InputVideoReference != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickInputVideoReference(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.ResponseHostedVideoReference? value)
+        {
+            value = InputVideoReference;
+            return IsInputVideoReference;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.ResponseHostedVideoReference PickInputVideoReference() => InputVideoReference is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'InputVideoReference' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -256,12 +293,36 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator InputContent(global::tryAGI.OpenAI.ResponseHostedVideoReference value) => new InputContent((global::tryAGI.OpenAI.ResponseHostedVideoReference?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.ResponseHostedVideoReference?(InputContent @this) => @this.InputVideoReference;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public InputContent(global::tryAGI.OpenAI.ResponseHostedVideoReference? value)
+        {
+            InputVideoReference = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static InputContent FromInputVideoReference(global::tryAGI.OpenAI.ResponseHostedVideoReference? value) => new InputContent(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public InputContent(
             global::tryAGI.OpenAI.InputContentDiscriminatorType? type,
             global::tryAGI.OpenAI.InputTextContent? inputText,
             global::tryAGI.OpenAI.InputImageContent? inputImage,
             global::tryAGI.OpenAI.InputFileContent? inputFile,
-            global::tryAGI.OpenAI.InputAudioContent? inputAudio
+            global::tryAGI.OpenAI.InputAudioContent? inputAudio,
+            global::tryAGI.OpenAI.ResponseHostedVideoReference? inputVideoReference
             )
         {
             Type = type;
@@ -270,12 +331,14 @@ namespace tryAGI.OpenAI
             InputImage = inputImage;
             InputFile = inputFile;
             InputAudio = inputAudio;
+            InputVideoReference = inputVideoReference;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            InputVideoReference as object ??
             InputAudio as object ??
             InputFile as object ??
             InputImage as object ??
@@ -289,7 +352,8 @@ namespace tryAGI.OpenAI
             InputText?.ToString() ??
             InputImage?.ToString() ??
             InputFile?.ToString() ??
-            InputAudio?.ToString()
+            InputAudio?.ToString() ??
+            InputVideoReference?.ToString()
             ;
 
         /// <summary>
@@ -297,7 +361,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsInputText && !IsInputImage && !IsInputFile && !IsInputAudio || !IsInputText && IsInputImage && !IsInputFile && !IsInputAudio || !IsInputText && !IsInputImage && IsInputFile && !IsInputAudio || !IsInputText && !IsInputImage && !IsInputFile && IsInputAudio;
+            return IsInputText && !IsInputImage && !IsInputFile && !IsInputAudio && !IsInputVideoReference || !IsInputText && IsInputImage && !IsInputFile && !IsInputAudio && !IsInputVideoReference || !IsInputText && !IsInputImage && IsInputFile && !IsInputAudio && !IsInputVideoReference || !IsInputText && !IsInputImage && !IsInputFile && IsInputAudio && !IsInputVideoReference || !IsInputText && !IsInputImage && !IsInputFile && !IsInputAudio && IsInputVideoReference;
         }
 
         /// <summary>
@@ -308,6 +372,7 @@ namespace tryAGI.OpenAI
             global::System.Func<global::tryAGI.OpenAI.InputImageContent, TResult>? inputImage = null,
             global::System.Func<global::tryAGI.OpenAI.InputFileContent, TResult>? inputFile = null,
             global::System.Func<global::tryAGI.OpenAI.InputAudioContent, TResult>? inputAudio = null,
+            global::System.Func<global::tryAGI.OpenAI.ResponseHostedVideoReference, TResult>? inputVideoReference = null,
             bool validate = true)
         {
             if (validate)
@@ -331,6 +396,10 @@ namespace tryAGI.OpenAI
             {
                 return inputAudio(__value3);
             }
+            else if (InputVideoReference is { } __value4 && inputVideoReference != null)
+            {
+                return inputVideoReference(__value4);
+            }
 
             return default(TResult);
         }
@@ -346,6 +415,8 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.InputFileContent>? inputFile = null,
 
             global::System.Action<global::tryAGI.OpenAI.InputAudioContent>? inputAudio = null,
+
+            global::System.Action<global::tryAGI.OpenAI.ResponseHostedVideoReference>? inputVideoReference = null,
             bool validate = true)
         {
             if (validate)
@@ -368,6 +439,10 @@ namespace tryAGI.OpenAI
             else if (InputAudio is { } __value3)
             {
                 inputAudio?.Invoke(__value3);
+            }
+            else if (InputVideoReference is { } __value4)
+            {
+                inputVideoReference?.Invoke(__value4);
             }
         }
 
@@ -379,6 +454,7 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.InputImageContent>? inputImage = null,
             global::System.Action<global::tryAGI.OpenAI.InputFileContent>? inputFile = null,
             global::System.Action<global::tryAGI.OpenAI.InputAudioContent>? inputAudio = null,
+            global::System.Action<global::tryAGI.OpenAI.ResponseHostedVideoReference>? inputVideoReference = null,
             bool validate = true)
         {
             if (validate)
@@ -401,6 +477,10 @@ namespace tryAGI.OpenAI
             else if (InputAudio is { } __value3)
             {
                 inputAudio?.Invoke(__value3);
+            }
+            else if (InputVideoReference is { } __value4)
+            {
+                inputVideoReference?.Invoke(__value4);
             }
         }
 
@@ -419,6 +499,8 @@ namespace tryAGI.OpenAI
                 typeof(global::tryAGI.OpenAI.InputFileContent),
                 InputAudio,
                 typeof(global::tryAGI.OpenAI.InputAudioContent),
+                InputVideoReference,
+                typeof(global::tryAGI.OpenAI.ResponseHostedVideoReference),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -438,7 +520,8 @@ namespace tryAGI.OpenAI
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.InputTextContent?>.Default.Equals(InputText, other.InputText) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.InputImageContent?>.Default.Equals(InputImage, other.InputImage) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.InputFileContent?>.Default.Equals(InputFile, other.InputFile) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.InputAudioContent?>.Default.Equals(InputAudio, other.InputAudio)
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.InputAudioContent?>.Default.Equals(InputAudio, other.InputAudio) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ResponseHostedVideoReference?>.Default.Equals(InputVideoReference, other.InputVideoReference)
                 ;
         }
 

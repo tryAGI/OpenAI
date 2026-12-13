@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.ResponseCompactionCompactingEvent))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0426.Create_ResponseCompactionCompactingEvent2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0427.Create_ResponseCompactionCompactingEvent2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.ResponseCompactionCompactingEvent?))
                 {

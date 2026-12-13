@@ -24,6 +24,10 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         InputText,
+        /// <summary>
+        ///
+        /// </summary>
+        InputVideoReference,
     }
 
     /// <summary>
@@ -42,6 +46,7 @@ namespace tryAGI.OpenAI
                 InputContentDiscriminatorType.InputFile => "input_file",
                 InputContentDiscriminatorType.InputImage => "input_image",
                 InputContentDiscriminatorType.InputText => "input_text",
+                InputContentDiscriminatorType.InputVideoReference => "input_video_reference",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -56,6 +61,7 @@ namespace tryAGI.OpenAI
                 "input_file" => InputContentDiscriminatorType.InputFile,
                 "input_image" => InputContentDiscriminatorType.InputImage,
                 "input_text" => InputContentDiscriminatorType.InputText,
+                "input_video_reference" => InputContentDiscriminatorType.InputVideoReference,
                 _ => null,
             };
         }

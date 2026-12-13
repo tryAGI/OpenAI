@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.ProgramToolCallCallerType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0383.Create_ProgramToolCallCallerType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0384.Create_ProgramToolCallCallerType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.ProgramToolCallCallerType?))
                 {

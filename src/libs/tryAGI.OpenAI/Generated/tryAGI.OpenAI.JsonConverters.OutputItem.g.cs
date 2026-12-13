@@ -234,6 +234,42 @@ namespace tryAGI.OpenAI.JsonConverters
             if (__jsonProps.Contains("namespace")) __score26++;
             if (__jsonProps.Contains("type")) __score26++;
             var __score27 = 0;
+            var __score28 = 0;
+            if (__jsonProps.Contains("call_id")) __score28++;
+            if (__jsonProps.Contains("execution")) __score28++;
+            if (__jsonProps.Contains("file_id")) __score28++;
+            if (__jsonProps.Contains("id")) __score28++;
+            if (__jsonProps.Contains("type")) __score28++;
+            if (__jsonProps.Contains("video_id")) __score28++;
+            var __score29 = 0;
+            if (__jsonProps.Contains("call_id")) __score29++;
+            if (__jsonProps.Contains("compression")) __score29++;
+            if (__jsonProps.Contains("end_seconds")) __score29++;
+            if (__jsonProps.Contains("execution")) __score29++;
+            if (__jsonProps.Contains("file_id")) __score29++;
+            if (__jsonProps.Contains("frames")) __score29++;
+            if (__jsonProps.Contains("frames.crop")) __score29++;
+            if (__jsonProps.Contains("frames.fps")) __score29++;
+            if (__jsonProps.Contains("frames.size")) __score29++;
+            if (__jsonProps.Contains("id")) __score29++;
+            if (__jsonProps.Contains("modalities")) __score29++;
+            if (__jsonProps.Contains("start_seconds")) __score29++;
+            if (__jsonProps.Contains("status")) __score29++;
+            if (__jsonProps.Contains("type")) __score29++;
+            if (__jsonProps.Contains("video_id")) __score29++;
+            var __score30 = 0;
+            if (__jsonProps.Contains("call_id")) __score30++;
+            if (__jsonProps.Contains("execution")) __score30++;
+            if (__jsonProps.Contains("id")) __score30++;
+            if (__jsonProps.Contains("output")) __score30++;
+            if (__jsonProps.Contains("type")) __score30++;
+            var __score31 = 0;
+            if (__jsonProps.Contains("call_id")) __score31++;
+            if (__jsonProps.Contains("execution")) __score31++;
+            if (__jsonProps.Contains("id")) __score31++;
+            if (__jsonProps.Contains("output")) __score31++;
+            if (__jsonProps.Contains("status")) __score31++;
+            if (__jsonProps.Contains("type")) __score31++;
             var __bestScore = 0;
             var __bestIndex = -1;
             if (__score0 > __bestScore) { __bestScore = __score0; __bestIndex = 0; }
@@ -264,6 +300,10 @@ namespace tryAGI.OpenAI.JsonConverters
             if (__score25 > __bestScore) { __bestScore = __score25; __bestIndex = 25; }
             if (__score26 > __bestScore) { __bestScore = __score26; __bestIndex = 26; }
             if (__score27 > __bestScore) { __bestScore = __score27; __bestIndex = 27; }
+            if (__score28 > __bestScore) { __bestScore = __score28; __bestIndex = 28; }
+            if (__score29 > __bestScore) { __bestScore = __score29; __bestIndex = 29; }
+            if (__score30 > __bestScore) { __bestScore = __score30; __bestIndex = 30; }
+            if (__score31 > __bestScore) { __bestScore = __score31; __bestIndex = 31; }
 
             global::tryAGI.OpenAI.OutputMessage? message = default;
             global::tryAGI.OpenAI.FileSearchToolCall? fileSearchCall = default;
@@ -293,6 +333,10 @@ namespace tryAGI.OpenAI.JsonConverters
             global::tryAGI.OpenAI.MCPApprovalResponseResource? mcpApprovalResponse = default;
             global::tryAGI.OpenAI.CustomToolCall? customToolCall = default;
             global::tryAGI.OpenAI.CustomToolCallOutputResource? responseCustomToolCallOutputItem = default;
+            global::tryAGI.OpenAI.ResponseVideoMetadataCall? videoMetadataCall = default;
+            global::tryAGI.OpenAI.ResponseVideoReadCall? videoReadCall = default;
+            global::tryAGI.OpenAI.ResponseVideoMetadataCallOutput? videoMetadataCallOutput = default;
+            global::tryAGI.OpenAI.ResponseVideoReadCallOutput? videoReadCallOutput = default;
             if (__bestIndex >= 0)
             {
                 if (__bestIndex == 0)
@@ -827,9 +871,85 @@ namespace tryAGI.OpenAI.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
+                else if (__bestIndex == 28)
+                {
+                    try
+                    {
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoMetadataCall), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoMetadataCall> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoMetadataCall).Name}");
+                        videoMetadataCall = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
+                else if (__bestIndex == 29)
+                {
+                    try
+                    {
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoReadCall), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoReadCall> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoReadCall).Name}");
+                        videoReadCall = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
+                else if (__bestIndex == 30)
+                {
+                    try
+                    {
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoMetadataCallOutput), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoMetadataCallOutput> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoMetadataCallOutput).Name}");
+                        videoMetadataCallOutput = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
+                else if (__bestIndex == 31)
+                {
+                    try
+                    {
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoReadCallOutput), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoReadCallOutput> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoReadCallOutput).Name}");
+                        videoReadCallOutput = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -850,7 +970,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -871,7 +991,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -892,7 +1012,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -913,7 +1033,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -934,7 +1054,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -955,7 +1075,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -976,7 +1096,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -997,7 +1117,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1018,7 +1138,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1039,7 +1159,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1060,7 +1180,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1081,7 +1201,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1102,7 +1222,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1123,7 +1243,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1144,7 +1264,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1165,7 +1285,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1186,7 +1306,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1207,7 +1327,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1228,7 +1348,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1249,7 +1369,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1270,7 +1390,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1291,7 +1411,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1312,7 +1432,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1333,7 +1453,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1354,7 +1474,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1375,7 +1495,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1396,7 +1516,7 @@ namespace tryAGI.OpenAI.JsonConverters
                 }
             }
 
-            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null)
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
             {
                 try
                 {
@@ -1404,6 +1524,90 @@ namespace tryAGI.OpenAI.JsonConverters
                     var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.CustomToolCallOutputResource), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.CustomToolCallOutputResource> ??
                                    throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.CustomToolCallOutputResource).Name}");
                     responseCustomToolCallOutputItem = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoMetadataCall), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoMetadataCall> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoMetadataCall).Name}");
+                    videoMetadataCall = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoReadCall), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoReadCall> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoReadCall).Name}");
+                    videoReadCall = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoMetadataCallOutput), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoMetadataCallOutput> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoMetadataCallOutput).Name}");
+                    videoMetadataCallOutput = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (message == null && fileSearchCall == null && functionCall == null && functionToolCallResource == null && webSearchCall == null && computerCall == null && computerToolCallResource == null && reasoning == null && program == null && programOutput == null && toolSearchCall == null && toolSearchOutput == null && additionalTools == null && compaction == null && imageGenerationCall == null && codeInterpreterCall == null && localShellCall == null && localShellCallOutput == null && shellCall == null && shellCallOutput == null && applyPatchCall == null && applyPatchCallOutput == null && mcpCall == null && mcpListTools == null && mcpApprovalRequest == null && mcpApprovalResponse == null && customToolCall == null && responseCustomToolCallOutputItem == null && videoMetadataCall == null && videoReadCall == null && videoMetadataCallOutput == null && videoReadCallOutput == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoReadCallOutput), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoReadCallOutput> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoReadCallOutput).Name}");
+                    videoReadCallOutput = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
                 }
                 catch (global::System.Text.Json.JsonException)
                 {
@@ -1472,7 +1676,15 @@ namespace tryAGI.OpenAI.JsonConverters
 
                 customToolCall,
 
-                responseCustomToolCallOutputItem
+                responseCustomToolCallOutputItem,
+
+                videoMetadataCall,
+
+                videoReadCall,
+
+                videoMetadataCallOutput,
+
+                videoReadCallOutput
                 );
 
             return __value;
@@ -1655,6 +1867,30 @@ namespace tryAGI.OpenAI.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.CustomToolCallOutputResource), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.CustomToolCallOutputResource> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.CustomToolCallOutputResource).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickResponseCustomToolCallOutputItem(), typeInfo);
+            }
+            else if (value.IsVideoMetadataCall)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoMetadataCall), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoMetadataCall?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoMetadataCall).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickVideoMetadataCall(), typeInfo);
+            }
+            else if (value.IsVideoReadCall)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoReadCall), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoReadCall?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoReadCall).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickVideoReadCall(), typeInfo);
+            }
+            else if (value.IsVideoMetadataCallOutput)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoMetadataCallOutput), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoMetadataCallOutput?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoMetadataCallOutput).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickVideoMetadataCallOutput(), typeInfo);
+            }
+            else if (value.IsVideoReadCallOutput)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseVideoReadCallOutput), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseVideoReadCallOutput?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseVideoReadCallOutput).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickVideoReadCallOutput(), typeInfo);
             }
         }
     }

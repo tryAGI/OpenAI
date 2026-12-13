@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.RealtimeServerEventMCPListToolsInProgressType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0410.Create_RealtimeServerEventMCPListToolsInProgressType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0411.Create_RealtimeServerEventMCPListToolsInProgressType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.RealtimeServerEventMCPListToolsInProgressType?))
                 {

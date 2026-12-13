@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.OpenAIFilePurpose))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0373.Create_OpenAIFilePurpose2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0374.Create_OpenAIFilePurpose2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.OpenAIFilePurpose?))
                 {

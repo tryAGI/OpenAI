@@ -54963,12 +54963,277 @@ components:
           description: Source sample rate in Hz for raw PCM only.
       required:
         - type
+    ResponseHostedVideoReference:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+          - input_video_reference
+          default: input_video_reference
+          x-stainless-const: true
+        execution:
+          type: string
+          enum:
+          - server
+          default: server
+          x-stainless-const: true
+        file_id:
+          type: string
+          minLength: 1
+          maxLength: 64
+        prompt_cache_breakpoint:
+          $ref: '#/components/schemas/PromptCacheBreakpointConfig'
+      required:
+      - type
+      - execution
+      - file_id
+    ResponseVideoReadTool:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+          - video_read
+          default: video_read
+          x-stainless-const: true
+        execution:
+          type: string
+          enum:
+          - server
+          - client
+      required:
+      - type
+      - execution
+    ResponseVideoMetadataCall:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+          - video_metadata_call
+          default: video_metadata_call
+          x-stainless-const: true
+        id:
+          type: string
+        call_id:
+          type: string
+        execution:
+          type: string
+          enum:
+          - server
+          - client
+        file_id:
+          type: string
+        video_id:
+          type: string
+      required:
+      - type
+      - id
+      - call_id
+      - execution
+    ResponseVideoFrameOptions:
+      type: object
+      properties:
+        fps:
+          type: number
+        crop:
+          type: object
+          properties:
+            x:
+              type: integer
+            y:
+              type: integer
+            width:
+              type: integer
+            height:
+              type: integer
+          required:
+          - x
+          - y
+          - width
+          - height
+        size:
+          type: object
+          properties:
+            width:
+              type: integer
+            height:
+              type: integer
+          required:
+          - width
+          - height
+      required:
+      - fps
+    ResponseVideoReadCall:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+          - video_read_call
+          default: video_read_call
+          x-stainless-const: true
+        id:
+          type: string
+        call_id:
+          type: string
+        execution:
+          type: string
+          enum:
+          - server
+          - client
+        file_id:
+          type: string
+        video_id:
+          type: string
+        start_seconds:
+          type: number
+        end_seconds:
+          type: number
+        status:
+          type: string
+          enum:
+          - in_progress
+          - completed
+          - incomplete
+        modalities:
+          type: array
+          items:
+            type: string
+            enum:
+            - frames
+            - audio
+        frames:
+          $ref: '#/components/schemas/ResponseVideoFrameOptions'
+        compression:
+          type: number
+      required:
+      - type
+      - id
+      - call_id
+      - execution
+      - start_seconds
+      - end_seconds
+      - status
+      - modalities
+    ResponseVideoMetadata:
+      type: object
+      properties:
+        duration_seconds:
+          type: number
+        has_audio:
+          type: boolean
+        width:
+          type: integer
+        height:
+          type: integer
+        source_fps:
+          type: number
+      required:
+      - duration_seconds
+      - has_audio
+      - width
+      - height
+    ResponseVideoMedia:
+      type: object
+      properties:
+        frames:
+          type: array
+          items:
+            type: object
+            properties:
+              image_url:
+                type: string
+              timestamp_seconds:
+                type: number
+            required:
+            - image_url
+            - timestamp_seconds
+        audio:
+          type: object
+          properties:
+            audio_url:
+              type: string
+            start_seconds:
+              type: number
+          required:
+          - audio_url
+          - start_seconds
+        prompt_cache_breakpoint:
+          $ref: '#/components/schemas/PromptCacheBreakpointConfig'
+      required: []
+    ResponseVideoMetadataResult:
+      oneOf:
+      - $ref: '#/components/schemas/ResponseVideoMetadata'
+      - type: string
+    ResponseVideoReadResult:
+      oneOf:
+      - $ref: '#/components/schemas/ResponseVideoMedia'
+      - type: string
+    ResponseVideoMetadataCallOutput:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+          - video_metadata_call_output
+          default: video_metadata_call_output
+          x-stainless-const: true
+        id:
+          type: string
+        call_id:
+          type: string
+        execution:
+          type: string
+          enum:
+          - server
+          - client
+        output:
+          $ref: '#/components/schemas/ResponseVideoMetadataResult'
+      required:
+      - type
+      - call_id
+      - output
+    ResponseVideoReadCallOutput:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+          - video_read_call_output
+          default: video_read_call_output
+          x-stainless-const: true
+        id:
+          type: string
+        call_id:
+          type: string
+        execution:
+          type: string
+          enum:
+          - server
+          - client
+        output:
+          $ref: '#/components/schemas/ResponseVideoReadResult'
+        status:
+          type: string
+          enum:
+          - completed
+          default: completed
+          x-stainless-const: true
+      required:
+      - type
+      - call_id
+      - output
+      - execution
+      - status
     InputContent:
       oneOf:
         - $ref: "#/components/schemas/InputTextContent"
         - $ref: "#/components/schemas/InputImageContent"
         - $ref: "#/components/schemas/InputFileContent"
         - $ref: "#/components/schemas/InputAudioContent"
+        - $ref: "#/components/schemas/ResponseHostedVideoReference"
       discriminator:
         propertyName: type
     InputItem:
@@ -58804,6 +59069,10 @@ components:
         - $ref: "#/components/schemas/MCPApprovalResponseResource"
         - $ref: "#/components/schemas/CustomToolCall"
         - $ref: "#/components/schemas/CustomToolCallOutputResource"
+        - $ref: "#/components/schemas/ResponseVideoMetadataCall"
+        - $ref: "#/components/schemas/ResponseVideoReadCall"
+        - $ref: "#/components/schemas/ResponseVideoMetadataCallOutput"
+        - $ref: "#/components/schemas/ResponseVideoReadCallOutput"
       discriminator:
         propertyName: type
     OutputMessage:
@@ -78077,6 +78346,7 @@ components:
         - $ref: "#/components/schemas/ToolSearchToolParam"
         - $ref: "#/components/schemas/WebSearchPreviewTool"
         - $ref: "#/components/schemas/ApplyPatchToolParam"
+        - $ref: "#/components/schemas/ResponseVideoReadTool"
     ToolChoiceAllowed:
       type: object
       title: Allowed tools

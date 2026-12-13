@@ -50,6 +50,13 @@ namespace tryAGI.OpenAI.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.InputAudioContent)}");
                 inputAudio = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::tryAGI.OpenAI.ResponseHostedVideoReference? inputVideoReference = default;
+            if (discriminator?.Type == global::tryAGI.OpenAI.InputContentDiscriminatorType.InputVideoReference)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseHostedVideoReference), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseHostedVideoReference> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::tryAGI.OpenAI.ResponseHostedVideoReference)}");
+                inputVideoReference = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
 
             var __value = new global::tryAGI.OpenAI.InputContent(
                 discriminator?.Type,
@@ -59,7 +66,9 @@ namespace tryAGI.OpenAI.JsonConverters
 
                 inputFile,
 
-                inputAudio
+                inputAudio,
+
+                inputVideoReference
                 );
 
             return __value;
@@ -98,6 +107,12 @@ namespace tryAGI.OpenAI.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.InputAudioContent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.InputAudioContent?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.InputAudioContent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickInputAudio(), typeInfo);
+            }
+            else if (value.IsInputVideoReference)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::tryAGI.OpenAI.ResponseHostedVideoReference), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::tryAGI.OpenAI.ResponseHostedVideoReference?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::tryAGI.OpenAI.ResponseHostedVideoReference).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickInputVideoReference(), typeInfo);
             }
         }
     }

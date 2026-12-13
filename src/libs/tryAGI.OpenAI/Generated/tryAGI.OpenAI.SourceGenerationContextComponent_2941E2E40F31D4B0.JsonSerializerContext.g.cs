@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.QuestionParamChoiceType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0391.Create_QuestionParamChoiceType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0392.Create_QuestionParamChoiceType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.QuestionParamChoiceType?))
                 {

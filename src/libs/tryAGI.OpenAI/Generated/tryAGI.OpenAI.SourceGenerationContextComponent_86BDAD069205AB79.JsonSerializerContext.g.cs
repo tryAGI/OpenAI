@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.ProjectApiKeyOwnerProjectAccess))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0383.Create_ProjectApiKeyOwnerProjectAccess2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0384.Create_ProjectApiKeyOwnerProjectAccess2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.ProjectApiKeyOwnerProjectAccess?))
                 {

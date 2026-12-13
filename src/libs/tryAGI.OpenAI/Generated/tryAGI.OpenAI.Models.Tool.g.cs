@@ -602,6 +602,43 @@ namespace tryAGI.OpenAI
         public global::tryAGI.OpenAI.ApplyPatchToolParam PickApplyPatch() => ApplyPatch is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'ApplyPatch' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::tryAGI.OpenAI.ResponseVideoReadTool? VideoRead { get; init; }
+#else
+        public global::tryAGI.OpenAI.ResponseVideoReadTool? VideoRead { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(VideoRead))]
+#endif
+        public bool IsVideoRead => VideoRead != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickVideoRead(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::tryAGI.OpenAI.ResponseVideoReadTool? value)
+        {
+            value = VideoRead;
+            return IsVideoRead;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::tryAGI.OpenAI.ResponseVideoReadTool PickVideoRead() => VideoRead is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'VideoRead' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -973,6 +1010,29 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator Tool(global::tryAGI.OpenAI.ResponseVideoReadTool value) => new Tool((global::tryAGI.OpenAI.ResponseVideoReadTool?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::tryAGI.OpenAI.ResponseVideoReadTool?(Tool @this) => @this.VideoRead;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Tool(global::tryAGI.OpenAI.ResponseVideoReadTool? value)
+        {
+            VideoRead = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Tool FromVideoRead(global::tryAGI.OpenAI.ResponseVideoReadTool? value) => new Tool(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public Tool(
             global::tryAGI.OpenAI.FunctionTool? function,
             global::tryAGI.OpenAI.FileSearchTool? fileSearch,
@@ -989,7 +1049,8 @@ namespace tryAGI.OpenAI
             global::tryAGI.OpenAI.NamespaceToolParam? @namespace,
             global::tryAGI.OpenAI.ToolSearchToolParam? toolSearch,
             global::tryAGI.OpenAI.WebSearchPreviewTool? webSearchPreview,
-            global::tryAGI.OpenAI.ApplyPatchToolParam? applyPatch
+            global::tryAGI.OpenAI.ApplyPatchToolParam? applyPatch,
+            global::tryAGI.OpenAI.ResponseVideoReadTool? videoRead
             )
         {
             Function = function;
@@ -1008,12 +1069,14 @@ namespace tryAGI.OpenAI
             ToolSearch = toolSearch;
             WebSearchPreview = webSearchPreview;
             ApplyPatch = applyPatch;
+            VideoRead = videoRead;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            VideoRead as object ??
             ApplyPatch as object ??
             WebSearchPreview as object ??
             ToolSearch as object ??
@@ -1051,7 +1114,8 @@ namespace tryAGI.OpenAI
             Namespace?.ToString() ??
             ToolSearch?.ToString() ??
             WebSearchPreview?.ToString() ??
-            ApplyPatch?.ToString()
+            ApplyPatch?.ToString() ??
+            VideoRead?.ToString()
             ;
 
         /// <summary>
@@ -1059,7 +1123,7 @@ namespace tryAGI.OpenAI
         /// </summary>
         public bool Validate()
         {
-            return IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && IsToolSearch && !IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && IsWebSearchPreview && !IsApplyPatch || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && IsApplyPatch;
+            return IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && IsWebSearchPreview && !IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && IsApplyPatch && !IsVideoRead || !IsFunction && !IsFileSearch && !IsComputer && !IsComputerUsePreview && !IsWebSearch && !IsMcp && !IsCodeInterpreter && !IsProgrammaticToolCalling && !IsImageGeneration && !IsLocalShell && !IsShell && !IsCustom && !IsNamespace && !IsToolSearch && !IsWebSearchPreview && !IsApplyPatch && IsVideoRead;
         }
 
         /// <summary>
@@ -1082,6 +1146,7 @@ namespace tryAGI.OpenAI
             global::System.Func<global::tryAGI.OpenAI.ToolSearchToolParam, TResult>? toolSearch = null,
             global::System.Func<global::tryAGI.OpenAI.WebSearchPreviewTool, TResult>? webSearchPreview = null,
             global::System.Func<global::tryAGI.OpenAI.ApplyPatchToolParam, TResult>? applyPatch = null,
+            global::System.Func<global::tryAGI.OpenAI.ResponseVideoReadTool, TResult>? videoRead = null,
             bool validate = true)
         {
             if (validate)
@@ -1153,6 +1218,10 @@ namespace tryAGI.OpenAI
             {
                 return applyPatch(__value15);
             }
+            else if (VideoRead is { } __value16 && videoRead != null)
+            {
+                return videoRead(__value16);
+            }
 
             return default(TResult);
         }
@@ -1192,6 +1261,8 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.WebSearchPreviewTool>? webSearchPreview = null,
 
             global::System.Action<global::tryAGI.OpenAI.ApplyPatchToolParam>? applyPatch = null,
+
+            global::System.Action<global::tryAGI.OpenAI.ResponseVideoReadTool>? videoRead = null,
             bool validate = true)
         {
             if (validate)
@@ -1262,6 +1333,10 @@ namespace tryAGI.OpenAI
             else if (ApplyPatch is { } __value15)
             {
                 applyPatch?.Invoke(__value15);
+            }
+            else if (VideoRead is { } __value16)
+            {
+                videoRead?.Invoke(__value16);
             }
         }
 
@@ -1285,6 +1360,7 @@ namespace tryAGI.OpenAI
             global::System.Action<global::tryAGI.OpenAI.ToolSearchToolParam>? toolSearch = null,
             global::System.Action<global::tryAGI.OpenAI.WebSearchPreviewTool>? webSearchPreview = null,
             global::System.Action<global::tryAGI.OpenAI.ApplyPatchToolParam>? applyPatch = null,
+            global::System.Action<global::tryAGI.OpenAI.ResponseVideoReadTool>? videoRead = null,
             bool validate = true)
         {
             if (validate)
@@ -1355,6 +1431,10 @@ namespace tryAGI.OpenAI
             else if (ApplyPatch is { } __value15)
             {
                 applyPatch?.Invoke(__value15);
+            }
+            else if (VideoRead is { } __value16)
+            {
+                videoRead?.Invoke(__value16);
             }
         }
 
@@ -1397,6 +1477,8 @@ namespace tryAGI.OpenAI
                 typeof(global::tryAGI.OpenAI.WebSearchPreviewTool),
                 ApplyPatch,
                 typeof(global::tryAGI.OpenAI.ApplyPatchToolParam),
+                VideoRead,
+                typeof(global::tryAGI.OpenAI.ResponseVideoReadTool),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -1428,7 +1510,8 @@ namespace tryAGI.OpenAI
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.NamespaceToolParam?>.Default.Equals(Namespace, other.Namespace) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ToolSearchToolParam?>.Default.Equals(ToolSearch, other.ToolSearch) &&
                 global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.WebSearchPreviewTool?>.Default.Equals(WebSearchPreview, other.WebSearchPreview) &&
-                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ApplyPatchToolParam?>.Default.Equals(ApplyPatch, other.ApplyPatch)
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ApplyPatchToolParam?>.Default.Equals(ApplyPatch, other.ApplyPatch) &&
+                global::System.Collections.Generic.EqualityComparer<global::tryAGI.OpenAI.ResponseVideoReadTool?>.Default.Equals(VideoRead, other.VideoRead)
                 ;
         }
 

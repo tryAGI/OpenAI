@@ -107,6 +107,22 @@ namespace tryAGI.OpenAI
         /// <summary>
         ///
         /// </summary>
+        VideoMetadataCall,
+        /// <summary>
+        ///
+        /// </summary>
+        VideoMetadataCallOutput,
+        /// <summary>
+        ///
+        /// </summary>
+        VideoReadCall,
+        /// <summary>
+        ///
+        /// </summary>
+        VideoReadCallOutput,
+        /// <summary>
+        ///
+        /// </summary>
         WebSearchCall,
     }
 
@@ -146,6 +162,10 @@ namespace tryAGI.OpenAI
                 OutputItemDiscriminatorType.ShellCallOutput => "shell_call_output",
                 OutputItemDiscriminatorType.ToolSearchCall => "tool_search_call",
                 OutputItemDiscriminatorType.ToolSearchOutput => "tool_search_output",
+                OutputItemDiscriminatorType.VideoMetadataCall => "video_metadata_call",
+                OutputItemDiscriminatorType.VideoMetadataCallOutput => "video_metadata_call_output",
+                OutputItemDiscriminatorType.VideoReadCall => "video_read_call",
+                OutputItemDiscriminatorType.VideoReadCallOutput => "video_read_call_output",
                 OutputItemDiscriminatorType.WebSearchCall => "web_search_call",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -181,6 +201,10 @@ namespace tryAGI.OpenAI
                 "shell_call_output" => OutputItemDiscriminatorType.ShellCallOutput,
                 "tool_search_call" => OutputItemDiscriminatorType.ToolSearchCall,
                 "tool_search_output" => OutputItemDiscriminatorType.ToolSearchOutput,
+                "video_metadata_call" => OutputItemDiscriminatorType.VideoMetadataCall,
+                "video_metadata_call_output" => OutputItemDiscriminatorType.VideoMetadataCallOutput,
+                "video_read_call" => OutputItemDiscriminatorType.VideoReadCall,
+                "video_read_call_output" => OutputItemDiscriminatorType.VideoReadCallOutput,
                 "web_search_call" => OutputItemDiscriminatorType.WebSearchCall,
                 _ => null,
             };

@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.PromptCacheBreakpointConfigTtl))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0388.Create_PromptCacheBreakpointConfigTtl2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0389.Create_PromptCacheBreakpointConfigTtl2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.PromptCacheBreakpointConfigTtl?))
                 {

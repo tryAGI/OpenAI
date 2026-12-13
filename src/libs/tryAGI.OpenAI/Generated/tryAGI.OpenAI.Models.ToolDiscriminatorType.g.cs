@@ -64,6 +64,10 @@ namespace tryAGI.OpenAI
         ///
         /// </summary>
         ToolSearch,
+        /// <summary>
+        ///
+        /// </summary>
+        VideoRead,
     }
 
     /// <summary>
@@ -92,6 +96,7 @@ namespace tryAGI.OpenAI
                 ToolDiscriminatorType.ProgrammaticToolCalling => "programmatic_tool_calling",
                 ToolDiscriminatorType.Shell => "shell",
                 ToolDiscriminatorType.ToolSearch => "tool_search",
+                ToolDiscriminatorType.VideoRead => "video_read",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -116,6 +121,7 @@ namespace tryAGI.OpenAI
                 "programmatic_tool_calling" => ToolDiscriminatorType.ProgrammaticToolCalling,
                 "shell" => ToolDiscriminatorType.Shell,
                 "tool_search" => ToolDiscriminatorType.ToolSearch,
+                "video_read" => ToolDiscriminatorType.VideoRead,
                 _ => null,
             };
         }

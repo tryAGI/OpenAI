@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.ResponseCodeInterpreterCallCompletedEventType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0425.Create_ResponseCodeInterpreterCallCompletedEventType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0426.Create_ResponseCodeInterpreterCallCompletedEventType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.ResponseCodeInterpreterCallCompletedEventType?))
                 {

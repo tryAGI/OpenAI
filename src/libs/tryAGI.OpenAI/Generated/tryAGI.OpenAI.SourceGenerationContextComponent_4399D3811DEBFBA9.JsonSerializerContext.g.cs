@@ -32,7 +32,7 @@ namespace tryAGI.OpenAI
             {
                 if (type == typeof(global::tryAGI.OpenAI.ResponseOutputTextAnnotationDiscriminatorType))
                 {
-                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0432.Create_ResponseOutputTextAnnotationDiscriminatorType2(options);
+                    return global::tryAGI.OpenAI.SourceGenerationContextMetadata0FactoryBatch0433.Create_ResponseOutputTextAnnotationDiscriminatorType2(options);
                 }
                 if (type == typeof(global::tryAGI.OpenAI.ResponseOutputTextAnnotationDiscriminatorType?))
                 {
