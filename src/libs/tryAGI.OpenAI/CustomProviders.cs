@@ -40,6 +40,12 @@ public static class CustomProviders
     /// 
     /// </summary>
     public const string OpenRouterBaseUrl = "https://openrouter.ai/api/v1";
+
+    /// <summary>
+    /// https://trustedrouter.com/console/api-keys?utm_source=tryagi-openai
+    /// Models: https://api.trustedrouter.com/v1/models
+    /// </summary>
+    public const string TrustedRouterBaseUrl = "https://api.trustedrouter.com/v1";
     
     /// <summary>
     /// 
@@ -366,6 +372,18 @@ public static class CustomProviders
     public static OpenAiClient OpenRouter(string apiKey)
     {
         return new OpenAiClient(apiKey, baseUri: new Uri(OpenRouterBaseUrl));
+    }
+
+    /// <summary>
+    /// Create an API to use for TrustedRouter. Requests name the SDK in an <c>X-Title</c> header.
+    /// </summary>
+    /// <returns></returns>
+    public static OpenAiClient TrustedRouter(string apiKey)
+    {
+        var client = new OpenAiClient(apiKey, baseUri: new Uri(TrustedRouterBaseUrl));
+        client.HttpClient.DefaultRequestHeaders.Add("X-Title", "tryAGI.OpenAI");
+
+        return client;
     }
     
     /// <summary>
