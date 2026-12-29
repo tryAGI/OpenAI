@@ -105,6 +105,17 @@ public partial class Tests
         AssertBaseUri(CustomProviders.OpenCodeGo("test-api-key"), CustomProviders.OpenCodeGoBaseUrl);
         AssertBaseUri(CustomProviders.GonkaGate("test-api-key"), CustomProviders.GonkaGateBaseUrl);
         AssertBaseUri(CustomProviders.Audra("test-api-key"), CustomProviders.AudraBaseUrl);
+        AssertBaseUri(CustomProviders.TrustedRouter("test-api-key"), CustomProviders.TrustedRouterBaseUrl);
+    }
+
+    [TestMethod]
+    public void TrustedRouterProvider_NamesTheSdkInTheTitleHeader()
+    {
+        using var api = CustomProviders.TrustedRouter("test-api-key");
+        using var other = CustomProviders.OpenRouter("test-api-key");
+
+        api.HttpClient.DefaultRequestHeaders.GetValues("X-Title").Should().Equal("tryAGI.OpenAI");
+        other.HttpClient.DefaultRequestHeaders.Contains("X-Title").Should().BeFalse();
     }
 
     private static void AssertBaseUri(OpenAiClient api, string baseUrl)
